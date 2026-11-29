@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<design-spec project="Ana Doces Digital Menu" version="2.4" last-updated="2026-11-29">
+<design-spec project="Ana Doces Digital Menu" version="2.5" last-updated="2026-11-29">
 
   <branding>
     <palette name="Chocolate &amp; Gold">
@@ -99,7 +99,7 @@
 
     <structure>
       <folder name="src/styles/abstracts/" purpose="SCSS partials: _variables, _mixins, _functions, _placeholders" />
-      <folder name="src/styles/" purpose="Global SCSS entrypoint and shared partials" />
+      <folder name="src/styles/" purpose="All stylesheets: global SCSS entrypoints, 10 BEM CSS Modules and abstracts/" />
       <folder name="src/productsMain/" purpose="Product list grid + provider (Compound Pattern)" />
       <folder name="src/productOptions/" purpose="Product options modal (dialog)" />
       <folder name="src/modals/" purpose="Reusable modal components (InfosModal, MaintenanceModal)" />
@@ -112,12 +112,19 @@
 
     <css-migration>
       <strategy>Global SCSS for theme/utilities; CSS Modules for frequently mounted/unmounted components</strategy>
+      <location rule="all *.scss and *.css files live in src/styles/" />
       <global-files>style.scss, gStyle.scss, fonts.scss, styleFix.scss</global-files>
       <module-candidates>
-        <component file="Header.tsx" module="Header.module.scss" />
-        <component file="ProductOptionsDlg.tsx" module="ProductOptionsDlg.module.scss" />
-        <component file="InfosModal.tsx" module="InfosModal.module.scss" />
-        <component file="SearchBar.tsx" module="SearchBar.module.scss" />
+        <component file="Header.tsx" module="src/styles/Header.module.scss" />
+        <component file="ProductOptionsDlg.tsx" module="src/styles/ProductOptionsDlg.module.scss" />
+        <component file="ProductOptionGrid.tsx" module="src/styles/ProductOptionGrid.module.scss" />
+        <component file="InfosModal.tsx" module="src/styles/InfosModal.module.scss" />
+        <component file="MaintenanceModal.tsx" module="src/styles/MaintenanceModal.module.scss" />
+        <component file="SearchBar.tsx" module="src/styles/SearchBar.module.scss" />
+        <component file="MaintenanceBar.tsx" module="src/styles/MaintenanceBar.module.scss" />
+        <component file="ProductGrid.tsx" module="src/styles/ProductGrid.module.scss" />
+        <component file="OrderRow.tsx" module="src/styles/OrderRow.module.scss" />
+        <component file="SuboptionsCont.tsx" module="src/styles/SuboptionsCont.module.scss" />
       </module-candidates>
       <scss-abstracts>
         <file name="_variables.scss" purpose="Color palette, typography, spacing tokens, breakpoints" />
