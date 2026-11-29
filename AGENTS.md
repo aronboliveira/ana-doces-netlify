@@ -46,6 +46,7 @@ src/
 ├── declarations/     # types.d.ts, interfaces.d.ts, classes.tsx
 ├── hooks/            # useMaintenanceMode (custom hooks)
 ├── config/           # Redux store, typed hooks, maintenance_mode flag reader
+├── data/             # Typed static catalog seeds + Product builders
 ├── handlersCmn.tsx   # Shared handlers (~3k lines, caution: automock-unfriendly)
 ├── styles/
 │   ├── abstracts/    # _variables, _mixins, _functions, _placeholders
@@ -225,10 +226,11 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Accessibility audit**: COMPLETE — critical + important fixes applied.
 - **SEO**: COMPLETE — meta tags, JSON-LD, semantic HTML.
 - **Task B (Maintenance)**: COMPLETE — useMaintenanceMode hook, MaintenanceModal, MaintenanceBar.
-- **Test suites**: ALL 44 suites passing (239/239 tests) after Claude agent's fixes.
+- **Test suites**: ALL 44 suites passing (240/240 tests) after Claude agent's fixes.
 - **Dependency hygiene (2026-11-29)**: `npm audit` clean (0 vulnerabilities) via scoped `glob`/`minimatch` overrides; Babel aligned to 7.x for Jest 30 compatibility.
 - **Maintenance feature flag (2026-11-29)**: `maintenance_mode=0|1` in root `.env` (currently `1`); read by `src/config/maintenance.ts`, stored in Redux `systemConfig.maintenanceMode`, and enforced by self-gating renders in `MaintenanceModal`/`MaintenanceBar`.
 - **Global state lifted to Redux (2026-11-29)**: former module globals in `src/index.tsx` (`mainItems`, `pathInfo`, root handles) and the `AppContext` roots registry now live in the `app` and `roots` slices; `basePath` stays a static config constant. `AppProvider` and `ProductsProvider` self-wrap with `<Provider>` because they are mounted into separate React roots.
+- **Single catalog source (2026-11-29)**: Playwright confirmed `AnaDocesApp`'s catalog is the one rendered (Brownie Recheado `R$ 12,00`), so its data moved to `src/data/productCatalog.ts` as a `ProductCatalog`-typed constant consumed via `useMemo`. The redundant `index.tsx` fallback catalog/boot branch and `HomeFallback` were removed.
 - **CI/CD**: GitHub Actions workflow + push rule added. Ready for pipeline test.
 
 ## CI/CD

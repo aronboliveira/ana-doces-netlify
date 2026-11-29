@@ -42,6 +42,7 @@ src/
 ├── interactives/     # Header, SearchBar, barra de manutenção
 ├── callers/          # Lógica de links WhatsApp
 ├── declarations/     # Tipos, interfaces, classes
+├── data/             # Catálogo estático tipado e builders de produtos
 ├── styles/           # Todos os .scss/.css: tema, utilitários, abstracts e CSS Modules
 └── tests/            # Testes Jest
 ```
