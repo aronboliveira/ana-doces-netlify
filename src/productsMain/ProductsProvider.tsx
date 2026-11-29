@@ -32,7 +32,7 @@ function ProductsProviderContent({
   const menuRef = useRef<nullishMenu>(null);
   const dispatch = useAppDispatch();
   const mainItems = useAppSelector(state => state.app.mainItems);
-  const renderProducts = (products: Array<Product>) => {
+  const renderProducts = (products: ReadonlyArray<Product>) => {
     const subOptionsGroup: Array<{ name: string; opts: Array<string[]> }> =
       products
         .filter(
