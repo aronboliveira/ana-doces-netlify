@@ -14,7 +14,7 @@ import {
   numberError,
   stringError,
 } from "../handlersErrors";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Provider } from "react-redux";
 import { nullishMenu } from "../declarations/types";
 import SearchBar from "../interactives/SearchBar";
@@ -33,8 +33,8 @@ function ProductsProviderContent({
   const menuRef = useRef<nullishMenu>(null);
   const dispatch = useAppDispatch();
   const mainItems = useAppSelector(state => state.app.mainItems);
-  const renderProducts = (products: ReadonlyArray<Product>) => {
-    const subOptionsGroup: Array<{ name: string; opts: Array<string[]> }> =
+  const subOptionsGroup = useMemo(
+    () =>
       products
         .filter(
           product =>
@@ -112,7 +112,10 @@ function ProductsProviderContent({
             );
             return { name: product._name, opts: [[]] };
           }
-        });
+        }),
+    [products]
+  );
+  const renderProducts = (products: ReadonlyArray<Product>) => {
     return products.map((product, i) => {
       return (
         <ErrorBoundary
@@ -137,7 +140,7 @@ function ProductsProviderContent({
             options={product.options}
             subOptions={
               subOptionsGroup.find(
-                possibleProd => possibleProd.name === product._name
+                (possibleProd: { name: string }) => possibleProd.name === product._name
               )?.opts || [[]]
             }
           />
@@ -280,6 +283,10 @@ function ProductsProviderContent({
       }
     }, 1000);
   }, []);
+  const productsJsx = useMemo(
+    () => renderProducts(products),
+    [products, subOptionsGroup]
+  );
   return (
     <menu id="mainMenu" ref={menuRef}>
       <SearchBar
@@ -287,7 +294,7 @@ function ProductsProviderContent({
         searchParams={searchParams}
         setSearchParams={setSearchParams}
       />
-      {renderProducts(products)}
+      {productsJsx}
     </menu>
   );
 }
