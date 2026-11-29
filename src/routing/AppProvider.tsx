@@ -1,31 +1,35 @@
-import { createContext, useReducer } from "react";
+import { createContext, useCallback } from "react";
+import { Provider } from "react-redux";
 import { Root } from "react-dom/client";
-import { RootAction, voidishAppContext } from "src/declarations/types";
+import { voidishAppContext } from "src/declarations/types";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
+import { deleteRoot, setRoot as setRootAction, store } from "../config/store";
 import AnaDocesApp from "./AnaDocesApp";
 
 export const AppContext = createContext<voidishAppContext>(undefined);
 
-export default function AppProvider() {
-  const rootReducer = (
-    state: Map<string, Root>,
-    action: RootAction
-  ): Map<string, Root> => {
-    switch (action.type) {
-      case "SET_ROOT":
-        const newState = new Map(state).set(action.id, action.root);
-        return newState;
-      default:
-        console.warn(`!REDUCER: case defaulted. No root set.`);
-        return state;
-    }
-  };
-  const setRoot = async (id: string, root: Root): Promise<void> => {
-    dispatchRoots({ type: "SET_ROOT", id, root });
-  };
-  const [rootsState, dispatchRoots] = useReducer(rootReducer, new Map());
+function AppProviderContent() {
+  const dispatch = useAppDispatch();
+  const rootsState = useAppSelector(state => state.roots.rootsState);
+
+  const setRoot = useCallback(
+    async (id: string, root: Root): Promise<void> => {
+      dispatch(setRootAction({ id, root }));
+    },
+    [dispatch]
+  );
+  const deleteRegisteredRoot = useCallback(
+    (id: string): void => {
+      dispatch(deleteRoot(id));
+    },
+    [dispatch]
+  );
+
   return (
-    <AppContext.Provider value={{ rootsState, setRoot }}>
+    <AppContext.Provider
+      value={{ rootsState, setRoot, deleteRoot: deleteRegisteredRoot }}
+    >
       <Router>
         <Routes>
           <Route path="*" element={<AnaDocesApp />} />
@@ -34,3 +38,16 @@ export default function AppProvider() {
     </AppContext.Provider>
   );
 }
+
+/** The Redux Provider lives here so every consumer of AppContext is wired to
+ * the same store, regardless of which React root renders it. */
+export default function AppProvider() {
+  return (
+    <Provider store={store}>
+      <AppProviderContent />
+    </Provider>
+  );
+}
+
+// Kept for type parity with the legacy RootAction-based reducer API.
+export type { RootAction } from "src/declarations/types";

@@ -15,11 +15,14 @@ import {
   stringError,
 } from "../handlersErrors";
 import { useEffect, useRef } from "react";
+import { Provider } from "react-redux";
 import { nullishMenu } from "../declarations/types";
 import SearchBar from "../interactives/SearchBar";
-import { basePath, mainItems } from "../index";
+import { basePath } from "../index";
+import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
+import { setMainItems, store } from "../config/store";
 
-export default function ProductsProvider({
+function ProductsProviderContent({
   root,
   products,
   navigate,
@@ -27,6 +30,8 @@ export default function ProductsProvider({
   setSearchParams,
 }: ProductsProviderProps): JSX.Element {
   const menuRef = useRef<nullishMenu>(null);
+  const dispatch = useAppDispatch();
+  const mainItems = useAppSelector(state => state.app.mainItems);
   const renderProducts = (products: Array<Product>) => {
     const subOptionsGroup: Array<{ name: string; opts: Array<string[]> }> =
       products
@@ -166,7 +171,7 @@ export default function ProductsProvider({
           "HTMLMenuElement",
         ]);
       adjustIdentifiers(mainMenu);
-      mainItems.listMainItems = Array.from(mainMenu.querySelectorAll("li"))
+      dispatch(setMainItems(Array.from(mainMenu.querySelectorAll("li"))
         .map((item, j) => {
           try {
             if (!(item instanceof HTMLLIElement))
@@ -198,7 +203,7 @@ export default function ProductsProvider({
             itemInfo[0] !== "invalid" &&
             typeof itemInfo[1] === "number" &&
             itemInfo[1] >= 0
-        );
+        )));
     } catch (e) {
       setTimeout(() => {
         !document.querySelector("menu") &&
@@ -210,7 +215,7 @@ export default function ProductsProvider({
       }, 5000);
     }
     setTimeout(() => {
-      const availableProductRefs = mainItems.listMainItems.map(
+      const availableProductRefs = mainItems.map(
         item => item[0] as string
       );
       if (
@@ -283,5 +288,17 @@ export default function ProductsProvider({
       />
       {renderProducts(products)}
     </menu>
+  );
+}
+
+/** Self-wires the Redux store: this provider is mounted into several separate
+ * React roots (and directly in tests), so it cannot rely on an outer Provider. */
+export default function ProductsProvider(
+  props: ProductsProviderProps
+): JSX.Element {
+  return (
+    <Provider store={store}>
+      <ProductsProviderContent {...props} />
+    </Provider>
   );
 }

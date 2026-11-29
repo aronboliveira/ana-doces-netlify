@@ -1,3 +1,4 @@
+import { useAppSelector } from "../config/reduxHooks";
 import styles from "./MaintenanceBar.module.scss";
 
 interface MaintenanceBarProps {
@@ -9,6 +10,12 @@ export default function MaintenanceBar({
   onShowModal,
   onDismiss,
 }: MaintenanceBarProps): JSX.Element {
+  const maintenanceMode = useAppSelector(
+    state => state.systemConfig.maintenanceMode
+  );
+  // Feature flag off: render nothing (no maintenance header bar).
+  if (!maintenanceMode) return <></>;
+
   return (
     <div
       className={styles["maintenance-bar"]}

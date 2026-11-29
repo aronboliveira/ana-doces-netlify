@@ -88,9 +88,28 @@ describe("ProductsProvider Component", () => {
     // render (React assigns it at commit, before this effect runs), so
     // the only way to exercise the catch branch is to make useRef itself
     // return undefined for this render, which throws on the .current read.
+    // The Redux Provider (and react-redux hooks) also call useRef during the
+    // same render, so stub only the first useRef(null) — ProductsProvider's
+    // menuRef — and delegate every other call to the real implementation.
+    const realUseRef = ReactModule.useRef;
+    let stubbed = false;
     const useRefSpy = jest
       .spyOn(ReactModule, "useRef")
-      .mockReturnValueOnce(undefined);
+      .mockImplementation((initial: unknown) => {
+        // Always call the real hook so React's hook slots stay aligned;
+        // only the menuRef's value is forced to an empty ref object.
+        const ref = realUseRef(initial);
+        if (!stubbed && initial === null) {
+          stubbed = true;
+          return {
+            get current() {
+              return undefined;
+            },
+            set current(_value: unknown) {},
+          } as any;
+        }
+        return ref;
+      });
 
     render(<ProductsProvider {...defaultProps} />);
 

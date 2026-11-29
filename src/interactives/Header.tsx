@@ -39,6 +39,8 @@ export default function Header(): JSX.Element {
       <a href="#mainEl" className="skip-to-content">
         Pular para o conteúdo principal
       </a>
+      {/* Both maintenance components self-gate on the Redux
+          systemConfig.maintenanceMode flag (0 = no render at all). */}
       {isBarVisible && (
         <MaintenanceBar onShowModal={reopenModal} onDismiss={hideBar} />
       )}

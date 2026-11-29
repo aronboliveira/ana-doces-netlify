@@ -25,7 +25,7 @@ export default function AnaDocesApp(): JSX.Element {
   const [finished, setFinish] = useState<boolean>(false);
   const context = useContext<voidishAppContext>(AppContext);
   if (!context) throw new Error(`No valid context found.`);
-  const { rootsState, setRoot } = context;
+  const { rootsState, setRoot, deleteRoot } = context;
   useEffect(() => {
     const mainEl =
       document.getElementById("mainRoot") ??
@@ -1015,19 +1015,19 @@ export default function AnaDocesApp(): JSX.Element {
     const clearLocalRoots = (): void => {
       if (rootsState.has("productsRoot")) {
         rootsState.get("productsRoot").unmount();
-        rootsState.delete("productRoot");
+        deleteRoot?.("productRoot");
       }
       if (rootsState.has(`rootTab`)) {
         rootsState.get(`rootTab`).unmount();
-        rootsState.delete("rootTab");
+        deleteRoot?.("rootTab");
       }
       if (rootsState.has(`divBtns`)) {
         rootsState.get(`divBtns`).unmount();
-        rootsState.delete("divBtns");
+        deleteRoot?.("divBtns");
       }
       if (rootsState.has("divCallers")) {
         rootsState.get(`divCallers`).unmount();
-        rootsState.delete("divCallers");
+        deleteRoot?.("divCallers");
       }
     };
     setInterval(() => {

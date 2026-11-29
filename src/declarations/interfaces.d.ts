@@ -7,6 +7,7 @@ import { NavigateFunction, SetURLSearchParams } from "react-router-dom";
 export interface AppContextProps {
   rootsState: Map<string, Root>;
   setRoot: (id: string, root: Root) => Promise<void>;
+  deleteRoot?: (id: string) => void;
 }
 
 export interface DlgProps {

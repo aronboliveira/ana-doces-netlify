@@ -6,26 +6,25 @@ import { ErrorBoundary } from "react-error-boundary";
 import { htmlElementNotFound } from "./handlersErrors";
 import { TableOrders } from "./tableComponents/TableOrders";
 import CopyButtonsDiv from "./buttons/CopyButtonsDiv";
-import { looseNum, voidishRoot } from "./declarations/types";
 import HomeFallback from "./routing/HomeFallback";
 import AppProvider from "./routing/AppProvider";
 import Header from "./interactives/Header";
 import { watchLabels } from "./handlersCmn";
+import { Provider } from "react-redux";
+import {
+  INDEX_ROOT_KEYS,
+  getRoot,
+  registerRoot,
+  store,
+} from "./config/store";
 import "./styles/gStyle.scss";
 import "./styles/style.scss";
 import "./styles/fonts.scss";
 import "./styles/styleFix.scss";
 
-export const mainItems: { listMainItems: Array<looseNum[]> } = {
-  listMainItems: [],
-};
+// basePath is static configuration; the mutable globals (mainItems, pathInfo,
+// root handles, roots registry) now live in the Redux store (src/config/store.ts).
 export const basePath = location.pathname;
-export const pathInfo = {
-  currentPath: location.href,
-  prevPath: location.href,
-};
-let productsRooted: voidishRoot = undefined;
-let mainRoot: voidishRoot = undefined;
 
 (async () => {
   const mainEl = document.querySelector("main");
@@ -34,7 +33,11 @@ let mainRoot: voidishRoot = undefined;
       throw htmlElementNotFound(mainEl, `validation of <main>`, [
         "HTMLElement",
       ]);
-    if (!mainRoot) mainRoot = createRoot(mainEl);
+    let mainRoot = getRoot(INDEX_ROOT_KEYS.main);
+    if (!mainRoot) {
+      mainRoot = createRoot(mainEl);
+      registerRoot(INDEX_ROOT_KEYS.main, mainRoot);
+    }
     mainRoot.render(<AppProvider />);
   } catch (e) {
     console.error(
@@ -52,7 +55,11 @@ let mainRoot: voidishRoot = undefined;
               throw htmlElementNotFound(mainEl, `validation of <main>`, [
                 "HTMLElement",
               ]);
-            if (!mainRoot) mainRoot = createRoot(mainEl);
+            let mainRoot = getRoot(INDEX_ROOT_KEYS.main);
+            if (!mainRoot) {
+              mainRoot = createRoot(mainEl);
+              registerRoot(INDEX_ROOT_KEYS.main, mainRoot);
+            }
             mainRoot.render(<HomeFallback />);
           } catch (e) {
             console.error(
@@ -72,7 +79,11 @@ let mainRoot: voidishRoot = undefined;
             const productRoot = document.querySelector("#productsRoot");
             try {
               if (productRoot instanceof HTMLElement) {
-                if (!productsRooted) productsRooted = createRoot(productRoot);
+                let productsRooted = getRoot(INDEX_ROOT_KEYS.products);
+                if (!productsRooted) {
+                  productsRooted = createRoot(productRoot);
+                  registerRoot(INDEX_ROOT_KEYS.products, productsRooted);
+                }
                 if (productRoot.querySelector(".spinner")) {
                   const ProductsProviderCall = (
                     <ProductsProvider
@@ -773,7 +784,11 @@ try {
   const header = document.querySelector("header");
   if (!(header instanceof HTMLElement))
     throw htmlElementNotFound(header, `validation of <header>`);
-  createRoot(header).render(<Header />);
+  createRoot(header).render(
+    <Provider store={store}>
+      <Header />
+    </Provider>
+  );
 } catch (e) {
   console.error(
     `Error rendering elements for Header:\n${(e as Error).message}`

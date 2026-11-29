@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { nullishDlg } from "../declarations/types";
 import { isClickOutside } from "../handlersCmn";
+import { useAppSelector } from "../config/reduxHooks";
 import styles from "./MaintenanceModal.module.scss";
 
 interface MaintenanceModalProps {
@@ -11,6 +12,9 @@ export default function MaintenanceModal({
   onDismiss,
 }: MaintenanceModalProps): JSX.Element {
   const dialogRef = useRef<nullishDlg>(null);
+  const maintenanceMode = useAppSelector(
+    state => state.systemConfig.maintenanceMode
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -48,6 +52,9 @@ export default function MaintenanceModal({
       previousFocus?.focus();
     };
   }, [onDismiss]);
+
+  // Feature flag off: render nothing (no dialog, no ::backdrop cover).
+  if (!maintenanceMode) return <></>;
 
   return (
     <dialog
