@@ -16,7 +16,7 @@
     "module": "ES2022" /* Specify what module code is generated. */,
     "resolveJsonModule": true /* Enable importing .json files. */,
     "allowImportingTsExtensions": true,
-    "types": ["vite/client"],
+    "types": ["vite/client", "node"],
 
     /* Interop Constraints */
     "isolatedModules": true /* Ensure that each file can be safely transpiled without relying on other imports. */,
