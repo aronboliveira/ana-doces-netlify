@@ -8,8 +8,9 @@ import { adjustIdentifiers, syncAriaStates } from "../handlersCmn";
 import useMaintenanceMode from "../hooks/useMaintenanceMode";
 const InfosModal = lazy(() => import("../modals/InfosModal"));
 const MaintenanceModal = lazy(() => import("../modals/MaintenanceModal"));
-import MaintenanceBar from "./MaintenanceBar";
+const MaintenanceBar = lazy(() => import("./MaintenanceBar"));
 import styles from "../styles/Header.module.scss";
+const HeaderFallback = () => <ErrorIcon fill={true} />;
 
 export default function Header(): JSX.Element {
   const mainRef = useRef<nullishDiv>(null);
@@ -35,14 +36,16 @@ export default function Header(): JSX.Element {
     }
   }, [mainRef]);
   return (
-    <ErrorBoundary FallbackComponent={() => <ErrorIcon fill={true} />}>
+    <ErrorBoundary FallbackComponent={HeaderFallback}>
       <a href="#mainEl" className="skip-to-content">
         Pular para o conteúdo principal
       </a>
       {/* Both maintenance components self-gate on the Redux
           systemConfig.maintenanceMode flag (0 = no render at all). */}
       {isBarVisible && (
-        <MaintenanceBar onShowModal={reopenModal} onDismiss={hideBar} />
+        <Suspense fallback={null}>
+          <MaintenanceBar onShowModal={reopenModal} onDismiss={hideBar} />
+        </Suspense>
       )}
       {isModalOpen && (
         <Suspense fallback={null}>

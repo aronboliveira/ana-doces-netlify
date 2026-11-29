@@ -1,4 +1,4 @@
-import { createContext, useCallback } from "react";
+import { createContext, useCallback, useMemo } from "react";
 import { Provider } from "react-redux";
 import { Root } from "react-dom/client";
 import { voidishAppContext } from "src/declarations/types";
@@ -25,10 +25,13 @@ function AppProviderContent() {
       [dispatch],
     );
 
+  const contextValue = useMemo(
+    () => ({ rootsState, setRoot, deleteRoot: deleteRegisteredRoot }),
+    [rootsState, setRoot, deleteRegisteredRoot]
+  );
+
   return (
-    <AppContext.Provider
-      value={{ rootsState, setRoot, deleteRoot: deleteRegisteredRoot }}
-    >
+    <AppContext.Provider value={contextValue}>
       <Router>
         <Routes>
           <Route path="*" element={<AnaDocesApp />} />
