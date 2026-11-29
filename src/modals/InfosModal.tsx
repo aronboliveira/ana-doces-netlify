@@ -18,7 +18,7 @@ import DeliveryOption from "../interactives/DeliveryOption";
 import WpIcon from "../icons/WpIcon";
 import InstIcon from "../icons/InstIcon";
 import AuthorDetails from "../interactives/AuthorDetails";
-import styles from "./InfosModal.module.scss";
+import styles from "../styles/InfosModal.module.scss";
 
 export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
   const accordionId = "accordionSobre";

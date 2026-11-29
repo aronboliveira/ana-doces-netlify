@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { htmlElementNotFound } from "../handlersErrors";
-import styles from "./SuboptionsCont.module.scss";
+import styles from "../styles/SuboptionsCont.module.scss";
 import {
   normalizeSpacing,
   recalculateByOption,

@@ -1,6 +1,6 @@
 import { ProductGridProps } from "../declarations/interfaces";
 import { Suspense, lazy, memo, useState, useRef, useEffect, useMemo, useCallback } from "react";
-import styles from "./ProductGrid.module.scss";
+import styles from "../styles/ProductGrid.module.scss";
 import {
   elementNotFound,
   stringError,

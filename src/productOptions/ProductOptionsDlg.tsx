@@ -32,7 +32,7 @@ import SuboptionsCont from "../suboptions/SuboptionsCont";
 import Spinner from "../callers/Spinner";
 import { useParams } from "react-router-dom";
 import SearchBar from "../interactives/SearchBar";
-import styles from "./ProductOptionsDlg.module.scss";
+import styles from "../styles/ProductOptionsDlg.module.scss";
 
 export default function ProductOptionsDlg({
   shouldShowOptions = true,

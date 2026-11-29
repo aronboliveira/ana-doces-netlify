@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { nullishDlg } from "../declarations/types";
 import { isClickOutside } from "../handlersCmn";
 import { useAppSelector } from "../config/reduxHooks";
-import styles from "./MaintenanceModal.module.scss";
+import styles from "../styles/MaintenanceModal.module.scss";
 
 interface MaintenanceModalProps {
   onDismiss: () => void;

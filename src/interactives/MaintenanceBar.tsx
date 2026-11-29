@@ -1,5 +1,5 @@
 import { useAppSelector } from "../config/reduxHooks";
-import styles from "./MaintenanceBar.module.scss";
+import styles from "../styles/MaintenanceBar.module.scss";
 
 interface MaintenanceBarProps {
   onShowModal: () => void;

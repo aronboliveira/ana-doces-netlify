@@ -1,6 +1,6 @@
 import { OrderProps } from "../declarations/interfaces";
 import { ErrorBoundary } from "react-error-boundary";
-import styles from "./OrderRow.module.scss";
+import styles from "../styles/OrderRow.module.scss";
 import OrderTitle from "./OrderTitle";
 import OrderQuantity from "./OrderQuantity";
 import OrderRemove from "./OrderRemove";

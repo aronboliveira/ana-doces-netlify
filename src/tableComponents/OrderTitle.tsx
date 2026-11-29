@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { OrderTitleProps } from "../declarations/interfaces";
-import styles from "../tableComponents/OrderRow.module.scss";
+import styles from "../styles/OrderRow.module.scss";
 import { nullishCel } from "../declarations/types";
 
 export default function OrderTitle(props: OrderTitleProps): JSX.Element {

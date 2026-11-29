@@ -16,7 +16,7 @@ import {
   textTransformPascal,
 } from "../handlersCmn";
 import { SearchBarProps } from "../declarations/interfaces";
-import styles from "./SearchBar.module.scss";
+import styles from "../styles/SearchBar.module.scss";
 
 export default function SearchBar(props: SearchBarProps): JSX.Element {
   const searchRef = useRef<nullishDiv>(null);

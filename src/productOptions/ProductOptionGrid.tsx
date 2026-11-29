@@ -1,6 +1,6 @@
 import { ProductOptionsProps } from "../declarations/interfaces";
 import { memo, useRef, useEffect } from "react";
-import styles from "./ProductOptionGrid.module.scss";
+import styles from "../styles/ProductOptionGrid.module.scss";
 import {
   nullishBtn,
   nullishLi,

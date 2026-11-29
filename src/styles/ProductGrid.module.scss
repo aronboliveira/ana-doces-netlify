@@ -1,4 +1,4 @@
-@use '../styles/abstracts/variables' as *;
+@use 'abstracts/variables' as *;
 
 .product {}                   // block: <li> wrapper
 .product__info {}             // element: product info container

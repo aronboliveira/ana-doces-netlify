@@ -1,5 +1,5 @@
 import { OrderProps } from "src/declarations/interfaces";
-import styles from "../tableComponents/OrderRow.module.scss";
+import styles from "../styles/OrderRow.module.scss";
 import {
   baseFestValues,
   baseMappedValues,

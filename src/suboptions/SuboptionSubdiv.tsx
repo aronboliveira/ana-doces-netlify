@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import { SubotpionsSubDivProps } from "../declarations/interfaces";
-import styles from "./SuboptionsCont.module.scss";
+import styles from "../styles/SuboptionsCont.module.scss";
 import { nullishDiv } from "../declarations/types";
 import { htmlElementNotFound } from "../handlersErrors";
 import { ErrorBoundary } from "react-error-boundary";

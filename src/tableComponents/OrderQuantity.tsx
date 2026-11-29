@@ -1,6 +1,6 @@
 import { OrderQuant } from "../declarations/interfaces";
 import { useRef, useEffect } from "react";
-import styles from "../tableComponents/OrderRow.module.scss";
+import styles from "../styles/OrderRow.module.scss";
 import { nullishCel, nullishOutp } from "../declarations/types";
 import { htmlElementNotFound } from "../handlersErrors";
 

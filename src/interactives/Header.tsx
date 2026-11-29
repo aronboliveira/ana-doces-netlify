@@ -9,7 +9,7 @@ import useMaintenanceMode from "../hooks/useMaintenanceMode";
 const InfosModal = lazy(() => import("../modals/InfosModal"));
 const MaintenanceModal = lazy(() => import("../modals/MaintenanceModal"));
 import MaintenanceBar from "./MaintenanceBar";
-import styles from "./Header.module.scss";
+import styles from "../styles/Header.module.scss";
 
 export default function Header(): JSX.Element {
   const mainRef = useRef<nullishDiv>(null);
