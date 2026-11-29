@@ -1,5 +1,5 @@
 import { Root, Dispatch, SetStateAction } from "react";
-import { Product } from "./classes";
+import { Product, ProductOption } from "./classes";
 import { ReactText, looseNum, nullishEl, voidishEl } from "./types";
 
 import { NavigateFunction, SetURLSearchParams } from "react-router-dom";
@@ -21,8 +21,31 @@ export interface SearchBarProps {
   setSearchParams?: SetURLSearchParams;
 }
 
+/** Recursive seed shape for an option. Sub-options reuse the same interface,
+ * so catalogs can declare nested groups without introducing a new type. */
+export interface ProductOptionSeed {
+  readonly name: string;
+  readonly price: string;
+  readonly description: string;
+  readonly id?: looseNum;
+  readonly subOptions?: ReadonlyArray<ProductOptionSeed>;
+}
+
+/** One catalog entry: [name, price, image, description, options]. */
+export type ProductSeed = readonly [
+  name: string,
+  price: string,
+  image: string,
+  description: string,
+  options: ProductOption[],
+];
+
+/** Interface for the whole static catalog — consumers depend on this shape,
+ * not on the literal arrays previously inlined in JSX. */
+export interface ProductCatalog extends ReadonlyArray<ProductSeed> {}
+
 export interface ProductsProviderProps extends SearchBarProps {
-  products: Array<Product>;
+  products: ReadonlyArray<Product>;
   root?: Root | nullishEl;
 }
 
