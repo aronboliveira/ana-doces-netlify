@@ -1,6 +1,7 @@
 import { SpinnerComponentProps } from "../declarations/interfaces";
 import { ErrorBoundary } from "react-error-boundary";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
+const SpinnerFallback = () => <ErrorMessageComponent message="Erro carregando o indicador de carregamento" />;
 
 export default function Spinner({
   spinnerClass = "spinner-border",
@@ -9,9 +10,7 @@ export default function Spinner({
 }: SpinnerComponentProps): JSX.Element {
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando o indicador de carregamento" />
-      )}
+      FallbackComponent={SpinnerFallback}
     >
       <div className={`${spinnerClass} ${spinnerColor} spinner`} role="status">
         <span className="visually-hidden">{`${message}`}</span>

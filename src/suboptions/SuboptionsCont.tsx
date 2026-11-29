@@ -7,6 +7,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 import SuboptionsSubDiv from "./SuboptionSubdiv";
 import { syncAriaStates } from "../handlersCmn";
+const SuboptionscontFallback = () => <ErrorMessageComponent message="Erro carregando o container de opções" />;
 
 export default function SuboptionsCont({
   subOptions,
@@ -43,9 +44,7 @@ export default function SuboptionsCont({
   }, [mainRef, subOptions]);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando o container de opções" />
-      )}
+      FallbackComponent={SuboptionscontFallback}
     >
       <div
         className={`opGroup ${styles.suboptions}`}

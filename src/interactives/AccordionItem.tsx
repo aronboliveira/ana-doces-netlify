@@ -1,7 +1,7 @@
 import { ErrorBoundary } from "react-error-boundary";
 import { AccordItemProps } from "../declarations/interfaces";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
-import { useRef, useEffect, useCallback, type MouseEvent } from "react";
+import { useRef, useEffect, useCallback, memo, type MouseEvent } from "react";
 import { nullishBtn, nullishDiv, nullishHeading } from "../declarations/types";
 import { htmlElementNotFound } from "../handlersErrors";
 import {
@@ -11,8 +11,9 @@ import {
   syncAriaStates,
 } from "../handlersCmn";
 import { basePath } from "../index";
+const AccordionitemFallback = () => <ErrorMessageComponent message="Erro carregando item do acordeão" />;
 
-export default function AccordionItem({
+function AccordionItem({
   parentId,
   baseId,
   headerText,
@@ -91,9 +92,7 @@ export default function AccordionItem({
   );
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando item do acordeão" />
-      )}
+      FallbackComponent={AccordionitemFallback}
     >
       <div
         className="accordion-item"
@@ -136,3 +135,5 @@ export default function AccordionItem({
     </ErrorBoundary>
   );
 }
+
+export default memo(AccordionItem);

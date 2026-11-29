@@ -4,6 +4,7 @@ import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 import { ErrorBoundary } from "react-error-boundary";
 import DirectCaller from "../callers/DirectCaller";
 import { htmlElementNotFound } from "src/handlersErrors";
+const CopybuttonsdivFallback = () => <ErrorMessageComponent message="Erro carregando botões para cópia" />;
 
 export default function CopyButtonsDiv(): JSX.Element {
   useEffect(() => {
@@ -11,9 +12,7 @@ export default function CopyButtonsDiv(): JSX.Element {
   }, []);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando botões para cópia" />
-      )}
+      FallbackComponent={CopybuttonsdivFallback}
     >
       <div className="divMain" id="confirmDiv">
         <button

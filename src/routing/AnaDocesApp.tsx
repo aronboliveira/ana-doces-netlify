@@ -15,6 +15,7 @@ import { voidishAppContext } from "../declarations/types";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { adjustIdentifiers } from "../handlersCmn";
 import { basePath } from "../index";
+const AnadocesappFallback = () => <ErrorMessageComponent message="Erro carregando a página" />;
 
 export default function AnaDocesApp(): JSX.Element {
   const navigate = useNavigate(),
@@ -373,9 +374,7 @@ export default function AnaDocesApp(): JSX.Element {
   }, []);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando a página" />
-      )}
+      FallbackComponent={AnadocesappFallback}
     >
       <div id="mainRoot" className="mainRoot">
         <Spinner

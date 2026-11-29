@@ -13,6 +13,7 @@ import { createRoot } from "react-dom/client";
 import BehanceIcon from "../icons/BehanceIcon";
 import GithubIcon from "../icons/GitHubIcon";
 import LinkedinIcon from "../icons/LinkedinIcon";
+const AuthortextFallback = () => <ErrorMessageComponent message="Erro gerando descrição para autor!" />;
 
 export default function AuthorText(props: AuthorTextProps): JSX.Element {
   const mainRef = useRef<nullishDiv>(null);
@@ -51,9 +52,7 @@ export default function AuthorText(props: AuthorTextProps): JSX.Element {
   }, [mainRef, props.authorName]);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro gerando descrição para autor!" />
-      )}
+      FallbackComponent={AuthortextFallback}
     >
       <div
         ref={mainRef}

@@ -11,6 +11,7 @@ import { QRCodeCallerProps } from "../declarations/interfaces";
 import { nullishAnchor } from "../declarations/types";
 import Spinner from "./Spinner";
 import { Root, createRoot } from "react-dom/client";
+const QrcwpcallerFallback = () => <ErrorMessageComponent message="Erro carregando o link" />;
 
 export default function QRCWpCaller({
   innerTextL,
@@ -69,9 +70,7 @@ export default function QRCWpCaller({
   ] = useState<boolean>(false);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message={`Erro carregando o link`} />
-      )}
+      FallbackComponent={QrcwpcallerFallback}
     >
       <a
         ref={aRef}

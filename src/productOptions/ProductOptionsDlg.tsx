@@ -1,5 +1,5 @@
 import { ProductOptionsDlgProps } from "../declarations/interfaces";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useMemo } from "react";
 import { Root, createRoot } from "react-dom/client";
 import {
   nullishDlg,
@@ -34,6 +34,10 @@ import { useParams } from "react-router-dom";
 import SearchBar from "../interactives/SearchBar";
 import styles from "../styles/ProductOptionsDlg.module.scss";
 
+const ProductOptionsDlgFallback = () => (
+  <ErrorMessageComponent message="Erro carregando janela modal!" />
+);
+
 export default function ProductOptionsDlg({
   shouldShowOptions = true,
   options = [],
@@ -41,6 +45,18 @@ export default function ProductOptionsDlg({
   root = null,
   setOptions = undefined,
 }: ProductOptionsDlgProps): JSX.Element {
+  const fallbackDialog = useMemo(
+    () => (
+      <ProductOptionsDlg
+        setOptions={setOptions}
+        shouldShowOptions={shouldShowOptions}
+        options={options}
+        root={root}
+        subOptions={subOptions}
+      />
+    ),
+    [options, setOptions, shouldShowOptions, subOptions, root]
+  );
   const params = useParams<{ options: string; subOptions: string }>();
   if (params.options && params.subOptions) {
     options = JSON.parse(
@@ -116,15 +132,7 @@ export default function ProductOptionsDlg({
                             desc={option.desc}
                             price={option.price}
                             _id={option.id}
-                            root={
-                              <ProductOptionsDlg
-                                setOptions={setOptions}
-                                shouldShowOptions={shouldShowOptions}
-                                options={options}
-                                root={root}
-                                subOptions={subOptions}
-                              />
-                            }
+                            root={fallbackDialog}
                           />
                         }
                       />
@@ -138,15 +146,7 @@ export default function ProductOptionsDlg({
                       desc={option.desc}
                       _id={option.id}
                       __id={option.__id}
-                      root={
-                        <ProductOptionsDlg
-                          setOptions={setOptions}
-                          shouldShowOptions={shouldShowOptions}
-                          options={options}
-                          root={root}
-                          subOptions={subOptions}
-                        />
-                      }
+                      root={fallbackDialog}
                     />
                   </ErrorBoundary>
                 ) : (
@@ -165,15 +165,7 @@ export default function ProductOptionsDlg({
                             desc={option.desc}
                             price={option.price}
                             _id={option.id}
-                            root={
-                              <ProductOptionsDlg
-                                setOptions={setOptions}
-                                shouldShowOptions={shouldShowOptions}
-                                options={options}
-                                root={root}
-                                subOptions={subOptions}
-                              />
-                            }
+                            root={fallbackDialog}
                           />
                         }
                       />
@@ -186,15 +178,7 @@ export default function ProductOptionsDlg({
                       desc={option.desc}
                       _id={option.id}
                       __id={option.__id}
-                      root={
-                        <ProductOptionsDlg
-                          setOptions={setOptions}
-                          shouldShowOptions={shouldShowOptions}
-                          options={options}
-                          root={root}
-                          subOptions={subOptions}
-                        />
-                      }
+                      root={fallbackDialog}
                     />
                   </ErrorBoundary>
                 );
@@ -569,11 +553,7 @@ export default function ProductOptionsDlg({
     };
   }, [setOptions, shouldShowOptions]);
   return (
-    <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message={"Erro carregando janela modal!"} />
-      )}
-    >
+    <ErrorBoundary FallbackComponent={ProductOptionsDlgFallback}>
       {shouldShowOptions && (
         <dialog
           className={`modal-content ${styles['product-options__dialog']}`}

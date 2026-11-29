@@ -20,6 +20,7 @@ import WpIcon from "../icons/WpIcon";
 import InstIcon from "../icons/InstIcon";
 import AuthorDetails from "../interactives/AuthorDetails";
 import styles from "../styles/InfosModal.module.scss";
+const InfosmodalFallback = () => <ErrorMessageComponent message="Erro carregando modal de informações!" />;
 
 export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
   const accordionId = "accordionSobre";
@@ -513,9 +514,7 @@ export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
   }, []);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando modal de informações!" />
-      )}
+      FallbackComponent={InfosmodalFallback}
     >
       {state && (
         <dialog

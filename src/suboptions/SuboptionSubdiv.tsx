@@ -7,6 +7,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 import SuboptionInp from "./SuboptionInp";
 import { handleDoubleClick, syncAriaStates } from "../handlersCmn";
+const SuboptionsubdivFallback = () => <ErrorMessageComponent message="Erro carregando o container de opções" />;
 
 export default function SuboptionsSubDiv({
   subOptionsList,
@@ -183,9 +184,7 @@ export default function SuboptionsSubDiv({
   }, [isLoaded]);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando o container de opções" />
-      )}
+      FallbackComponent={SuboptionsubdivFallback}
     >
       <div
         className={`opSubGroup form-check ${styles['suboptions__group']}`}

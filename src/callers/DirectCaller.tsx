@@ -13,6 +13,7 @@ import { DirectCallerProps } from "../declarations/interfaces";
 import { nullishAnchor, nullishBtn } from "../declarations/types";
 import WpIcon from "../icons/WpIcon";
 import ErrorIcon from "../icons/ErrorIcon";
+const DirectcallerFallback = () => <ErrorMessageComponent message="Erro carregando o link" />;
 
 export default function DirectCaller({
   innerTextL,
@@ -67,9 +68,7 @@ export default function DirectCaller({
   };
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message={`Erro carregando o link`} />
-      )}
+      FallbackComponent={DirectcallerFallback}
     >
       <button
         type="button"

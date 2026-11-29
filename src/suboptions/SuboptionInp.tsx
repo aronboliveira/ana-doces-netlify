@@ -11,6 +11,7 @@ import { nullishInp, nullishLab } from "../declarations/types";
 import { SuboptionProp } from "../declarations/interfaces";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 import { ErrorBoundary } from "react-error-boundary";
+const SuboptioninpFallback = () => <ErrorMessageComponent message="Erro carregando a opção" />;
 
 export default function SuboptionInp({
   option,
@@ -113,9 +114,7 @@ export default function SuboptionInp({
   }, [isDefined, inpRef, idx, inpType, option]);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando a opção" />
-      )}
+      FallbackComponent={SuboptioninpFallback}
     >
       <label className={`subopLab form-check-label ${styles['suboptions__label']}`} ref={labRef}>
         <input

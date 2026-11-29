@@ -1,5 +1,5 @@
 import { htmlElementNotFound } from "../handlersErrors";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import { AuthorTextProps } from "../declarations/interfaces";
 import { nullishDetail } from "../declarations/types";
 import {
@@ -9,7 +9,7 @@ import {
 } from "../handlersCmn";
 import AuthorText from "./AuthorText";
 
-export default function AuthorDetails(props: AuthorTextProps): JSX.Element {
+function AuthorDetails(props: AuthorTextProps): JSX.Element {
   const normalizedId = normalizeSpacing(props.authorTitle);
   const detailRef = useRef<nullishDetail>(null);
   useEffect(() => {
@@ -80,3 +80,5 @@ export default function AuthorDetails(props: AuthorTextProps): JSX.Element {
     </details>
   );
 }
+
+export default memo(AuthorDetails);

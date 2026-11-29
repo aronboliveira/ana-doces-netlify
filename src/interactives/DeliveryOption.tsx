@@ -1,5 +1,5 @@
 import { htmlElementNotFound } from "../handlersErrors";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import { DeliveryOptsProps } from "../declarations/interfaces";
 import { nullishDetail, nullishLi } from "../declarations/types";
 import {
@@ -9,7 +9,7 @@ import {
   syncAriaStates,
 } from "../handlersCmn";
 
-export default function DeliveryOption(props: DeliveryOptsProps): JSX.Element {
+function DeliveryOption(props: DeliveryOptsProps): JSX.Element {
   const mainRef = useRef<nullishLi>(null);
   const detailRef = useRef<nullishDetail>(null);
   useEffect(() => {
@@ -114,3 +114,5 @@ export default function DeliveryOption(props: DeliveryOptsProps): JSX.Element {
     </li>
   );
 }
+
+export default memo(DeliveryOption);

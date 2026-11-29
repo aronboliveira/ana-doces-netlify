@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, memo } from "react";
 import { htmlElementNotFound } from "../handlersErrors";
 import { ErrorBoundary } from "react-error-boundary";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
@@ -9,8 +9,9 @@ import {
   syncAriaStates,
 } from "../handlersCmn";
 import { nullishDiv } from "../declarations/types";
+const AuthorcardFallback = () => <ErrorMessageComponent message="Erro carregando card de autor!" />;
 
-export default function AuthorCard({
+function AuthorCard({
   authorName,
   authorDetails,
   imgSrc,
@@ -40,9 +41,7 @@ export default function AuthorCard({
   }, [authorName, normalizedAuthorName]);
   return (
     <ErrorBoundary
-      FallbackComponent={() => (
-        <ErrorMessageComponent message="Erro carregando card de autor!" />
-      )}
+      FallbackComponent={AuthorcardFallback}
     >
       <div className="form-control authorMainDiv" ref={mainRef}>
         <figure className="authorFig" id={`${normalizedAuthorName}Fig`}>
@@ -66,3 +65,5 @@ export default function AuthorCard({
     </ErrorBoundary>
   );
 }
+
+export default memo(AuthorCard);
