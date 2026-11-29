@@ -220,7 +220,7 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Accessibility audit**: COMPLETE — critical + important fixes applied.
 - **SEO**: COMPLETE — meta tags, JSON-LD, semantic HTML.
 - **Task B (Maintenance)**: COMPLETE — useMaintenanceMode hook, MaintenanceModal, MaintenanceBar.
-- **Test suites**: ALL 42 suites passing (237/237 tests) after Claude agent's fixes.
+- **Test suites**: ALL 43 suites passing (238/238 tests) after Claude agent's fixes.
 - **Dependency hygiene (2026-11-29)**: `npm audit` clean (0 vulnerabilities) via scoped `glob`/`minimatch` overrides; Babel aligned to 7.x for Jest 30 compatibility.
 - **Maintenance feature flag (2026-11-29)**: `maintenance_mode=0|1` in root `.env` (currently `1`); read by `src/config/maintenance.ts`, stored in Redux `systemConfig.maintenanceMode`, and enforced by self-gating renders in `MaintenanceModal`/`MaintenanceBar`.
 - **Global state lifted to Redux (2026-11-29)**: former module globals in `src/index.tsx` (`mainItems`, `pathInfo`, root handles) and the `AppContext` roots registry now live in the `app` and `roots` slices; `basePath` stays a static config constant. `AppProvider` and `ProductsProvider` self-wrap with `<Provider>` because they are mounted into separate React roots.
@@ -242,6 +242,7 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **TDD**: Testing Trophy — mostly integration tests over heavy-mock unit tests.
 - **DRY/YAGNI**: Apply without hurting clarity.
 - **Commits**: Granular, one logical change per commit. Never commit broken/unverified state.
+- **Declaration files**: Every `*.d.ts` must live in `src/declarations/`; the only exceptions kept at `src/` root are `jsx.d.ts` and `vite-env.d.ts`. Enforced by `src/tests/declarations/layout.spec.ts`.
 - **Scratch areas**: `.tmp/` and `utils/.llms/` are gitignored — local dev artifacts only.
 - **No secrets**: Never print or commit secrets. None exist in this repo currently.
 - **ESLint**: Flat config at `eslint.config.js`. Rules: `no-restricted-globals: off`, `react-hooks/exhaustive-deps: off`, `react/react-in-jsx-scope: off`, `react/prop-types: off`.
