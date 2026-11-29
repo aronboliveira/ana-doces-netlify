@@ -1,3 +1,4 @@
+import { ASSET_PATHS } from "../config/assetPaths";
 import { useEffect, useRef } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { DlgProps } from "../declarations/interfaces";
@@ -824,7 +825,7 @@ export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
                   <AuthorCard
                     authorName="Ana Cristina Barbosa de Oliveira"
                     authorDetails="Confeiteira e Gestora comercial com experiência em Representação comercial"
-                    imgSrc="/img/ana_cristina.jpeg"
+                    imgSrc={ASSET_PATHS.img.authors.cristina}
                   />
                 }
                 defShow={false}

@@ -1,13 +1,14 @@
 import { capitalizeFirstLetter } from "../handlersCmn";
 import { ProductOptionsProps } from "./interfaces";
 import { looseNum } from "./types";
+import { ASSET_PATHS } from "../config/assetPaths";
 
 export class Product {
   readonly #id: looseNum;
   constructor(
     public _name: string,
     public price: looseNum = "Preço Indefinido",
-    public imgSrc: string = "../public/img/x-octagon.svg",
+    public imgSrc: string = ASSET_PATHS.legacy.placeholder,
     public detail: string = "Detalhes Indefinidos",
     public options: ProductOption[] = [],
     public id: looseNum = "noGivenId"
@@ -20,7 +21,7 @@ export class Product {
     });
     this._name = capitalizeFirstLetter(_name) || "Nome Invalidado";
     this.price = price || "Preço Invalidado";
-    this.imgSrc = imgSrc || "/img/x-octagon.svg";
+    this.imgSrc = imgSrc || ASSET_PATHS.img.placeholder;
     this.detail = capitalizeFirstLetter(detail) || "Detalhes Invalidados";
     this.#id = id || "invalidId";
     this.options = options

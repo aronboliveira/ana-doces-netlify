@@ -1,3 +1,4 @@
+import { ASSET_PATHS } from "src/config/assetPaths";
 import { Product, ProductOption } from "../../../declarations/classes";
 
 describe("Product Class", () => {
@@ -5,7 +6,7 @@ describe("Product Class", () => {
     const product = new Product("Test Product");
     expect(product._name).toBe("Test Product");
     expect(product.price).toBe("Preço Indefinido");
-    expect(product.imgSrc).toBe("../public/img/x-octagon.svg");
+    expect(product.imgSrc).toBe(ASSET_PATHS.legacy.placeholder);
     expect(product.detail).toBe("Detalhes Indefinidos");
     expect(product.options).toEqual([]);
     expect(product._id).toBe("noGivenId");

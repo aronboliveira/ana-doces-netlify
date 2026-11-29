@@ -19,6 +19,7 @@ import { Provider } from "react-redux";
 import { nullishMenu } from "../declarations/types";
 import SearchBar from "../interactives/SearchBar";
 import { basePath } from "../index";
+import { ASSET_PATHS } from "../config/assetPaths";
 import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { setMainItems, store } from "../config/store";
 
@@ -131,7 +132,7 @@ function ProductsProviderContent({
             name={product._name}
             id={product.id.toString().replaceAll(/\s/g, "-") ?? "noId"}
             price={product.price}
-            imgSrc={product.imgSrc ?? "/img/x-octagon.svg"}
+            imgSrc={product.imgSrc ?? ASSET_PATHS.img.placeholder}
             detail={product.detail}
             options={product.options}
             subOptions={

@@ -1,12 +1,13 @@
 import { Product, ProductOption } from "../declarations/classes";
 import type { ProductCatalog } from "../declarations/interfaces";
+import { ASSET_PATHS } from "../config/assetPaths";
 
 /** Static menu catalog, formerly an inline array literal in AnaDocesApp. */
 export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Brownie Simples",
     "8,00",
-    "/img/simples_brownie_generic.jpeg",
+    ASSET_PATHS.img.products.brownieSimples,
     `Massa cremosa e macia, feita com o mais puro chocolate nobre meio-amargo e com opção de nozes de nogueira.`,
     Product.fabricOption([
       [
@@ -24,7 +25,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Brownie Recheado",
     "12,00",
-    "/img/brownie_generic.jpeg",
+    ASSET_PATHS.img.products.brownieRecheado,
     `Massa cremosa e macia, feita com o mais puro chocolate nobre, com diversos sabores de recheios especiais disponíveis. Duas fatias de brownies unidas por uma camada saborosa de recheio.`,
     Product.fabricOption([
       [
@@ -92,7 +93,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Mini Brownie Recheado",
     "4,00",
-    "/img/mini_brownie_generic.jpeg",
+    ASSET_PATHS.img.products.miniBrownieRecheado,
     "Versão compactada do saboroso Brownie Recheado, com diversos sabores de recheios especiais disponíveis.",
     Product.fabricOption([
       [
@@ -165,7 +166,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Cookie Recheado",
     "12,00",
-    "/img/cookie_generic.jpeg",
+    ASSET_PATHS.img.products.cookieRecheado,
     "Feito com Brown Butter, gotas de chocolate e uma camada generosa de recheio à sua escolha.",
     Product.fabricOption([
       [
@@ -208,7 +209,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Mini Cookie — conjunto",
     "15,00 – 25,00",
-    "/img/mini-cookie.jpeg",
+    ASSET_PATHS.img.products.miniCookie,
     "Conjunto de versões mini dos Cookies, incluindo saquinho ou latinha personalizada!",
     Product.fabricOption([
       [
@@ -231,7 +232,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Geleia Artesanal",
     "25,00 – 30,00",
-    "/img/geleia-de-morango.jpeg",
+    ASSET_PATHS.img.products.geleiaMorango,
     "Geleias caseiras feitas com frutas frescas, selecionadas cuidadosamente para complementar massas e outros doces!",
     Product.fabricOption([
       [
@@ -259,7 +260,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Palha Gourmet — conjunto",
     "12,00",
-    "/img/palha-gourmet-2.jpeg",
+    ASSET_PATHS.img.products.palhaGourmet,
     "Massa de chocolate nobre meio-amargo com leite condensado. Leve toque especial de sementes de pistache e cereja, equilibrando maciez e crocância!",
     Product.fabricOption([
       [
@@ -282,7 +283,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Copo da Felicidade",
     "20,00",
-    "/img/copo-da-felicidade.jpg",
+    ASSET_PATHS.img.products.copoFelicidade,
     "Deliciosas taças com cremosidade e maciez encantadora, acompanhadas de sabores que propociam crocância, acento e granulosidade",
     Product.fabricOption([
       [
@@ -315,7 +316,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Pavê de Pote",
     "18,00",
-    "/img/pave-no-pote.jpeg",
+    ASSET_PATHS.img.products.pavePote,
     "Camadas de biscoitos macios, creme suave e recheios à escolha. Servidos em um pote conveniente e prático.",
     Product.fabricOption([
       [
@@ -338,7 +339,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Bolo de Pote",
     "15,00",
-    "/img/bolo-de-pote.jpeg",
+    ASSET_PATHS.img.products.boloPote,
     "Camadas alternas de massa de bolo umidecido com recheio caprichado servidos em um pote compacto e prático.",
     Product.fabricOption([
       [
@@ -386,7 +387,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Bolo Caseiro",
     "35,00 – 80,00",
-    "/img/bolo-red-velvet.jpg",
+    ASSET_PATHS.img.products.boloRedVelvet,
     "Diversos sabores com um toque especial de doce caseiro. Autênticos e convidativos para todas as horas.",
     Product.fabricOption([
       [
@@ -474,7 +475,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Bolo de Festa",
     "75,00 – 200,00",
-    "/img/bolo-de-festa.jpeg",
+    ASSET_PATHS.img.products.boloFesta,
     "Caprichados com estilo e muitos detalhes especiais, são perfeitos para celebrações!",
     Product.fabricOption([
       [
@@ -537,7 +538,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Taça Recheada",
     "80,00 – 95,00",
-    "/img/taca-recheada.jpeg",
+    ASSET_PATHS.img.products.tacaRecheada,
     "Deliciosas taças grandes e cremosas, combinando mousses, cremes e frutas diversas!",
     Product.fabricOption([
       [
@@ -570,7 +571,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Torta Gelada",
     "45,00 – 80,00",
-    "/img/torta-limao.jpeg",
+    ASSET_PATHS.img.products.tortaLimao,
     "Perfeitas para refrescar o dia com recheios especialmente cremosos, equilibrando suavidade e consistência!",
     Product.fabricOption([
       [
@@ -598,7 +599,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Travessa Recheada",
     "80,00 – 90,00",
-    "/img/travessa-recheada.jpeg",
+    ASSET_PATHS.img.products.travessaRecheada,
     "Travessas generosas cobertas com generosos cremes, biscoitos, frutas e mousses diversos!",
     Product.fabricOption([
       [

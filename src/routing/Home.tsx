@@ -1,3 +1,4 @@
+import { ASSET_PATHS } from "../config/assetPaths";
 import { ErrorBoundary } from "react-error-boundary";
 import Spinner from "../callers/Spinner";
 import { useRef } from "react";
@@ -20,7 +21,7 @@ export default function Home(): JSX.Element {
             >
               <img
                 id="logoHeader"
-                src="/img/AnaDoces_colorido.png"
+                src={ASSET_PATHS.img.logo}
                 alt="Logo Ana Doces"
               />
             </a>

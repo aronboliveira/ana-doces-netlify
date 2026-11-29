@@ -1,3 +1,4 @@
+import { ASSET_PATHS } from "src/config/assetPaths";
 import { createRoot } from "react-dom/client";
 import { act } from "react";
 import { htmlElementNotFound } from "src/handlersErrors";
@@ -54,7 +55,7 @@ describe("Main Module", () => {
       new Product(
         "Brownie Simples",
         "8,00",
-        "../public/img/simples_brownie_generic.jpeg",
+        ASSET_PATHS.img.products.brownieSimples,
         "Massa cremosa e macia...",
         [],
         "01"
