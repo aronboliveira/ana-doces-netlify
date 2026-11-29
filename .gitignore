@@ -20,6 +20,9 @@ setupTest.js
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/blob-report/
 __tests__
 __tests__/
 **/__tests__/
