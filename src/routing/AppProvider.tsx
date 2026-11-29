@@ -10,21 +10,20 @@ import AnaDocesApp from "./AnaDocesApp";
 export const AppContext = createContext<voidishAppContext>(undefined);
 
 function AppProviderContent() {
-  const dispatch = useAppDispatch();
-  const rootsState = useAppSelector(state => state.roots.rootsState);
-
-  const setRoot = useCallback(
-    async (id: string, root: Root): Promise<void> => {
-      dispatch(setRootAction({ id, root }));
-    },
-    [dispatch]
-  );
-  const deleteRegisteredRoot = useCallback(
-    (id: string): void => {
-      dispatch(deleteRoot(id));
-    },
-    [dispatch]
-  );
+  const dispatch = useAppDispatch(),
+    rootsState = useAppSelector((state) => state.roots.rootsState),
+    setRoot = useCallback(
+      async (id: string, root: Root): Promise<void> => {
+        dispatch(setRootAction({ id, root }));
+      },
+      [dispatch],
+    ),
+    deleteRegisteredRoot = useCallback(
+      (id: string): void => {
+        dispatch(deleteRoot(id));
+      },
+      [dispatch],
+    );
 
   return (
     <AppContext.Provider

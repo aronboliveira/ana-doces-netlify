@@ -25,8 +25,8 @@ export default function AnaDocesApp(): JSX.Element {
     [finished, setFinish] = useState<boolean>(false),
     context = useContext<voidishAppContext>(AppContext);
   if (!context) throw new Error(`No valid context found.`);
-  const { rootsState, setRoot, deleteRoot } = context;
-  const products = useMemo(() => buildMenuProducts(ANA_DOCES_CATALOG), []);
+  const { rootsState, setRoot, deleteRoot } = context,
+    products = useMemo(() => buildMenuProducts(ANA_DOCES_CATALOG), []);
   useEffect(() => {
     const mainEl =
       document.getElementById("mainRoot") ??
