@@ -11,8 +11,10 @@
 |---|---|
 | Project | Ana Doces — Interactive Digital Menu |
 | Stack | React 19, TypeScript 5.9, Vite 8, react-router-dom 7 |
-| Test | Jest 30, @testing-library/react 16, @testing-library/user-event 14 |
+| Test | Jest 30 (babel-jest com Babel 7), @testing-library/react 16, @testing-library/user-event 14 |
+| State | Redux Toolkit + react-redux (`systemConfig`, `app`, `roots` slices) |
 | Lint | ESLint 9 (flat config), typescript-eslint 8 |
+| Node | 22 (`.nvmrc`, Netlify, Docker, CI) |
 | Deploy | Netlify (`dist/` output) |
 | License | GNU/GPL v3 |
 | Author | Aron Barbosa de Oliveira |
@@ -24,6 +26,7 @@ npm run dev      # Vite dev server (localhost:5173)
 npm run build    # tsc --noEmit && vite build
 npm test         # Jest (no watch by default)
 npm run lint     # ESLint flat config
+npm audit --audit-level=moderate  # Dependency vulnerability gate (0 expected)
 ```
 
 ## Architecture
@@ -42,6 +45,7 @@ src/
 ├── callers/          # DirectCaller (WhatsApp link logic)
 ├── declarations/     # types.d.ts, interfaces.d.ts, classes.tsx
 ├── hooks/            # useMaintenanceMode (custom hooks)
+├── config/           # Redux store, typed hooks, maintenance_mode flag reader
 ├── handlersCmn.tsx   # Shared handlers (~3k lines, caution: automock-unfriendly)
 ├── styles/
 │   ├── abstracts/    # _variables, _mixins, _functions, _placeholders
@@ -216,14 +220,17 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Accessibility audit**: COMPLETE — critical + important fixes applied.
 - **SEO**: COMPLETE — meta tags, JSON-LD, semantic HTML.
 - **Task B (Maintenance)**: COMPLETE — useMaintenanceMode hook, MaintenanceModal, MaintenanceBar.
-- **Test suites**: ALL 40 suites passing (232/232 tests) after Claude agent's fixes.
+- **Test suites**: ALL 42 suites passing (237/237 tests) after Claude agent's fixes.
+- **Dependency hygiene (2026-11-29)**: `npm audit` clean (0 vulnerabilities) via scoped `glob`/`minimatch` overrides; Babel aligned to 7.x for Jest 30 compatibility.
+- **Maintenance feature flag (2026-11-29)**: `maintenance_mode=0|1` in root `.env` (currently `1`); read by `src/config/maintenance.ts`, stored in Redux `systemConfig.maintenanceMode`, and enforced by self-gating renders in `MaintenanceModal`/`MaintenanceBar`.
+- **Global state lifted to Redux (2026-11-29)**: former module globals in `src/index.tsx` (`mainItems`, `pathInfo`, root handles) and the `AppContext` roots registry now live in the `app` and `roots` slices; `basePath` stays a static config constant. `AppProvider` and `ProductsProvider` self-wrap with `<Provider>` because they are mounted into separate React roots.
 - **CI/CD**: GitHub Actions workflow + push rule added. Ready for pipeline test.
 
 ## CI/CD
 
-- **GitHub Actions**: `.github/workflows/ci.yml` — runs lint, test, build on push to `main` and PRs. Node 22.
+- **GitHub Actions**: `.github/workflows/ci.yml` — runs audit, lint, test, build on push to `main` and PRs. Node 22.
 - **Netlify**: Auto-deploys on push to `main` via Netlify's own integration (`netlify.toml` configured).
-- **Pipeline gates**: All three jobs (lint, test, build) must pass before merge.
+- **Pipeline gates**: All four jobs (audit, lint, test, build) must pass before merge. The audit job runs `npm audit --audit-level=moderate` immediately after `npm ci`.
 
 ## Rules
 
@@ -245,3 +252,6 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - `interfaces.d.ts` and `types.d.ts` are `.d.ts` files — Jest 30 resolver needs `moduleNameMapper` for them (configured in `jest.config.cjs`).
 - React 19 removed global `JSX` namespace — restored via `src/jsx.d.ts`.
 - `textEncoder`/`TextDecoder` polyfill needed in Jest setup for `react-router-dom` v7 in jsdom (configured in `jest.config.cjs`).
+- `package.json` `overrides` pin `glob@^14.0.6` and `minimatch@^11.0.9` **only inside Jest's dependency chain** — don't widen the `minimatch` override to ESLint: v11 changed the CJS export from a function to an object, which breaks ESLint's `const minimatch = require("minimatch")` usage. `babel-preset-current-node-syntax` also ships Babel 7 syntax plugins, so `@babel/core`/presets must stay on 7.x (Babel 8 root gives ERESOLVE warnings and an invalid `npm ls` tree).
+- The `roots` slice holds React `Root` instances, so `immer`'s `enableMapSet()` is required and `serializableCheck` ignores `roots.rootsState` / `roots/setRoot`. Don't mutate the state `Map` directly — dispatch `setRoot`/`deleteRoot`; `src/index.tsx` uses `getRoot`/`registerRoot` helpers for its imperative boot sequence.
+- `maintenance_mode` is read from the root `.env` by `src/config/maintenance.ts`. `vite.config.ts` injects it via `define` (bare `process.env.maintenance_mode`) so Jest stays safe — don't switch to `import.meta.env` without a Jest transform, and don't rename the bare expression or the replacement won't apply. The Redux store seeds `systemConfig.maintenanceMode` from it; the flag is enforced **inside** `MaintenanceModal`/`MaintenanceBar` (they render an empty fragment when false), not by commenting code out in `Header`. `Header` lives in a separate React root, so it is wrapped with `<Provider store={store}>` in `src/index.tsx`.
