@@ -214,7 +214,7 @@ export default function ProductOptionsDlg({
               setTimeout(() => {
                 if (menuRef.current?.querySelector("spinner"))
                   menuRoot.render(
-                    <ErrorMessageComponent message="Error loading menu" />
+                    <ErrorMessageComponent message="Erro carregando o cardápio" />
                   );
                 clearInterval(menuInterv);
               }, 5000);
@@ -643,7 +643,7 @@ export default function ProductOptionsDlg({
               <Spinner
                 spinnerClass={`spinner-grow`}
                 spinnerColor={`text-info`}
-                message="Loading Menu..."
+                message="Carregando cardápio..."
               />
             </menu>
           </nav>

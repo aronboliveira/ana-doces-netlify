@@ -124,11 +124,11 @@ describe("SuboptionInp Component", () => {
     jest.spyOn(console, "error").mockImplementation(() => {});
 
     render(
-      <ErrorBoundary FallbackComponent={() => <div>Error rendering Option</div>}>
+      <ErrorBoundary FallbackComponent={() => <div>Erro carregando a opção</div>}>
         <SuboptionInp {...({ ...defaultProps, option: null } as any)} />
       </ErrorBoundary>
     );
 
-    expect(screen.getByText("Error rendering Option")).toBeInTheDocument();
+    expect(screen.getByText("Erro carregando a opção")).toBeInTheDocument();
   });
 });

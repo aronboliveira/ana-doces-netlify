@@ -10,7 +10,7 @@ export default function Spinner({
   return (
     <ErrorBoundary
       FallbackComponent={() => (
-        <ErrorMessageComponent message="Error loading Spinner" />
+        <ErrorMessageComponent message="Erro carregando o indicador de carregamento" />
       )}
     >
       <div className={`${spinnerClass} ${spinnerColor} spinner`} role="status">

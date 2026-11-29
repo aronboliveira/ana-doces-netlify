@@ -28,7 +28,7 @@ jest.mock("../../../buttons/CopyButtonsDiv", () =>
 );
 jest.mock("../../../routing/Home", () => jest.fn(() => <div>Home</div>));
 // Spinner is NOT mocked: several tests assert on its `message` prop
-// text ("Loading App..."), which a bare jest.fn(() => <div>Spinner</div>)
+// text ("Carregando aplicativo..."), which a bare jest.fn(() => <div>Spinner</div>)
 // mock would never render.
 jest.mock("../../../handlersCmn", () => ({
   ...jest.requireActual("../../../handlersCmn"),
@@ -72,7 +72,7 @@ describe("AnaDocesApp Component", () => {
         </MemoryRouter>
       </AppContext.Provider>
     );
-    expect(screen.getByText("Loading App...")).toBeInTheDocument();
+    expect(screen.getByText("Carregando aplicativo...")).toBeInTheDocument();
   });
 
   test("initializes roots and calls setRoot", async () => {
@@ -202,6 +202,6 @@ describe("AnaDocesApp Component", () => {
         </MemoryRouter>
       </AppContext.Provider>
     );
-    expect(screen.getByText("Loading App...")).toBeInTheDocument();
+    expect(screen.getByText("Carregando aplicativo...")).toBeInTheDocument();
   });
 });

@@ -68,7 +68,7 @@ export default function DirectCaller({
   return (
     <ErrorBoundary
       FallbackComponent={() => (
-        <ErrorMessageComponent message={`Error loading Link`} />
+        <ErrorMessageComponent message={`Erro carregando o link`} />
       )}
     >
       <button

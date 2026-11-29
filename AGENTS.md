@@ -251,6 +251,7 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Commits**: Granular, one logical change per commit. Never commit broken/unverified state.
 - **Declaration files**: Every `*.d.ts` must live in `src/declarations/`; the only exceptions kept at `src/` root are `jsx.d.ts` and `vite-env.d.ts`. Enforced by `src/tests/declarations/layout.spec.ts`.
 - **Stylesheets**: Every `*.scss`/`*.css` must live under `src/styles/` (globals, abstracts and CSS Modules alike). Enforced by `src/tests/styles/layout.spec.ts`.
+- **Client copy**: All user-visible text (spinners, error fallbacks, `aria-label`s, alerts) must be pt-BR. English is acceptable only in developer-facing `console.*` diagnostics.
 - **Scratch areas**: `.tmp/` and `utils/.llms/` are gitignored — local dev artifacts only.
 - **No secrets**: Never print or commit secrets. None exist in this repo currently.
 - **ESLint**: Flat config at `eslint.config.js`. Rules: `no-restricted-globals: off`, `react-hooks/exhaustive-deps: off`, `react/react-in-jsx-scope: off`, `react/prop-types: off`.

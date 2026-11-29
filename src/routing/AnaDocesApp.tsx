@@ -374,14 +374,14 @@ export default function AnaDocesApp(): JSX.Element {
   return (
     <ErrorBoundary
       FallbackComponent={() => (
-        <ErrorMessageComponent message="Error loading page" />
+        <ErrorMessageComponent message="Erro carregando a página" />
       )}
     >
       <div id="mainRoot" className="mainRoot">
         <Spinner
           spinnerClass="spinner-grow"
           spinnerColor="text-light"
-          message="Loading App..."
+          message="Carregando aplicativo..."
         />
       </div>
     </ErrorBoundary>

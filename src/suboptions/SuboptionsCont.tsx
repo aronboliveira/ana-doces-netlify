@@ -44,7 +44,7 @@ export default function SuboptionsCont({
   return (
     <ErrorBoundary
       FallbackComponent={() => (
-        <ErrorMessageComponent message="Error rendering Options Container" />
+        <ErrorMessageComponent message="Erro carregando o container de opções" />
       )}
     >
       <div

@@ -114,7 +114,7 @@ export default function SuboptionInp({
   return (
     <ErrorBoundary
       FallbackComponent={() => (
-        <ErrorMessageComponent message="Error rendering Option" />
+        <ErrorMessageComponent message="Erro carregando a opção" />
       )}
     >
       <label className={`subopLab form-check-label ${styles['suboptions__label']}`} ref={labRef}>

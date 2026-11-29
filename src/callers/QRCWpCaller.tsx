@@ -70,7 +70,7 @@ export default function QRCWpCaller({
   return (
     <ErrorBoundary
       FallbackComponent={() => (
-        <ErrorMessageComponent message={`Error loading Link`} />
+        <ErrorMessageComponent message={`Erro carregando o link`} />
       )}
     >
       <a
@@ -90,7 +90,7 @@ export default function QRCWpCaller({
         <Spinner
           spinnerClass={`spinner-grow`}
           spinnerColor={`text-info`}
-          message="Loading QRCode..."
+          message="Carregando QR Code..."
         />
       </a>
     </ErrorBoundary>

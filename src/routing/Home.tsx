@@ -4,9 +4,9 @@ import { useRef } from "react";
 import { nullishDiv, nullishNav } from "src/declarations/types";
 
 export default function Home(): JSX.Element {
-  const productsRef = useRef<nullishNav>(null);
-  const tabRef = useRef<nullishDiv>(null);
-  const copyBtnsRef = useRef<nullishDiv>(null);
+  const productsRef = useRef<nullishNav>(null),
+    tabRef = useRef<nullishDiv>(null),
+    copyBtnsRef = useRef<nullishDiv>(null);
   return (
     <ErrorBoundary FallbackComponent={() => <></>}>
       <div className="flNoWC" id="mainFirstDiv">
@@ -35,7 +35,7 @@ export default function Home(): JSX.Element {
             <Spinner
               spinnerClass={"spinner-grow"}
               spinnerColor={"text-info"}
-              message="Loading main content..."
+              message="Carregando o cardápio..."
             />
           </nav>
           <hr className="incrHr" />
@@ -45,7 +45,7 @@ export default function Home(): JSX.Element {
             <Spinner
               spinnerClass={"spinner-grow"}
               spinnerColor={"text-info"}
-              message="Loading table..."
+              message="Carregando a tabela..."
             />
           </div>
           <div className="form-control" id="divTotal">
@@ -58,7 +58,7 @@ export default function Home(): JSX.Element {
             <Spinner
               spinnerClass={"spinner-grow"}
               spinnerColor={"text-info"}
-              message="Loading copy buttons..."
+              message="Carregando os botões de cópia..."
             />
           </div>
           <span id="btnsTip">
