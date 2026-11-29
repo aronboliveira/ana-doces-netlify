@@ -6,6 +6,8 @@ import {
   useState,
   useDeferredValue,
   useCallback,
+  useTransition,
+  memo,
 } from "react";
 import { nullishDiv, nullishInp } from "../declarations/types";
 import { htmlElementNotFound } from "../handlersErrors";
@@ -18,10 +20,11 @@ import {
 import { SearchBarProps } from "../declarations/interfaces";
 import styles from "../styles/SearchBar.module.scss";
 
-export default function SearchBar(props: SearchBarProps): JSX.Element {
+function SearchBar(props: SearchBarProps): JSX.Element {
   const searchRef = useRef<nullishDiv>(null);
   const searchInpRef = useRef<nullishInp>(null);
   const [searchValue, setSearchValue] = useState("");
+  const [isPending, startTransition] = useTransition();
   const deferredValue = useDeferredValue(searchValue);
   const runSearchFilter = useCallback((value: string) => {
     const input = searchInpRef.current;
@@ -142,7 +145,9 @@ export default function SearchBar(props: SearchBarProps): JSX.Element {
         ev.currentTarget.value !== ""
           ? params.set("q", ev.currentTarget.value)
           : params.delete("q");
-        props.setSearchParams(params);
+        // Keep typing responsive: the router/URL update is non-urgent.
+        const setParams = props.setSearchParams;
+        startTransition(() => setParams(params));
         const qParams = `?${params.toString()}`;
         history.pushState({}, "", `${location.pathname}${qParams}`);
         if (location.href.endsWith("?"))
@@ -195,6 +200,14 @@ export default function SearchBar(props: SearchBarProps): JSX.Element {
         }}
       />
       <SearchIcon />
+      <span
+        className={styles["search-bar__pending"]}
+        role="status"
+        aria-label="Carregando..."
+        hidden={!isPending}
+      />
     </div>
   );
 }
+
+export default memo(SearchBar);
