@@ -11,7 +11,8 @@ export class Product {
     public imgSrc: string = ASSET_PATHS.legacy.placeholder,
     public detail: string = "Detalhes Indefinidos",
     public options: ProductOption[] = [],
-    public id: looseNum = "noGivenId"
+    public id: looseNum = "noGivenId",
+    public footnote: string = ""
   ) {
     [price, id].forEach((prop) => {
       if (typeof prop === "number") {

@@ -40,7 +40,7 @@ function ProductsProviderContent({
           product =>
             /caseiro/gis.test(product._name) ||
             /festa/gis.test(product._name) ||
-            /conjunto/gis.test(product._name) ||
+            /(conjunto|saquinho)/gis.test(product._name) ||
             /torta/gis.test(product._name)
         )
         .map(product => {
@@ -137,6 +137,7 @@ function ProductsProviderContent({
             price={product.price}
             imgSrc={product.imgSrc ?? ASSET_PATHS.img.placeholder}
             detail={product.detail}
+            footnote={product.footnote}
             options={product.options}
             subOptions={
               subOptionsGroup.find(

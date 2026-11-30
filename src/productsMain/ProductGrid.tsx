@@ -118,6 +118,11 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
           </h3>
           <div className={`divProductDetails ${styles['product__details']}`}>
             <small>{`${props.detail}`}</small>
+            {props.footnote && (
+              <small className={styles.product__footnote}>
+                <i>{props.footnote}</i>
+              </small>
+            )}
           </div>
           <span
             className={`divProductPrice ${styles['product__price']}`}
