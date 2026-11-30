@@ -47,7 +47,7 @@ src/
 ├── declarations/     # types.d.ts, interfaces.d.ts, classes.tsx
 ├── hooks/            # useMaintenanceMode (custom hooks)
 ├── config/           # Redux store, typed hooks, maintenance_mode, assetPaths
-├── data/             # Typed static catalog seeds + Product builders
+├── data/             # Typed catalog seeds, price ranges, deprecated products
 ├── handlersCmn.tsx   # Shared handlers (~3k lines, caution: automock-unfriendly)
 ├── styles/
 │   ├── abstracts/    # _variables, _mixins, _functions, _placeholders
@@ -232,7 +232,7 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Maintenance feature flag (2026-11-29)**: `maintenance_mode=0|1` in root `.env` (currently `0`); read by `src/config/maintenance.ts`, stored in Redux `systemConfig.maintenanceMode`, and enforced by self-gating renders in `MaintenanceModal`/`MaintenanceBar`.
 - **Global state lifted to Redux (2026-11-29)**: former module globals in `src/index.tsx` (`mainItems`, `pathInfo`, root handles) and the `AppContext` roots registry now live in the `app` and `roots` slices; `basePath` stays a static config constant. `AppProvider` and `ProductsProvider` self-wrap with `<Provider>` because they are mounted into separate React roots.
 - **React 19 pass (2026-11-29)**: context value memoized; `MaintenanceBar` lazy-loaded; `SearchBar` uses `useTransition` with an opaque pending spinner and is memoized; `ProductsProvider` memoizes `subOptionsGroup` and the rendered list so `memo(ProductGrid)` works; `ProductOptionGrid` gets a stable `root` element; static `ErrorBoundary` fallbacks are module-scope components; static info sections are memoized. Playwright core-flow suite added (`e2e/core.spec.ts`).
-- **Single catalog source (2026-11-29)**: Playwright confirmed `AnaDocesApp`'s catalog is the one rendered (Brownie Recheado `R$ 12,00`), so its data moved to `src/data/productCatalog.ts` as a `ProductCatalog`-typed constant consumed via `useMemo`. The redundant `index.tsx` fallback catalog/boot branch and `HomeFallback` were removed.
+- **Single catalog source (2026-11-29)**: Playwright confirmed `AnaDocesApp`'s catalog is the one rendered, so its data moved to `src/data/productCatalog.ts` as a `ProductCatalog`-typed constant consumed via `useMemo`. The redundant `index.tsx` fallback catalog/boot branch and `HomeFallback` were removed. `priceRange()` derives a card's min–max from fully priced sub-items at render time; partially priced items keep their seed range. Optional footnotes render as `<small><i>…</i></small>`. Retired products live in `src/data/deprecatedProducts.ts` — never delete them from source. Social/OG cards use the Brownie Recheado image.
 - **CI/CD**: GitHub Actions workflow + push rule added. Ready for pipeline test.
 
 ## CI/CD
