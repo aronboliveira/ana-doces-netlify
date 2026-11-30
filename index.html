@@ -30,7 +30,7 @@
       property="og:image"
       itemprop="image"
       id="ogImage"
-      content="https://anadocesapp.netlify.app/img/og-bolo6.png"
+      content="https://anadocesapp.netlify.app/img/brownie_generic.jpeg"
     />
     <meta property="og:image:width" content="600" />
     <meta property="og:image:height" content="600" />
@@ -48,7 +48,7 @@
     <meta
       name="twitter:image"
       itemprop="image"
-      content="https://anadocesapp.netlify.app/img/AnaDoces_colorido.png"
+      content="https://anadocesapp.netlify.app/img/brownie_generic.jpeg"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#1a0e0a" />
@@ -99,7 +99,7 @@
       "name": "Ana Doces",
       "description": "Confeitaria criativa na Ilha do Governador, Rio de Janeiro. Brownies, Cookies, Bolos e muito mais!",
       "url": "https://anadocesapp.netlify.app/",
-      "image": "https://anadocesapp.netlify.app/img/og-bolo6.png",
+      "image": "https://anadocesapp.netlify.app/img/brownie_generic.jpeg",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rio de Janeiro",
@@ -130,9 +130,9 @@
     <script async type="text/javascript">
       document.addEventListener("DOMContentLoaded", () => {
         const primaryImage = new Image();
-        primaryImage.src = "https://anadocesapp.netlify.app/img/og-bolo.png";
+        primaryImage.src = "https://anadocesapp.netlify.app/img/brownie_generic.jpeg";
         const fallbackImage =
-          "https://anadocesapp.netlify.app/img/AnaDoces_colorido.png";
+          "https://anadocesapp.netlify.app/img/brownie_generic.jpeg";
         primaryImage.onerror = () => {
           const ogImageMeta = document.getElementById("ogImage");
           ogImageMeta && ogImageMeta.setAttribute("content", fallbackImage);

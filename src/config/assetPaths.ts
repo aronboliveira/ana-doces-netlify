@@ -49,8 +49,10 @@ export const ASSET_PATHS = deepFreeze({
       travessaRecheada: imgPath("travessa-recheada.jpeg"),
     },
     social: {
-      ogBolo: imgPath("og-bolo.png"),
-      ogBolo6: imgPath("og-bolo6.png"),
+      // index.html keeps literal URLs (static meta tags), but this is the
+      // canonical image those cards must point at: Brownie Recheado.
+      card: imgPath("brownie_generic.jpeg"),
+      cardFallback: imgPath("brownie_generic.jpeg"),
     },
     icons: {
       appleTouchIphone60: imgPath("apple-touch-icon-iphone-60x60.png"),
