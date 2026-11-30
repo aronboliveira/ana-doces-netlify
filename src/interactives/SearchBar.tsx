@@ -26,6 +26,31 @@ function SearchBar(props: SearchBarProps): JSX.Element {
   const [searchValue, setSearchValue] = useState("");
   const [isPending, startTransition] = useTransition();
   const deferredValue = useDeferredValue(searchValue);
+  const [showPending, setShowPending] = useState(false);
+  const lastSpinAt = useRef(0);
+  const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const startSpinner = useCallback(() => {
+    const now = Date.now();
+    // Throttle: a re-render while the 1s animation runs must not restart it.
+    if (now - lastSpinAt.current < 1000) return;
+    lastSpinAt.current = now;
+    setShowPending(true);
+    if (pendingTimer.current) clearTimeout(pendingTimer.current);
+    // Leave it in the DOM for double the animation time before removing it.
+    pendingTimer.current = setTimeout(() => setShowPending(false), 2000);
+  }, []);
+
+  useEffect(() => {
+    if (isPending) startSpinner();
+  }, [isPending, startSpinner]);
+
+  useEffect(
+    () => () => {
+      if (pendingTimer.current) clearTimeout(pendingTimer.current);
+    },
+    []
+  );
   const runSearchFilter = useCallback((value: string) => {
     const input = searchInpRef.current;
     if (input instanceof HTMLInputElement) {
@@ -140,6 +165,7 @@ function SearchBar(props: SearchBarProps): JSX.Element {
         else throw new Error(`Error validating Event Target instance`);
       }
       setSearchValue(ev.currentTarget.value);
+      startSpinner();
       if (props.searchParams && props.setSearchParams && props.navigate) {
         const params = new URLSearchParams(location.search);
         ev.currentTarget.value !== ""
@@ -174,7 +200,7 @@ function SearchBar(props: SearchBarProps): JSX.Element {
             } for ${ev.currentTarget}:${(e as Error).message}`
           );
     }
-  }, [props.searchParams, props.setSearchParams, props.navigate]);
+  }, [props.searchParams, props.setSearchParams, props.navigate, startSpinner]);
   useEffect(() => {
     runSearchFilter(deferredValue);
   }, [deferredValue, runSearchFilter]);
@@ -186,26 +212,32 @@ function SearchBar(props: SearchBarProps): JSX.Element {
       (document.querySelector(".searchBarInp") as HTMLInputElement).value = "";
   }, []);
   return (
-    <div className={`form-control searchBarDiv ${styles['search-bar__container']}`} ref={searchRef}>
-      <input
-        className={`searchBarInp ${styles['search-bar__input']}`}
-        type="search"
-        ref={searchInpRef}
-        aria-label="Buscar produtos"
-        onInput={(ev) => {
-          handleChange(ev);
-        }}
-        onChange={(ev) => {
-          handleChange(ev);
-        }}
-      />
-      <SearchIcon />
-      <span
-        className={styles["search-bar__pending"]}
-        role="status"
-        aria-label="Carregando..."
-        hidden={!isPending}
-      />
+    <div className={styles["search-bar__wrapper"]}>
+      <div
+        className={`form-control searchBarDiv ${styles["search-bar__container"]}`}
+        ref={searchRef}
+      >
+        <input
+          className={`searchBarInp ${styles["search-bar__input"]}`}
+          type="search"
+          ref={searchInpRef}
+          aria-label="Buscar produtos"
+          onInput={ev => {
+            handleChange(ev);
+          }}
+          onChange={ev => {
+            handleChange(ev);
+          }}
+        />
+        <SearchIcon />
+      </div>
+      {showPending && (
+        <span
+          className={styles["search-bar__pending"]}
+          role="status"
+          aria-label="Carregando..."
+        />
+      )}
     </div>
   );
 }
