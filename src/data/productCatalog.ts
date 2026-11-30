@@ -13,6 +13,8 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ["Tabuleiro Médio", "95,00", "Tabuleiro médio de brownie gourmet, ideal para compartilhar."],
       ["Tabuleiro Grande", "120,00", "Tabuleiro grande de brownie gourmet, ideal para convidados numerosos."],
     ]),
+    undefined,
+    "Brownie gourmet (tabuleiro)",
   ],
   [
     "Brownie Recheado",
@@ -223,7 +225,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     ]),
   ],
   [
-    "Geleias artesanais (Frutos da época)",
+    "Geleias artesanais (Frutas da época)",
     "35,00 – 45,00",
     ASSET_PATHS.img.products.geleiaMorango,
     "Geleias caseiras feitas com frutas frescas, selecionadas cuidadosamente para complementar massas e outros doces!",
@@ -471,11 +473,11 @@ export function buildMenuProducts(seed: ProductCatalog): Product[] {
   try {
     if (typeof a[0] !== "string" || typeof b[0] !== "string")
       throw new Error(`Error validating types`);
-    const textA = (a[0] as string)
+    const textA = ((a[6] as string | undefined) ?? (a[0] as string))
       .trim()
       .replace(/^mini /i, "")
       .trim();
-    const textB = (b[0] as string)
+    const textB = ((b[6] as string | undefined) ?? (b[0] as string))
       .trim()
       .replace(/^mini /i, "")
       .trim();

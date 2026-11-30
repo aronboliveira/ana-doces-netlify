@@ -31,7 +31,7 @@ export interface ProductOptionSeed {
   readonly subOptions?: ReadonlyArray<ProductOptionSeed>;
 }
 
-/** One catalog entry: [name, price, image, description, options, footnote?]. */
+/** One catalog entry: [name, price, image, description, options, footnote?, sortKey?]. */
 export type ProductSeed = readonly [
   name: string,
   price: string,
@@ -39,6 +39,7 @@ export type ProductSeed = readonly [
   description: string,
   options: ProductOption[],
   footnote?: string,
+  sortKey?: string,
 ];
 
 /** Interface for the whole static catalog — consumers depend on this shape,
@@ -67,6 +68,7 @@ export interface ProductGridProps {
   options: Array<ProductOptions>;
   detail?: string;
   footnote?: string;
+  unavailable?: boolean;
   subOptions: Array<string[]>;
 }
 

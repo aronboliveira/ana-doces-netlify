@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<design-spec project="Ana Doces Digital Menu" version="3.0" last-updated="2026-11-29">
+<design-spec project="Ana Doces Digital Menu" version="3.1" last-updated="2026-11-30">
 
   <branding>
     <palette name="Chocolate &amp; Gold">
@@ -83,6 +83,7 @@
       <slice name="app" purpose="former module globals mainItems and pathInfo" actions="setMainItems, setPathInfo" />
       <slice name="roots" purpose="former AppContext rootsState + index.tsx root handles" actions="setRoot, deleteRoot" notes="React Root instances; immer enableMapSet + serializableCheck ignored" />
       <constant name="basePath" source="location.pathname" note="static config, intentionally not Redux state" />
+      <availability state="ProductGrid.isUnavailable" badge="Indisponível no momento" effect="dims product image" note="inert until wired to a future source of truth" />
       <provider component="AppProvider" note="self-wraps with Provider (separate React root)" />
       <provider component="ProductsProvider" note="self-wraps with Provider (mounted into several roots)" />
     </global-state>

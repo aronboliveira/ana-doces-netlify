@@ -29,6 +29,10 @@ export default function Home(): JSX.Element {
               <span className="tip tipB">
                 Dica: Clique nos produtos para acessar as opções
               </span>
+              <span className="tip tipB">
+                Entregas de pedidos às quintas, sextas, sábados e domingos.
+                Produção com base em encomendas ou disponibilidade em estoque.
+              </span>
             </div>
           </h1>
           <hr className="incrHr" />

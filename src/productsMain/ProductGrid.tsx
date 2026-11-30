@@ -14,6 +14,11 @@ import { syncAriaStates } from "../handlersCmn";
 
 const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Element {
   const [shouldShowOptions, setOptions] = useState(false);
+  // Per-item availability, ready for a future source of truth to drive it.
+  const [isUnavailable, setIsUnavailable] = useState(props.unavailable ?? false);
+  useEffect(() => {
+    if (props.unavailable !== undefined) setIsUnavailable(props.unavailable);
+  }, [props.unavailable]);
   const refLi = useRef<nullishLi>(null);
   const priceRef = useRef<nullishSpan>(null);
   const productId = useMemo(
@@ -110,6 +115,11 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
         }}
         title={`Clique aqui para abrir o menu de opções para ${props.name}`}
       >
+        {isUnavailable && (
+          <small className={styles.product__unavailable} role="status">
+            Indisponível no momento
+          </small>
+        )}
         <div className={`divProductInfo ${styles['product__info']}`}>
           <h3 className={`divProductName ${styles['product__name']}`}>
             <strong>{`${props.name.slice(0, 1).toLocaleUpperCase()}${props.name
@@ -131,6 +141,10 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
         </div>
         <div className={`divProductImg ${styles['product__image']}`}>
           <img
+            className={`${styles["product__image--img"]}${
+              isUnavailable ? ` ${styles["product__image--unavailable"]}` : ""
+            }`}
+            data-unavailable={isUnavailable}
             id={`img_${props.name.replaceAll(" ", "-").toLowerCase()}__${
               props.id
             }`}

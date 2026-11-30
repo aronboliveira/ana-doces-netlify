@@ -138,6 +138,7 @@ function ProductsProviderContent({
             imgSrc={product.imgSrc ?? ASSET_PATHS.img.placeholder}
             detail={product.detail}
             footnote={product.footnote}
+            unavailable={product.unavailable}
             options={product.options}
             subOptions={
               subOptionsGroup.find(

@@ -22,6 +22,13 @@ describe("live product catalog", () => {
     expect(priceRange(ANA_DOCES_CATALOG[0])).toBe("95,00 – 120,00");
   });
 
+  test("sorts the brownie tray next to the other brownie items", () => {
+    const names = products.map(p => p._name);
+    const tray = names.findIndex(name => /tabuleiro de brownie/i.test(name));
+    const brownie = names.findIndex(name => /brownie recheado/i.test(name));
+    expect(Math.abs(tray - brownie)).toBeLessThanOrEqual(2);
+  });
+
   test("keeps footnotes and new/updated products", () => {
     expect(find(/brownie recheado/i)?.footnote).toBe(
       "Quantidade mínima de 6 unidades (fornada)"
@@ -32,6 +39,9 @@ describe("live product catalog", () => {
     expect(mini?.imgSrc).toBe(ASSET_PATHS.img.products.brownieSimples);
     expect(mini?.footnote).toBe("Quantidade mínima 2 saquinhos");
     expect(find(/frascos personalizados/i)?.price).toBe("39,90");
+    expect(find(/geleias artesanais/i)?._name).toBe(
+      "Geleias artesanais (Frutas da época)"
+    );
     expect(find(/geleias artesanais/i)?.price).toBe("35,00 – 45,00");
   });
 

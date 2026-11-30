@@ -1,6 +1,21 @@
 @use 'abstracts/variables' as *;
 
-.product {}                   // block: <li> wrapper
+.product {                    // block: <li> wrapper
+  position: relative;
+}
+
+.product__unavailable {
+  position: absolute;
+  top: $space-xs;
+  right: $space-xs;
+  z-index: 1;
+  padding: 0.1rem 0.35rem;
+  border-radius: $radius-sm;
+  background: $chocolate-dark;
+  border: 1px solid $gold;
+  color: $cream;
+  font-size: 0.7rem;
+}
 .product__info {}             // element: product info container
 .product__name {}             // element: product name (h3)
 .product__details {}          // element: product details (description)
@@ -11,4 +26,12 @@
 }
 .product__price {}            // element: product price
 .product__image {}            // element: image container
+.product__image--img {
+  display: block;
+  width: 100%;
+}
 .product__image--invalid {}   // modifier: invalid price state
+.product__image--unavailable {
+  opacity: 0.35;
+  filter: grayscale(1);
+}

@@ -12,7 +12,8 @@ export class Product {
     public detail: string = "Detalhes Indefinidos",
     public options: ProductOption[] = [],
     public id: looseNum = "noGivenId",
-    public footnote: string = ""
+    public footnote: string = "",
+    public unavailable: boolean = false
   ) {
     [price, id].forEach((prop) => {
       if (typeof prop === "number") {

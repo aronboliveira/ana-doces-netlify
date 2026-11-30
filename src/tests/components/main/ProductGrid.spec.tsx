@@ -103,4 +103,11 @@ describe("ProductGrid Component", () => {
     expect(screen.getByText("Test product")).toBeInTheDocument();
     consoleErrorSpy.mockRestore();
   });
+
+  test("shows an availability alert and dims the image when unavailable", () => {
+    render(<ProductGrid {...defaultProps} unavailable />);
+    expect(screen.getByText("Indisponível no momento")).toBeInTheDocument();
+    const image = screen.getByRole("img", { name: /imagem_test product/i });
+    expect(image).toHaveAttribute("data-unavailable", "true");
+  });
 });
