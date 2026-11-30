@@ -12,7 +12,7 @@ test("renders the live catalog", async ({ page }) => {
   await page.goto("/");
   const brownie = page.locator("menu li", { hasText: "Brownie recheado" }).first();
   await expect(brownie).toBeVisible();
-  await expect(brownie).toContainText("12,00");
+  await expect(brownie).toContainText("14,00");
 });
 
 test("search filters the product list", async ({ page }) => {
@@ -24,13 +24,13 @@ test("search filters the product list", async ({ page }) => {
     page.locator("menu li", { hasText: "Cookie recheado" }).first()
   ).toBeVisible();
   await expect(
-    page.locator("menu li", { hasText: "Brownie simples" }).first()
+    page.locator("menu li", { hasText: "Tabuleiro de Brownie Gourmet" }).first()
   ).toBeHidden();
 });
 
 test("opens and closes the options dialog", async ({ page }) => {
   await page.goto("/");
-  const product = page.locator("menu li", { hasText: "Brownie simples" }).first();
+  const product = page.locator("menu li", { hasText: "Cookie Recheado" }).first();
   await product.click();
   await expect(page.locator("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
