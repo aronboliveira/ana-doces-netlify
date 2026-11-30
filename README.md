@@ -105,11 +105,11 @@ O job `audit` no CI verifica isso a cada push/PR.
 O `.env` da raiz controla a interface de manutenção:
 
 ```dotenv
-maintenance_mode=1   # 0 = cardápio normal; 1 = modal + backdrop + barra de manutenção
+maintenance_mode=0   # 0 = cardápio normal; 1 = modal + backdrop + barra de manutenção
 ```
 
 O valor é lido por `src/config/maintenance.ts`, injetado no bundle pelo Vite (`define`
-em `vite.config.ts`) e usado como estado global no slice `systemConfig` do Redux.
+em `vite.config.mts`) e usado como estado global no slice `systemConfig` do Redux.
 `MaintenanceModal` e `MaintenanceBar` desativam o próprio render quando o estado é
 `false` — não há código comentado nem remoção de componentes. Para alternar em runtime,
 use a action `setMaintenanceMode(boolean)` do store.
@@ -140,12 +140,12 @@ docker compose exec dev npm run dev
 
 O `tsconfig.json` define `"baseUrl": "."`, o que permite importos como
 `import { htmlElementNotFound } from "src/handlersErrors"`. O TypeScript os resolve,
-mas o **Vite não lê `baseUrl`**. Por isso o `vite.config.ts` espelha essa configuração:
+mas o **Vite não lê `baseUrl`**. Por isso o `vite.config.mts` espelha essa configuração:
 
 ```ts
 resolve: {
   alias: {
-    src: path.resolve(__dirname, "src"), // "src/foo" → <raiz>/src/foo
+    src: path.resolve(import.meta.dirname, "src"), // "src/foo" → <raiz>/src/foo
   },
 },
 ```
@@ -153,7 +153,7 @@ resolve: {
 O Jest faz o equivalente com `modulePaths: ["<rootDir>"]` em `jest.config.cjs`.
 Mantenha os dois em sincronia: se o alias do Vite for removido, o `npm run dev` e o
 `npm run build` falham com `Failed to resolve import "src/..."`, mesmo com os arquivos
-existindo em `src/`. Alterações no `vite.config.ts` reiniciam automaticamente o
+existindo em `src/`. Alterações no `vite.config.mts` reiniciam automaticamente o
 servidor de desenvolvimento.
 
 ---
