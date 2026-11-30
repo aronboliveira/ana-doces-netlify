@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
       // "src/handlersCmn" resolve in TypeScript. Vite doesn't read baseUrl —
       // mirror it here (Jest does the same via modulePaths: ["<rootDir>"]).
       alias: {
-        src: path.resolve(__dirname, "src"),
+        src: path.resolve(import.meta.dirname, "src"),
       },
     },
     build: {

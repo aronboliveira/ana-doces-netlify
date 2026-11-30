@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'abstracts/variables' as *;
 
 .maintenance-bar {
@@ -16,7 +17,7 @@
   // content instead of its own full-width row above them.
   flex: 1 1 100%;
   width: 100%;
-  background: linear-gradient(90deg, $gold, mix($gold, $chocolate-dark, 55%));
+  background: linear-gradient(90deg, $gold, color.mix($gold, $chocolate-dark, 55%));
   color: $chocolate-dark;
   font-family: $font-body;
   font-size: 0.85rem;
