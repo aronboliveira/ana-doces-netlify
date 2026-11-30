@@ -12,7 +12,7 @@ const find = (name: RegExp) => products.find(p => name.test(p._name));
 describe("live product catalog", () => {
   test("builds one Product per active entry", () => {
     expect(products).toHaveLength(ANA_DOCES_CATALOG.length);
-    expect(products.length).toBeGreaterThanOrEqual(10);
+    expect(products.length).toBeGreaterThanOrEqual(9);
   });
 
   test("derives card ranges from fully priced sub-items", () => {
@@ -38,7 +38,6 @@ describe("live product catalog", () => {
     expect(mini?.price).toBe("25,00");
     expect(mini?.imgSrc).toBe(ASSET_PATHS.img.products.brownieSimples);
     expect(mini?.footnote).toBe("Quantidade mínima 2 saquinhos");
-    expect(find(/frascos personalizados/i)?.price).toBe("39,90");
     expect(find(/geleias artesanais/i)?._name).toBe(
       "Geleias artesanais (Frutas da época)"
     );
@@ -54,6 +53,7 @@ describe("live product catalog", () => {
       "Taça Recheada",
       "Torta Gelada",
       "Travessa Recheada",
+      "Copo da Felicidade",
     ]) {
       expect(liveNames).not.toContain(name);
       expect(

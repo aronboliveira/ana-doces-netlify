@@ -252,39 +252,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
     ]),
   ],
-  [
-    "Frascos personalizados (Copo da Felicidade)",
-    "39,90",
-    ASSET_PATHS.img.products.copoFelicidade,
-    "Deliciosas taças com cremosidade e maciez encantadora, acompanhadas de sabores que propociam crocância, acento e granulosidade",
-    Product.fabricOption([
-      [
-        "Ferrero Rocher®",
-        "",
-        "Farofinha de avelã e camadas generosas de mousse de avelã, chocolate com pedaços triturados de avelã, mousse de chocolate meio-amargo e finalizados com um bombom de Ferrero Roche®",
-      ],
-      [
-        "Kinder Bueno®",
-        "",
-        "Camadas intercalas de creme de chocolate ao leite com avelãs, Nutella®, mousse de chocolate branco, com finalização de bombom de Kinder Bueno®",
-      ],
-      [
-        "Kit Kat®",
-        "",
-        "Generosas camadas de mousse de Kit Kat® intercaladas com creme de chocolate meio-amargo, chantili e pedacinhos de Kit Kat®",
-      ],
-      [
-        "Morango com Chantininho",
-        "",
-        "Camadas generosas de Mousse de Ninho® intercalados com morangos e finalizadas com um saboroso chantili",
-      ],
-      [
-        "Oreo®",
-        "",
-        "Camadas de Massa de biscoito Oreo® com camadas de mousse de chocolate ao leite, creme do recheio Oreo® salpicada com grânulos do biscoito, finalizado com creme de puro chocolate meio-amargo!",
-      ],
-    ]),
-  ],
+
   [
     "Bolo Caseiro",
     "35,00 – 80,00",
