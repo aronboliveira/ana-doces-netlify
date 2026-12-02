@@ -299,3 +299,17 @@ export const DEPRECATED_PRODUCTS: ProductCatalog = [
     ]),
   ],
 ];
+
+/** Sub-options retired from "Bolo Caseiro", kept for recovery. */
+export const DEPRECATED_SUBOPTIONS: ReadonlyArray<readonly string[]> = [
+        [
+          "Cenoura Fit",
+          "",
+          "Versão substituindo o Açúcar por Adoçantes e Manteiga por Óleos vegetais.",
+        ],
+        [
+          "Morango",
+          "",
+          "Suculento e doce, uma celebração de frescor e suavidade.",
+        ],
+];

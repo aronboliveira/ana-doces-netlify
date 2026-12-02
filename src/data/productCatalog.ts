@@ -168,6 +168,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "",
         "O sabor intenso e suavemente ácido do Maracujá em uma geleia perfeita para acompanhar massas doces e pães.",
       ],
+
       [
         "Morango",
         "",
@@ -207,11 +208,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "40,00",
         "Clássico, macio e saboroso, com a sensação de receita de família!",
       ],
-      [
-        "Cenoura Fit",
-        "",
-        "Versão substituindo o Açúcar por Adoçantes e Manteiga por Óleos vegetais.",
-      ],
+
       [
         "Chocolate",
         "35,00",
@@ -256,11 +253,6 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Milho",
         "40",
         "Cremoso e reconfortante, um clássico com sabor de casa.",
-      ],
-      [
-        "Morango",
-        "",
-        "Suculento e doce, uma celebração de frescor e suavidade.",
       ],
       [
         "Red Velvet",

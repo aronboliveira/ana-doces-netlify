@@ -3,7 +3,10 @@ import {
   buildMenuProducts,
   priceRange,
 } from "src/data/productCatalog";
-import { DEPRECATED_PRODUCTS } from "src/data/deprecatedProducts";
+import {
+  DEPRECATED_PRODUCTS,
+  DEPRECATED_SUBOPTIONS,
+} from "src/data/deprecatedProducts";
 import { ASSET_PATHS } from "src/config/assetPaths";
 
 const products = buildMenuProducts(ANA_DOCES_CATALOG);
@@ -42,6 +45,15 @@ describe("live product catalog", () => {
       "Geleias artesanais (Frutas da época)"
     );
     expect(find(/geleias artesanais/i)?.price).toBe("35,00 – 45,00");
+  });
+
+  test("retired cake sub-options are absent from Bolo Caseiro but recoverable", () => {
+    const bolo = products.find(p => /^bolo caseiro$/i.test(p._name));
+    expect(bolo).toBeDefined();
+    for (const option of ["Cenoura Fit", "Morango"])
+      expect(bolo?.options.some(o => o.opName === option)).toBe(false);
+    for (const option of ["Cenoura Fit", "Morango"])
+      expect(DEPRECATED_SUBOPTIONS.some(o => o[0] === option)).toBe(true);
   });
 
   test("retired products live in the deprecated record, not the live menu", () => {
