@@ -56,6 +56,19 @@ describe("live product catalog", () => {
       expect(DEPRECATED_SUBOPTIONS.some(o => o[0] === option)).toBe(true);
   });
 
+  test("retired Bolo de Festa sub-options are absent and recoverable", () => {
+    const cake = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
+    expect(cake).toBeDefined();
+    for (const option of [
+      "Branco com Mousse de Chocolate Branco e Framboesa",
+      "Brigadeiro Confeitado e Morango",
+      "Chocolate com Mousse de Ninho®, Nutella® e Morango",
+    ]) {
+      expect(cake?.options.some(o => o.opName === option)).toBe(false);
+      expect(DEPRECATED_SUBOPTIONS.some(o => o[0] === option)).toBe(true);
+    }
+  });
+
   test("retired products live in the deprecated record, not the live menu", () => {
     const liveNames = products.map(p => p._name).join(" ");
     for (const name of [

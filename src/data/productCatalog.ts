@@ -272,21 +272,13 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "280,00",
         "Suave e cremoso! Uma sobremesa elegante, refrescante e saborosa.",
       ],
-      [
-        "Branco com Mousse de Chocolate Branco e Framboesa",
-        "120,00",
-        "Suave e cremoso com um leve toque de intensidade! Uma sobremesa elegante e conquistadora.",
-      ],
+
       [
         "Brigadeiro com Morango",
         "120,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
       ],
-      [
-        "Brigadeiro Confeitado e Morango",
-        "120,00",
-        "Colorido, saboroso e refrescante. Perfeito para festas e celebrações!",
-      ],
+
       [
         "Brigadeiro Granulado",
         "120,00",
@@ -302,11 +294,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "120,00",
         "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
       ],
-      [
-        "Chocolate com Mousse de Ninho®, Nutella® e Morango",
-        "120,00",
-        "Um festival de sabores em harmonia. Conquistador, equilibrado e muito cremoso!",
-      ],
+
       [
         "Mousse de Chocolate com Frutas Vermelhas",
         "120,00",
