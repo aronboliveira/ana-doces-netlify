@@ -12,7 +12,7 @@ const find = (name: RegExp) => products.find(p => name.test(p._name));
 describe("live product catalog", () => {
   test("builds one Product per active entry", () => {
     expect(products).toHaveLength(ANA_DOCES_CATALOG.length);
-    expect(products.length).toBeGreaterThanOrEqual(9);
+    expect(products.length).toBeGreaterThanOrEqual(8);
   });
 
   test("derives card ranges from fully priced sub-items", () => {
@@ -54,6 +54,7 @@ describe("live product catalog", () => {
       "Torta Gelada",
       "Travessa Recheada",
       "Copo da Felicidade",
+      "Mini Brownie Recheado",
     ]) {
       expect(liveNames).not.toContain(name);
       expect(

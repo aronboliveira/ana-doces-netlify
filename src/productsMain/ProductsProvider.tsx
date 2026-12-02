@@ -69,7 +69,7 @@ function ProductsProviderContent({
                   product._name,
                   `/bolo/gis && (/caseiro/gis || /festa/gis)`
                 );
-            } else if (/conjunto/gis.test(product._name)) {
+            } else if (/(conjunto|saquinho)/gis.test(product._name)) {
               if (/cookie/gis.test(product._name)) {
                 return {
                   name: product._name,
@@ -91,7 +91,7 @@ function ProductsProviderContent({
               } else
                 throw stringError(
                   product._name,
-                  `/conjunto/gis && (/cookie/gis || /palha/gis)`
+                  `/(conjunto|saquinho)/gis && (/cookie/gis || /palha/gis)`
                 );
             } else if (/torta/gis.test(product._name)) {
               return {
@@ -103,7 +103,7 @@ function ProductsProviderContent({
                 ],
               };
             } else
-              throw stringError(product._name, "/bolo/gis || /conjunto/gis");
+              throw stringError(product._name, "/bolo/gis || /(conjunto|saquinho)/gis");
           } catch (e) {
             console.error(
               `Error executing mapping for product ${product._name}:\n${
