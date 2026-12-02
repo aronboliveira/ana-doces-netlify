@@ -21,7 +21,7 @@ describe("live product catalog", () => {
   test("derives card ranges from fully priced sub-items", () => {
     expect(find(/cookie recheado/i)?.price).toBe("14,00 – 15,00");
     expect(find(/tabuleiro de brownie/i)?.price).toBe("95,00 – 120,00");
-    expect(find(/bolos caseiros ou afetivos/i)?.price).toBe("120,00 – 280,00");
+    expect(find(/bolos caseiros ou afetivos/i)?.price).toBe("90,00 – 280,00");
     expect(priceRange(ANA_DOCES_CATALOG[0])).toBe("95,00 – 120,00");
   });
 
@@ -54,6 +54,42 @@ describe("live product catalog", () => {
       expect(bolo?.options.some(o => o.opName === option)).toBe(false);
     for (const option of ["Cenoura Fit", "Morango"])
       expect(DEPRECATED_SUBOPTIONS.some(o => o[0] === option)).toBe(true);
+  });
+
+  test("applies the requested cake price increases and size variants", () => {
+    const caseiro = products.find(p => /^bolo caseiro$/i.test(p._name));
+    const priceOf = (name: string) =>
+      caseiro?.options.find(o => o.opName === name)?.price.replace(/\u00a0/g, " ");
+    expect(priceOf("Banana Fit")).toBe("R$ 45,00");
+    expect(priceOf("Chocolate")).toBe("R$ 40,00");
+    expect(priceOf("Chocolate Fit")).toBe("R$ 50,00");
+    expect(priceOf("Coco")).toBe("R$ 45,00");
+    expect(priceOf("Maçã Fit")).toBe("R$ 10,00");
+    expect(priceOf("Red Velvet")).toBe("R$ 60,00");
+
+    const festa = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
+    const festaPrice = (name: string) =>
+      festa?.options.find(o => o.opName === name)?.price.replace(/\u00a0/g, " ");
+    expect(festaPrice("Pequeno — Chocolate com Brigadeiro e Kit Kat®")).toBe(
+      "R$ 150,00"
+    );
+    expect(
+      festaPrice("Médio — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®")
+    ).toBe("R$ 210,00");
+    expect(
+      festaPrice("Grande — Red Velvet com Mousse de Chocolate Branco e Morango")
+    ).toBe("R$ 140,00");
+  });
+
+  test("adds the Ferrero Rocher cake in three sizes", () => {
+    const ferrero = products.find(p => /ferrero rocher/i.test(p._name));
+    expect(ferrero).toBeDefined();
+    expect(ferrero?.price.replace(/\u00a0/g, " ")).toBe("150,00 – 250,00");
+    expect(ferrero?.options.map(o => o.opName)).toEqual([
+      "Grande",
+      "Médio",
+      "Pequeno",
+    ]);
   });
 
   test("retired Bolo de Festa sub-options are absent and recoverable", () => {

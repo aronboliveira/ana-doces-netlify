@@ -39,23 +39,16 @@ function ProductsProviderContent({
         .filter(
           product =>
             /caseiro/gis.test(product._name) ||
-            /festa/gis.test(product._name) ||
+            /(festa|afetivos|ferrero rocher)/gis.test(product._name) ||
             /(conjunto|saquinho)/gis.test(product._name) ||
             /torta/gis.test(product._name)
         )
         .map(product => {
           try {
             if (/bolo/gis.test(product._name)) {
-              if (/caseiro/gis.test(product._name)) {
-                return {
-                  name: product._name,
-                  opts: [
-                    ["pequeno", "grande"].map(subopt =>
-                      capitalizeFirstLetter(subopt)
-                    ),
-                  ],
-                };
-              } else if (/festa/gis.test(product._name)) {
+              if (
+                /(festa|afetivos|ferrero rocher)/gis.test(product._name)
+              ) {
                 return {
                   name: product._name,
                   opts: [
@@ -64,10 +57,19 @@ function ProductsProviderContent({
                     ),
                   ],
                 };
+              } else if (/caseiro/gis.test(product._name)) {
+                return {
+                  name: product._name,
+                  opts: [
+                    ["pequeno", "grande"].map(subopt =>
+                      capitalizeFirstLetter(subopt)
+                    ),
+                  ],
+                };
               } else
                 throw stringError(
                   product._name,
-                  `/bolo/gis && (/caseiro/gis || /festa/gis)`
+                  `/bolo/gis && (/caseiro|festa|afetivos|ferrero rocher)/gis`
                 );
             } else if (/(conjunto|saquinho)/gis.test(product._name)) {
               if (/cookie/gis.test(product._name)) {

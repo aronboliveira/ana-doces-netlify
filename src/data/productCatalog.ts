@@ -190,17 +190,17 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     Product.fabricOption([
       [
         "Banana",
-        "",
+        "5,00",
         "Úmido e perfumado, perfeito para acompanhar um café da tarde! Feita com massa integral.",
       ],
       [
         "Banana Fit",
-        "40,00",
+        "45,00",
         "Versão com uso de Adoçantes e Farelo de Aveia. Ideal para sobremesas mais balanceadas!",
       ],
       [
         "Café",
-        "",
+        "5,00",
         "Intenso e aconchegante, ideal para acompanhar qualquer lanche.",
       ],
       [
@@ -211,17 +211,17 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
 
       [
         "Chocolate",
-        "35,00",
+        "40,00",
         "Rico, indulgente e sempre certeiro! Uma verdadeira tentação para qualquer hora.",
       ],
       [
         "Chocolate Fit",
-        "45",
+        "50",
         "Intenso sabor preservando o equilíbrio nutricional! Feito com Cacau em pó e substituindo a Manteiga por Óleos vegetais.",
       ],
       [
         "Coco",
-        "40",
+        "45",
         "Leve, fofo e com toques de fibra vegetal, é a dose perfeita de doçura tropical.",
       ],
       [
@@ -246,7 +246,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       [
         "Maçã Fit",
-        "",
+        "10,00",
         "Versão com Farelo de Aveia e substituindo Adoçantes no lugar de Açúcar",
       ],
       [
@@ -256,7 +256,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       [
         "Red Velvet",
-        "",
+        "60,00",
         "Festivo, chamativo e saboroso, perfeito para momentos especiais!",
       ],
     ]),
@@ -274,10 +274,11 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
 
       [
-        "Brigadeiro com Morango",
-        "120,00",
+        "Médio — Brigadeiro com Morango",
+        "90,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
       ],
+
 
       [
         "Brigadeiro Granulado",
@@ -285,15 +286,37 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Brigadeiro tradicional com cobertura crocante de granulados de chocolate. Uma escolha clássica e deliciosa!",
       ],
       [
-        "Chocolate com Brigadeiro e Kit Kat®",
-        "120,00",
+        "Pequeno — Chocolate com Brigadeiro e Kit Kat®",
+        "150,00",
         "Combinação irresistível de cremosidade e crocância. Satisfação garantida para os amantes do chocolate!",
       ],
       [
-        "Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
-        "120,00",
+        "Médio — Chocolate com Brigadeiro e Kit Kat®",
+        "200,00",
+        "Combinação irresistível de cremosidade e crocância. Satisfação garantida para os amantes do chocolate!",
+      ],
+      [
+        "Grande — Chocolate com Brigadeiro e Kit Kat®",
+        "250,00",
+        "Combinação irresistível de cremosidade e crocância. Satisfação garantida para os amantes do chocolate!",
+      ],
+
+      [
+        "Pequeno — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "160,00",
         "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
       ],
+      [
+        "Médio — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "210,00",
+        "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
+      ],
+      [
+        "Grande — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "260,00",
+        "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
+      ],
+
 
       [
         "Mousse de Chocolate com Frutas Vermelhas",
@@ -309,7 +332,17 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Red Velvet com Mousse de Cream Cheese e Morango",
         "120,00",
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
+      ],      [
+        "Médio — Red Velvet com Mousse de Chocolate Branco e Morango",
+        "100,00",
+        "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
       ],
+      [
+        "Grande — Red Velvet com Mousse de Chocolate Branco e Morango",
+        "140,00",
+        "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
+      ],
+
     ]),
   ],
   [
@@ -319,6 +352,19 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     "Mini brownie gourmet sem recheio, prático para levar.",
     Product.fabricOption([]),
     "Quantidade mínima 2 saquinhos",
+  ],
+  [
+    "Bolo de Ferrero Rocher®",
+    "150,00 – 250,00",
+    ASSET_PATHS.img.products.boloFesta,
+    "Bolo de Ferrero Rocher® sob encomenda, disponível em três tamanhos.",
+    Product.fabricOption([
+      ["Pequeno", "150,00", "Bolo pequeno de Ferrero Rocher®."],
+      ["Médio", "200,00", "Bolo médio de Ferrero Rocher®."],
+      ["Grande", "250,00", "Bolo grande de Ferrero Rocher®."],
+    ]),
+    undefined,
+    "Bolo de Ferrero Rocher",
   ],
 ];
 
