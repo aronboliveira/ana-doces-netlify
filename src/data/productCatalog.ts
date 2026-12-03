@@ -310,7 +310,8 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Red Velvet com Mousse de Cream Cheese e Morango",
         "120,00",
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
-      ],      [
+      ],
+      [
         "Médio — Red Velvet com Mousse de Chocolate Branco e Morango",
         "100,00",
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
@@ -321,22 +322,12 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
       ],
 
+      ["Pequeno — Bolo de Ferrero Rocher®", "150,00", "Bolo pequeno de Ferrero Rocher®."],
+      ["Médio — Bolo de Ferrero Rocher®", "200,00", "Bolo médio de Ferrero Rocher®."],
+      ["Grande — Bolo de Ferrero Rocher®", "250,00", "Bolo grande de Ferrero Rocher®."],
     ]),
   ],
 
-  [
-    "Bolo de Ferrero Rocher®",
-    "150,00 – 250,00",
-    ASSET_PATHS.img.products.boloFesta,
-    "Bolo de Ferrero Rocher® sob encomenda, disponível em três tamanhos.",
-    Product.fabricOption([
-      ["Pequeno", "150,00", "Bolo pequeno de Ferrero Rocher®."],
-      ["Médio", "200,00", "Bolo médio de Ferrero Rocher®."],
-      ["Grande", "250,00", "Bolo grande de Ferrero Rocher®."],
-    ]),
-    undefined,
-    "Bolo de Ferrero Rocher",
-  ],
   [
     "Mini Cookies (Frasco Personalizado)",
     "25,00",
@@ -361,6 +352,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     ]),
     undefined,
     "Mini cookies",
+    "-0.25rem 0",
   ],
   [
     "Mini Cookies (Saquinho)",
@@ -386,6 +378,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     ]),
     "Quantidade mínima 2 saquinhos",
     "Mini cookies",
+    "-0.5rem 0",
   ],
   [
     "Mini Brownies (Frasco Personalizado)",
@@ -395,6 +388,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     Product.fabricOption([]),
     undefined,
     "Mini brownies",
+    "-0.25rem 0",
   ],
   [
     "Mini Brownies (Saquinho)",
@@ -404,6 +398,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     Product.fabricOption([]),
     "Quantidade mínima 2 saquinhos",
     "Mini brownies",
+    "-0.5rem 0",
   ],
 ];
 
@@ -487,6 +482,8 @@ export function buildMenuProducts(seed: ProductCatalog): Product[] {
     product[4] as ProductOption[],
     `${(i + 1).toString().padStart(2, "0")}`,
     (product[5] as string | undefined) ?? "",
+    false,
+    (product[7] as string | undefined) ?? "",
   );
 });
 }

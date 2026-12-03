@@ -146,6 +146,7 @@ function ProductsProviderContent({
             detail={product.detail}
             footnote={product.footnote}
             unavailable={product.unavailable}
+            imagePosition={product.imagePosition}
             options={product.options}
             subOptions={
               subOptionsGroup.find(

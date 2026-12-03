@@ -145,6 +145,11 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
               isUnavailable ? ` ${styles["product__image--unavailable"]}` : ""
             }`}
             data-unavailable={isUnavailable}
+            style={
+              props.imagePosition
+                ? { objectFit: "cover", objectPosition: props.imagePosition }
+                : undefined
+            }
             id={`img_${props.name.replaceAll(" ", "-").toLowerCase()}__${
               props.id
             }`}

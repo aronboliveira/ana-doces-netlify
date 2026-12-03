@@ -40,6 +40,7 @@ export type ProductSeed = readonly [
   options: ProductOption[],
   footnote?: string,
   sortKey?: string,
+  imagePosition?: string,
 ];
 
 /** Interface for the whole static catalog — consumers depend on this shape,
@@ -69,6 +70,7 @@ export interface ProductGridProps {
   detail?: string;
   footnote?: string;
   unavailable?: boolean;
+  imagePosition?: string;
   subOptions: Array<string[]>;
 }
 

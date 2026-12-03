@@ -330,6 +330,20 @@ export const DEPRECATED_PRODUCTS: ProductCatalog = [
     "Quantidade mínima 2 saquinhos",
   ],
 
+      [
+        "Bolo de Ferrero Rocher®",
+        "150,00 – 250,00",
+        ASSET_PATHS.img.products.boloFesta,
+        "Bolo de Ferrero Rocher® sob encomenda, disponível em três tamanhos.",
+        Product.fabricOption([
+          ["Pequeno", "150,00", "Bolo pequeno de Ferrero Rocher®."],
+          ["Médio", "200,00", "Bolo médio de Ferrero Rocher®."],
+          ["Grande", "250,00", "Bolo grande de Ferrero Rocher®."],
+        ]),
+        undefined,
+        "Bolo de Ferrero Rocher",
+      ],
+
 ];
 
 /** Sub-options retired from "Bolo Caseiro", kept for recovery. */

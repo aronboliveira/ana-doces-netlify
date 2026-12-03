@@ -13,7 +13,8 @@ export class Product {
     public options: ProductOption[] = [],
     public id: looseNum = "noGivenId",
     public footnote: string = "",
-    public unavailable: boolean = false
+    public unavailable: boolean = false,
+    public imagePosition: string = ""
   ) {
     [price, id].forEach((prop) => {
       if (typeof prop === "number") {

@@ -37,16 +37,17 @@ describe("live product catalog", () => {
       "Quantidade mínima de 6 unidades (fornada)"
     );
     expect(find(/brownie recheado/i)?.price).toBe("14,00");
-    for (const [name, image] of [
-      ["Mini Cookies (Frasco Personalizado)", ASSET_PATHS.img.products.miniCookieJar],
-      ["Mini Cookies (Saquinho)", ASSET_PATHS.img.products.miniCookieBag],
-      ["Mini Brownies (Frasco Personalizado)", ASSET_PATHS.img.products.miniBrownieJar],
-      ["Mini Brownies (Saquinho)", ASSET_PATHS.img.products.miniBrownieBag],
+    for (const [name, image, position] of [
+      ["Mini Cookies (Frasco Personalizado)", ASSET_PATHS.img.products.miniCookieJar, "-0.25rem 0"],
+      ["Mini Cookies (Saquinho)", ASSET_PATHS.img.products.miniCookieBag, "-0.5rem 0"],
+      ["Mini Brownies (Frasco Personalizado)", ASSET_PATHS.img.products.miniBrownieJar, "-0.25rem 0"],
+      ["Mini Brownies (Saquinho)", ASSET_PATHS.img.products.miniBrownieBag, "-0.5rem 0"],
     ] as const) {
       const mini = products.find(p => p._name === name);
       expect(mini).toBeDefined();
       expect(mini?.price).toBe("25,00");
       expect(mini?.imgSrc).toBe(image);
+      expect(mini?.imagePosition).toBe(position);
     }
     expect(find(/^mini cookies \(saquinho\)$/i)?.footnote).toBe(
       "Quantidade mínima 2 saquinhos"
@@ -94,15 +95,24 @@ describe("live product catalog", () => {
     ).toBe("R$ 140,00");
   });
 
-  test("adds the Ferrero Rocher cake in three sizes", () => {
+  test("Ferrero Rocher is a flavor of the cake product, not a separate item", () => {
     const ferrero = products.find(p => /ferrero rocher/i.test(p._name));
-    expect(ferrero).toBeDefined();
-    expect(ferrero?.price.replace(/\u00a0/g, " ")).toBe("150,00 – 250,00");
-    expect(ferrero?.options.map(o => o.opName)).toEqual([
-      "Grande",
-      "Médio",
-      "Pequeno",
-    ]);
+    expect(ferrero).toBeUndefined();
+    const festa = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
+    for (const [size, price] of [
+      ["Pequeno", "R$ 150,00"],
+      ["Médio", "R$ 200,00"],
+      ["Grande", "R$ 250,00"],
+    ] as const) {
+      const option = festa?.options.find(
+        o => o.opName === `${size} — Bolo de Ferrero Rocher®`
+      );
+      expect(option).toBeDefined();
+      expect(option?.price.replace(/\u00a0/g, " ")).toBe(price);
+    }
+    expect(
+      DEPRECATED_PRODUCTS.some(p => p[0] === "Bolo de Ferrero Rocher®")
+    ).toBe(true);
   });
 
   test("retired Bolo de Festa sub-options are absent and recoverable", () => {
