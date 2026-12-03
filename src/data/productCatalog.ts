@@ -129,29 +129,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
     ]),
   ],
-  [
-    "Mini Cookie — saquinho",
-    "25,00",
-    ASSET_PATHS.img.products.miniCookie,
-    "Saquinhos de versões mini dos Cookies, incluindo saquinho ou latinha personalizada!",
-    Product.fabricOption([
-      [
-        "Baunilha com gotas de chocolate",
-        "",
-        "O aroma doce e convidativo da baunilha combinado com o acento marcante de gotas de chocolate ao leite em um doce inconfundível!",
-      ],
-      [
-        "Chocolatudo",
-        "",
-        "Dose dupla de chocolate preto meio-amargo, na massa e no recheio, para os amantes da intensidade!",
-      ],
-      [
-        "Red Velvet com gotas de chocolate branco",
-        "",
-        "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
-      ],
-    ]),
-  ],
+
   [
     "Geleias artesanais (Frutas da época)",
     "35,00 – 45,00",
@@ -345,14 +323,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
 
     ]),
   ],
-  [
-    "Mini brownie (sem recheio)",
-    "25,00",
-    ASSET_PATHS.img.products.brownieSimples,
-    "Mini brownie gourmet sem recheio, prático para levar.",
-    Product.fabricOption([]),
-    "Quantidade mínima 2 saquinhos",
-  ],
+
   [
     "Bolo de Ferrero Rocher®",
     "150,00 – 250,00",
@@ -365,6 +336,74 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     ]),
     undefined,
     "Bolo de Ferrero Rocher",
+  ],
+  [
+    "Mini Cookies (Frasco Personalizado)",
+    "25,00",
+    ASSET_PATHS.img.products.miniCookieJar,
+    "Versões mini dos Cookies em frasco personalizado.",
+    Product.fabricOption([
+      [
+        "Baunilha com gotas de chocolate",
+        "",
+        "O aroma doce e convidativo da baunilha combinado com o acento marcante de gotas de chocolate ao leite em um doce inconfundível!",
+      ],
+      [
+        "Chocolatudo",
+        "",
+        "Dose dupla de chocolate preto meio-amargo, na massa e no recheio, para os amantes da intensidade!",
+      ],
+      [
+        "Red Velvet com gotas de chocolate branco",
+        "",
+        "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
+      ],
+    ]),
+    undefined,
+    "Mini cookies",
+  ],
+  [
+    "Mini Cookies (Saquinho)",
+    "25,00",
+    ASSET_PATHS.img.products.miniCookieBag,
+    "Versões mini dos Cookies em saquinho.",
+    Product.fabricOption([
+      [
+        "Baunilha com gotas de chocolate",
+        "",
+        "O aroma doce e convidativo da baunilha combinado com o acento marcante de gotas de chocolate ao leite em um doce inconfundível!",
+      ],
+      [
+        "Chocolatudo",
+        "",
+        "Dose dupla de chocolate preto meio-amargo, na massa e no recheio, para os amantes da intensidade!",
+      ],
+      [
+        "Red Velvet com gotas de chocolate branco",
+        "",
+        "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
+      ],
+    ]),
+    "Quantidade mínima 2 saquinhos",
+    "Mini cookies",
+  ],
+  [
+    "Mini Brownies (Frasco Personalizado)",
+    "25,00",
+    ASSET_PATHS.img.products.miniBrownieJar,
+    "Mini brownies gourmet sem recheio em frasco personalizado.",
+    Product.fabricOption([]),
+    undefined,
+    "Mini brownies",
+  ],
+  [
+    "Mini Brownies (Saquinho)",
+    "25,00",
+    ASSET_PATHS.img.products.miniBrownieBag,
+    "Mini brownies gourmet sem recheio em saquinho.",
+    Product.fabricOption([]),
+    "Quantidade mínima 2 saquinhos",
+    "Mini brownies",
   ],
 ];
 

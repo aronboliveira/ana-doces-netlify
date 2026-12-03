@@ -298,6 +298,38 @@ export const DEPRECATED_PRODUCTS: ProductCatalog = [
       ],
     ]),
   ],
+  [
+    "Mini Cookie — saquinho",
+    "25,00",
+    ASSET_PATHS.img.products.miniCookie,
+    "Saquinhos de versões mini dos Cookies, incluindo saquinho ou latinha personalizada!",
+    Product.fabricOption([
+      [
+        "Baunilha com gotas de chocolate",
+        "",
+        "O aroma doce e convidativo da baunilha combinado com o acento marcante de gotas de chocolate ao leite em um doce inconfundível!",
+      ],
+      [
+        "Chocolatudo",
+        "",
+        "Dose dupla de chocolate preto meio-amargo, na massa e no recheio, para os amantes da intensidade!",
+      ],
+      [
+        "Red Velvet com gotas de chocolate branco",
+        "",
+        "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
+      ],
+    ]),
+  ],
+  [
+    "Mini brownie (sem recheio)",
+    "25,00",
+    ASSET_PATHS.img.products.brownieSimples,
+    "Mini brownie gourmet sem recheio, prático para levar.",
+    Product.fabricOption([]),
+    "Quantidade mínima 2 saquinhos",
+  ],
+
 ];
 
 /** Sub-options retired from "Bolo Caseiro", kept for recovery. */

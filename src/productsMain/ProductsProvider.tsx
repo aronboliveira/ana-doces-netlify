@@ -90,10 +90,15 @@ function ProductsProviderContent({
                     ),
                   ],
                 };
+              } else if (/brownie/gis.test(product._name)) {
+                return {
+                  name: product._name,
+                  opts: [["saquinho"].map(subopt => capitalizeFirstLetter(subopt))],
+                };
               } else
                 throw stringError(
                   product._name,
-                  `/(conjunto|saquinho)/gis && (/cookie/gis || /palha/gis)`
+                  `/(conjunto|saquinho)/gis && (/cookie|palha|brownie)/gis`
                 );
             } else if (/torta/gis.test(product._name)) {
               return {

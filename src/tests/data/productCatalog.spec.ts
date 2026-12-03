@@ -37,10 +37,23 @@ describe("live product catalog", () => {
       "Quantidade mínima de 6 unidades (fornada)"
     );
     expect(find(/brownie recheado/i)?.price).toBe("14,00");
-    const mini = find(/mini brownie \(sem recheio\)/i);
-    expect(mini?.price).toBe("25,00");
-    expect(mini?.imgSrc).toBe(ASSET_PATHS.img.products.brownieSimples);
-    expect(mini?.footnote).toBe("Quantidade mínima 2 saquinhos");
+    for (const [name, image] of [
+      ["Mini Cookies (Frasco Personalizado)", ASSET_PATHS.img.products.miniCookieJar],
+      ["Mini Cookies (Saquinho)", ASSET_PATHS.img.products.miniCookieBag],
+      ["Mini Brownies (Frasco Personalizado)", ASSET_PATHS.img.products.miniBrownieJar],
+      ["Mini Brownies (Saquinho)", ASSET_PATHS.img.products.miniBrownieBag],
+    ] as const) {
+      const mini = products.find(p => p._name === name);
+      expect(mini).toBeDefined();
+      expect(mini?.price).toBe("25,00");
+      expect(mini?.imgSrc).toBe(image);
+    }
+    expect(find(/^mini cookies \(saquinho\)$/i)?.footnote).toBe(
+      "Quantidade mínima 2 saquinhos"
+    );
+    expect(find(/^mini brownies \(saquinho\)$/i)?.footnote).toBe(
+      "Quantidade mínima 2 saquinhos"
+    );
     expect(find(/geleias artesanais/i)?._name).toBe(
       "Geleias artesanais (Frutas da época)"
     );
@@ -116,6 +129,8 @@ describe("live product catalog", () => {
       "Travessa Recheada",
       "Copo da Felicidade",
       "Mini Brownie Recheado",
+      "Mini Cookie — saquinho",
+      "Mini brownie (sem recheio)",
     ]) {
       expect(liveNames).not.toContain(name);
       expect(
