@@ -10,8 +10,16 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     ASSET_PATHS.img.products.brownieSimples,
     "Tabuleiro de brownie gourmet para compartilhar, com opção de tamanho médio ou grande.",
     Product.fabricOption([
-      ["Tabuleiro Médio", "95,00", "Tabuleiro médio de brownie gourmet, ideal para compartilhar."],
-      ["Tabuleiro Grande", "120,00", "Tabuleiro grande de brownie gourmet, ideal para convidados numerosos."],
+      [
+        "Tabuleiro Médio",
+        "95,00",
+        "Tabuleiro médio de brownie gourmet, ideal para compartilhar.",
+      ],
+      [
+        "Tabuleiro Grande",
+        "120,00",
+        "Tabuleiro grande de brownie gourmet, ideal para convidados numerosos.",
+      ],
     ]),
     undefined,
     "Brownie gourmet (tabuleiro)",
@@ -163,12 +171,12 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   [
     "Bolo Caseiro",
     "35,00 – 80,00",
-    ASSET_PATHS.img.products.boloRedVelvet,
+    ASSET_PATHS.img.products.boloCaseiro,
     "Diversos sabores com um toque especial de doce caseiro. Autênticos e convidativos para todas as horas.",
     Product.fabricOption([
       [
         "Banana",
-        "5,00",
+        "50,00",
         "Úmido e perfumado, perfeito para acompanhar um café da tarde! Feita com massa integral.",
       ],
       [
@@ -178,7 +186,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       [
         "Café",
-        "5,00",
+        "50,00",
         "Intenso e aconchegante, ideal para acompanhar qualquer lanche.",
       ],
       [
@@ -212,11 +220,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "40",
         "Fresco e cítrico, uma fatia cheia de sabor e frescor com intensidade certeira.",
       ],
-      [
-        "Limão",
-        "40",
-        "Ácido e doce na medida certa, um deleite provocante!",
-      ],
+      ["Limão", "40", "Ácido e doce na medida certa, um deleite provocante!"],
       [
         "Limão Fit",
         "45",
@@ -224,7 +228,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       [
         "Maçã Fit",
-        "10,00",
+        "60,00",
         "Versão com Farelo de Aveia e substituindo Adoçantes no lugar de Açúcar",
       ],
       [
@@ -238,6 +242,10 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Festivo, chamativo e saboroso, perfeito para momentos especiais!",
       ],
     ]),
+    undefined,
+    undefined,
+    undefined,
+    1.1,
   ],
   [
     "Bolos caseiros ou afetivos",
@@ -256,7 +264,6 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "90,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
       ],
-
 
       [
         "Brigadeiro Granulado",
@@ -295,7 +302,6 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
       ],
 
-
       [
         "Mousse de Chocolate com Frutas Vermelhas",
         "120,00",
@@ -322,9 +328,21 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
       ],
 
-      ["Pequeno — Bolo de Ferrero Rocher®", "150,00", "Bolo pequeno de Ferrero Rocher®."],
-      ["Médio — Bolo de Ferrero Rocher®", "200,00", "Bolo médio de Ferrero Rocher®."],
-      ["Grande — Bolo de Ferrero Rocher®", "250,00", "Bolo grande de Ferrero Rocher®."],
+      [
+        "Pequeno — Bolo de Ferrero Rocher®",
+        "150,00",
+        "Bolo pequeno de Ferrero Rocher®.",
+      ],
+      [
+        "Médio — Bolo de Ferrero Rocher®",
+        "200,00",
+        "Bolo médio de Ferrero Rocher®.",
+      ],
+      [
+        "Grande — Bolo de Ferrero Rocher®",
+        "250,00",
+        "Bolo grande de Ferrero Rocher®.",
+      ],
     ]),
   ],
 
@@ -407,83 +425,83 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
  * time along with the catalog itself. Partially priced items keep their seed
  * price (e.g. "35,00 – 80,00"). */
 export function priceRange(seed: ProductSeed): string {
-  const values = seed[4].map(option =>
-    Number.parseFloat(option.price.replace(/[^\d,]/g, "").replace(",", "."))
-  );
-  if (!values.length || values.some(value => !Number.isFinite(value)))
-    return seed[1];
-  const min = Math.min(...values);
-  const max = Math.max(...values);
   const format = (value: number) =>
     value.toLocaleString("pt-BR", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
+  const parse = (value: string) =>
+    Number.parseFloat(value.replace(/[^\d,]/g, "").replace(",", "."));
+
+  const values = seed[4].map(option => parse(option.price));
+  if (!values.length || values.some(value => !Number.isFinite(value)))
+    return seed[1];
+
+  const min = Math.min(...values);
+  // The largest possible price includes state-driven size modifiers (e.g.
+  // Grande adds 10%), so the card never understates the top option price.
+  const max = Math.max(...values) * (seed[8] ?? 1);
   return min === max ? format(min) : `${format(min)} – ${format(max)}`;
 }
 
 /** Sorts, applies ® to known brands, then constructs Product instances. */
 export function buildMenuProducts(seed: ProductCatalog): Product[] {
   return [...seed]
-.sort((a, b) => {
-  try {
-    if (typeof a[0] !== "string" || typeof b[0] !== "string")
-      throw new Error(`Error validating types`);
-    const textA = ((a[6] as string | undefined) ?? (a[0] as string))
-      .trim()
-      .replace(/^mini /i, "")
-      .trim();
-    const textB = ((b[6] as string | undefined) ?? (b[0] as string))
-      .trim()
-      .replace(/^mini /i, "")
-      .trim();
-    return textA.localeCompare(textB);
-  } catch (e) {
-    console.error(
-      `Error executing sorting: ${(e as Error).message}`,
-    );
-    return 1;
-  }
-})
-.map((product) => {
-  return product.map((element) => {
-    if (typeof element === "string") {
-      const brandTest =
-        /kinder|kit kat|ninho|nutella|prestígio|sonho de valsa/gis;
-      const matches = element.match(brandTest);
-      if (
-        brandTest.test(element) &&
-        !/®/g.test(element) &&
-        matches &&
-        matches.length > 0
-      ) {
-        for (const match of matches) {
-          brandTest.lastIndex = 0;
-          const brandExec = brandTest.exec(element);
-          if (brandExec)
-            element = `${element.slice(
-              0,
-              brandExec.index + match.length,
-            )}®${element.slice(
-              brandExec.index + match.length,
-            )}`;
-        }
+    .sort((a, b) => {
+      try {
+        if (typeof a[0] !== "string" || typeof b[0] !== "string")
+          throw new Error(`Error validating types`);
+        const textA = ((a[6] as string | undefined) ?? (a[0] as string))
+          .trim()
+          .replace(/^mini /i, "")
+          .trim();
+        const textB = ((b[6] as string | undefined) ?? (b[0] as string))
+          .trim()
+          .replace(/^mini /i, "")
+          .trim();
+        return textA.localeCompare(textB);
+      } catch (e) {
+        console.error(`Error executing sorting: ${(e as Error).message}`);
+        return 1;
       }
-    }
-    return element;
-  });
-})
-.map((product, i) => {
-  return new Product(
-    product[0] as string,
-    priceRange(product as unknown as ProductSeed),
-    product[2] as string,
-    product[3] as string,
-    product[4] as ProductOption[],
-    `${(i + 1).toString().padStart(2, "0")}`,
-    (product[5] as string | undefined) ?? "",
-    false,
-    (product[7] as string | undefined) ?? "",
-  );
-});
+    })
+    .map((product) => {
+      return product.map((element) => {
+        if (typeof element === "string") {
+          const brandTest =
+            /kinder|kit kat|ninho|nutella|prestígio|sonho de valsa/gis;
+          const matches = element.match(brandTest);
+          if (
+            brandTest.test(element) &&
+            !/®/g.test(element) &&
+            matches &&
+            matches.length > 0
+          ) {
+            for (const match of matches) {
+              brandTest.lastIndex = 0;
+              const brandExec = brandTest.exec(element);
+              if (brandExec)
+                element = `${element.slice(
+                  0,
+                  brandExec.index + match.length,
+                )}®${element.slice(brandExec.index + match.length)}`;
+            }
+          }
+        }
+        return element;
+      });
+    })
+    .map((product, i) => {
+      return new Product(
+        product[0] as string,
+        priceRange(product as unknown as ProductSeed),
+        product[2] as string,
+        product[3] as string,
+        product[4] as ProductOption[],
+        `${(i + 1).toString().padStart(2, "0")}`,
+        (product[5] as string | undefined) ?? "",
+        false,
+        (product[7] as string | undefined) ?? "",
+      );
+    });
 }

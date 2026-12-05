@@ -17,7 +17,7 @@ export type AssetPathRecord = {
 };
 
 function deepFreeze<T extends AssetPathRecord>(tree: T): Readonly<T> {
-  Object.values(tree).forEach(value => {
+  Object.values(tree).forEach((value) => {
     if (typeof value === "object" && value !== null)
       deepFreeze(value as AssetPathRecord);
   });
@@ -47,6 +47,7 @@ export const ASSET_PATHS = deepFreeze({
       pavePote: imgPath("pave-no-pote.jpeg"),
       boloPote: imgPath("bolo-de-pote.jpeg"),
       boloRedVelvet: imgPath("bolo-red-velvet.jpg"),
+      boloCaseiro: imgPath("bolo-caseiro-v2.jpeg"),
       boloFesta: imgPath("bolo-de-festa.jpeg"),
       tacaRecheada: imgPath("taca-recheada.jpeg"),
       tortaLimao: imgPath("torta-limao.jpeg"),
@@ -60,7 +61,9 @@ export const ASSET_PATHS = deepFreeze({
     },
     icons: {
       appleTouchIphone60: imgPath("apple-touch-icon-iphone-60x60.png"),
-      appleTouchIphone120: imgPath("apple-touch-icon-iphone-retina-120x120.png"),
+      appleTouchIphone120: imgPath(
+        "apple-touch-icon-iphone-retina-120x120.png",
+      ),
       appleTouchIpad76: imgPath("apple-touch-icon-ipad-76x76.png"),
       appleTouchIpad152: imgPath("apple-touch-icon-ipad-retina-152x152.png"),
     },

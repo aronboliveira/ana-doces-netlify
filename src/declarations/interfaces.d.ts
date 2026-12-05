@@ -41,6 +41,7 @@ export type ProductSeed = readonly [
   footnote?: string,
   sortKey?: string,
   imagePosition?: string,
+  grandeMultiplier?: number,
 ];
 
 /** Interface for the whole static catalog — consumers depend on this shape,
