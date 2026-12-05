@@ -2,6 +2,13 @@ import { ProductOptionsDlgProps } from "../declarations/interfaces";
 import { useRef, useEffect, useMemo } from "react";
 import { useAppDispatch } from "../config/reduxHooks";
 import { setProductMaxPrice } from "../config/store";
+import {
+  applySizeFilter,
+  buildSizePriceMap,
+  maxPriceForSize,
+  normalizeSize,
+  type SizeKey,
+} from "./sizePrices";
 import { Root, createRoot } from "react-dom/client";
 import {
   nullishDlg,
@@ -71,6 +78,15 @@ export default function ProductOptionsDlg({
   }
   const dispatch = useAppDispatch();
   const optionsRef = useRef<nullishDlg>(null);
+  const sizePriceMap = useMemo(() => buildSizePriceMap(options), [options]);
+  const sizeFromUrl = (): SizeKey | undefined => {
+    const marker = location.href.indexOf("&Op-");
+    if (marker < 0) return undefined;
+    return normalizeSize(
+      decodeURIComponent(location.href.slice(marker + 4).split("&")[0])
+    );
+  };
+  const activeSizeRef = useRef<SizeKey>(sizeFromUrl() ?? "pequeno");
   // Largest reachable price: every option price plus its Grande (+10%)
   // variation, persisted once so the main-menu card shows the true maximum.
   useEffect(() => {
@@ -95,6 +111,21 @@ export default function ProductOptionsDlg({
         ev.target.type !== "radio"
       )
         return;
+      const size = normalizeSize(ev.target.value);
+      if (size) {
+        activeSizeRef.current = size;
+        applySizeFilter(dialog, size);
+        dialog.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(
+          radio => {
+            radio.checked = radio === ev.target;
+            radio.setAttribute("aria-checked", String(radio.checked));
+          }
+        );
+        const reached = maxPriceForSize(sizePriceMap, options, size);
+        if (reached > 0)
+          dispatch(setProductMaxPrice({ id: productId, value: reached }));
+        return;
+      }
       let reached = 0;
       dialog.querySelectorAll<HTMLElement>(".opSpanPrice").forEach(el => {
         const value = parsePrice(el.innerText);
@@ -105,7 +136,7 @@ export default function ProductOptionsDlg({
     };
     dialog.addEventListener("change", handleChange);
     return () => dialog.removeEventListener("change", handleChange);
-  }, [productId, options, dispatch]);
+  }, [productId, options, dispatch, sizePriceMap]);
 
   const menuRef = useRef<nullishMenu>(null);
   useEffect(() => {
@@ -276,6 +307,10 @@ export default function ProductOptionsDlg({
     if (menuRef.current instanceof HTMLElement) {
       const menuRoot = createRoot(menuRef.current!);
       renderOptions(options, optionsRef.current, menuRoot);
+      setTimeout(() => {
+        if (optionsRef.current)
+          applySizeFilter(optionsRef.current, activeSizeRef.current);
+      }, 600);
     } else
       elementNotFound(
         menuRef.current,
@@ -498,6 +533,16 @@ export default function ProductOptionsDlg({
             optionsRef.current
               ?.querySelectorAll<HTMLElement>(".opSubGroup")
               .forEach(group => applySubOptParam(group));
+            if (optionsRef.current) {
+              const size = sizeFromUrl() ?? "pequeno";
+              activeSizeRef.current = size;
+              optionsRef.current
+                .querySelectorAll<HTMLInputElement>('input[type="radio"]')
+                .forEach(radio =>
+                  radio.setAttribute("aria-checked", String(radio.checked))
+                );
+              applySizeFilter(optionsRef.current, size);
+            }
           }, 300);
         }
       }

@@ -2289,22 +2289,26 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
               ['<input type="radio">']
             );
           if (/&Op-/g.test(location.href)) {
-            const subOpParam = location.href
-              .slice(location.href.indexOf("&Op-"))
-              .replace("&Op-", "")
-              .replace("Op-", "")
-              .replaceAll("_", "");
+            const subOpParam = decodeURIComponent(
+              location.href
+                .slice(location.href.indexOf("&Op-"))
+                .replace("&Op-", "")
+                .replace("Op-", "")
+                .replaceAll("_", "")
+            );
             if (new RegExp(subOpParam, "gi").test(radio.value)) {
               for (const otherRadio of arr)
                 if (
                   otherRadio instanceof HTMLInputElement &&
                   otherRadio.type === "radio"
                 )
-                  radio.checked = false;
+                  otherRadio.checked = false;
               radio.checked = true;
-              const relMenu = radio.closest("dialog")?.querySelector("menu");
+              const relDlg = radio.closest("dialog");
+              const relMenu = relDlg?.querySelector("menu");
               radio.checked &&
                 relMenu &&
+                !(relDlg && /(festa|afetivos)/i.test(relDlg.id)) &&
                 recalculateByOption(".opSpanPrice", relMenu, radio.value);
             }
           }
@@ -2873,9 +2877,13 @@ export function syncAriaStates(scope: nodeScope = document): void {
                   ? (el.ariaDisabled = "true")
                   : (el.ariaDisabled = "false");
                 el.addEventListener("change", () => {
-                  el.checked
-                    ? (el.ariaChecked = "true")
-                    : (el.ariaChecked = "false");
+                  if (el.name) {
+                    el.form?.querySelectorAll<HTMLInputElement>(
+                      `input[type="radio"][name="${CSS.escape(el.name)}"]`
+                    ).forEach(sibling => {
+                      sibling.ariaChecked = String(sibling.checked);
+                    });
+                  } else el.ariaChecked = String(el.checked);
                   el.disabled
                     ? (el.ariaDisabled = "true")
                     : (el.ariaDisabled = "false");

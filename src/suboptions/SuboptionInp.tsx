@@ -141,7 +141,14 @@ export default function SuboptionInp({
                     }`,
                     ["HTMLMenuElement"]
                   );
-                recalculateByOption(".opSpanPrice", relMenu, option);
+                const sizeHandled = Boolean(
+                  ev.currentTarget.closest("dialog") &&
+                    /(festa|afetivos)/i.test(
+                      ev.currentTarget.closest("dialog")!.id
+                    )
+                );
+                if (!sizeHandled)
+                  recalculateByOption(".opSpanPrice", relMenu, option);
               } catch (e) {
                 console.error(
                   `Error executing callback for ${ev.type} during ${
