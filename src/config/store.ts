@@ -27,6 +27,7 @@ const systemConfigSlice = createSlice({
 interface AppState {
   mainItems: Array<looseNum[]>;
   pathInfo: { currentPath: string; prevPath: string };
+  productMaxPrices: Record<string, number>;
 }
 const appSlice = createSlice({
   name: "app",
@@ -36,7 +37,8 @@ const appSlice = createSlice({
       currentPath: location.href,
       prevPath: location.href,
     },
-  } satisfies AppState,
+    productMaxPrices: {},
+  } as AppState,
   reducers: {
     setMainItems(state, action: PayloadAction<Array<looseNum[]>>) {
       state.mainItems = action.payload;
@@ -46,6 +48,14 @@ const appSlice = createSlice({
       action: PayloadAction<{ currentPath: string; prevPath: string }>
     ) {
       state.pathInfo = action.payload;
+    },
+    setProductMaxPrice(
+      state,
+      action: PayloadAction<{ id: string; value: number }>
+    ) {
+      const current = state.productMaxPrices[action.payload.id] ?? 0;
+      if (action.payload.value > current)
+        state.productMaxPrices[action.payload.id] = action.payload.value;
     },
   },
 });
@@ -65,7 +75,7 @@ const rootsSlice = createSlice({
 });
 
 export const { setMaintenanceMode } = systemConfigSlice.actions;
-export const { setMainItems, setPathInfo } = appSlice.actions;
+export const { setMainItems, setPathInfo, setProductMaxPrice } = appSlice.actions;
 export const { setRoot, deleteRoot } = rootsSlice.actions;
 export const systemConfigReducer = systemConfigSlice.reducer;
 

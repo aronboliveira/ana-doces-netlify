@@ -1,5 +1,7 @@
 import { ProductOptionsDlgProps } from "../declarations/interfaces";
 import { useRef, useEffect, useMemo } from "react";
+import { useAppDispatch } from "../config/reduxHooks";
+import { setProductMaxPrice } from "../config/store";
 import { Root, createRoot } from "react-dom/client";
 import {
   nullishDlg,
@@ -44,6 +46,7 @@ export default function ProductOptionsDlg({
   subOptions = [[""]],
   root = null,
   setOptions = undefined,
+  productId,
 }: ProductOptionsDlgProps): JSX.Element {
   const fallbackDialog = useMemo(
     () => (
@@ -66,7 +69,44 @@ export default function ProductOptionsDlg({
       string[]
     >;
   }
+  const dispatch = useAppDispatch();
   const optionsRef = useRef<nullishDlg>(null);
+  // Largest reachable price: every option price plus its Grande (+10%)
+  // variation, persisted once so the main-menu card shows the true maximum.
+  useEffect(() => {
+    if (!productId) return;
+    const parsePrice = (raw: string) =>
+      Number.parseFloat(raw.replace(/[^\d,]/g, "").replace(",", "."));
+    const derived = (options ?? []).flatMap(option => {
+      const value = parsePrice(option?.price ?? "");
+      return Number.isFinite(value) ? [value, value * 1.1] : [];
+    });
+    const derivedMax = Math.max(0, ...derived);
+    if (derivedMax > 0)
+      dispatch(setProductMaxPrice({ id: productId, value: derivedMax }));
+
+    // Real radio interactions may reveal higher values (e.g. legacy size
+    // factors); accumulate whatever the user actually reaches.
+    const dialog = optionsRef.current;
+    if (!dialog) return;
+    const handleChange = (ev: Event) => {
+      if (
+        !(ev.target instanceof HTMLInputElement) ||
+        ev.target.type !== "radio"
+      )
+        return;
+      let reached = 0;
+      dialog.querySelectorAll<HTMLElement>(".opSpanPrice").forEach(el => {
+        const value = parsePrice(el.innerText);
+        if (Number.isFinite(value)) reached = Math.max(reached, value);
+      });
+      if (reached > 0)
+        dispatch(setProductMaxPrice({ id: productId, value: reached }));
+    };
+    dialog.addEventListener("change", handleChange);
+    return () => dialog.removeEventListener("change", handleChange);
+  }, [productId, options, dispatch]);
+
   const menuRef = useRef<nullishMenu>(null);
   useEffect(() => {
     const renderOptions = (

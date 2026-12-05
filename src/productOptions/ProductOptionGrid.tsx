@@ -568,6 +568,7 @@ const ProductOptionGrid = memo(function ProductOptionGrid({
             className={`opSpan opSpanPrice opSpan-${opNameHifen} ${styles['option__price']}`}
             ref={priceRef}
             id={`${opNameHifen}-price`}
+            data-base-price={price}
           >
             {price || `Preço não fornecido`}
           </span>

@@ -413,26 +413,32 @@ describe("recalculateByOption", () => {
   });
 });
 describe("applyVelvetCase", () => {
-  test("should increase price by 33.33% for red velvet cake", () => {
+  test("keeps the catalog price when Grande is not selected", () => {
     const priceEl = document.createElement("div");
     priceEl.innerText = "R$ 45,00";
+    priceEl.dataset.basePrice = "R$ 45,00";
     const relParent = document.createElement("dialog");
     relParent.id = "bolo-caseiro";
     relParent.appendChild(priceEl);
     document.body.appendChild(relParent);
     applyVelvetCase("red velvet", priceEl);
-    expect(priceEl.innerText).toContain("R$ 60,00");
+    expect(priceEl.innerText).toContain("R$ 45,00");
     document.body.removeChild(relParent);
   });
-  test("should decrease price by 25% for red velvet cake in specific context", () => {
+  test("adds 10% to the base price when Grande is selected", () => {
     const priceEl = document.createElement("div");
-    priceEl.innerText = "R$ 60,00";
+    priceEl.innerText = "R$ 80,00";
+    priceEl.dataset.basePrice = "R$ 80,00";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.value = "grande";
+    radio.checked = true;
     const relParent = document.createElement("dialog");
     relParent.id = "bolo-caseiro";
-    relParent.appendChild(priceEl);
+    relParent.append(priceEl, radio);
     document.body.appendChild(relParent);
-    applyVelvetCase("red velvet", priceEl, relParent);
-    expect(priceEl.innerText).toContain("R$ 45,00");
+    applyVelvetCase("red velvet", priceEl);
+    expect(priceEl.innerText).toContain("R$ 88,00");
     document.body.removeChild(relParent);
   });
   test("should handle non-red velvet cases without changing price", () => {

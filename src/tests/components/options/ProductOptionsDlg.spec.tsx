@@ -8,6 +8,7 @@ import { useParams } from "react-router-dom";
 
 jest.mock("../../../handlersCmn");
 jest.mock("../../../handlersErrors");
+jest.mock("src/config/reduxHooks", () => ({ useAppDispatch: () => jest.fn() }));
 jest.mock("../../../suboptions/SuboptionsCont", () =>
   jest.fn(() => <div>SuboptionsCont</div>)
 );

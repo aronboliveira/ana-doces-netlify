@@ -28,6 +28,15 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
         .replaceAll(/[êéèë]/g, "e")}__${props.id}`,
     [props.name, props.id]
   );
+  const priceText = useMemo(() => {
+    if (!props.priceMax) return `R$ ${props.price}`;
+    const min = String(props.price).split("–")[0]?.trim() ?? "";
+    const max = props.priceMax.toLocaleString("pt-BR", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+    return min ? `R$ ${min} – ${max}` : `R$ ${max}`;
+  }, [props.price, props.priceMax]);
   const handleClick = useCallback((id: string) => {
     if (refLi.current && new RegExp(id, "g").test(refLi.current.id))
       setOptions(prev => !prev);
@@ -137,7 +146,7 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
           <span
             className={`divProductPrice ${styles['product__price']}`}
             ref={priceRef}
-          >{`R$ ${props.price}`}</span>
+          >{priceText}</span>
         </div>
         <div className={`divProductImg ${styles['product__image']}`}>
           <img
@@ -167,6 +176,7 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
             shouldShowOptions={shouldShowOptions}
             root={props.options?.at(0)?.root ?? undefined}
             options={props.options}
+            productId={String(props.id)}
             subOptions={props.subOptions}
           />
         </Suspense>

@@ -33,6 +33,7 @@ function ProductsProviderContent({
   const menuRef = useRef<nullishMenu>(null);
   const dispatch = useAppDispatch();
   const mainItems = useAppSelector(state => state.app.mainItems);
+  const productMaxPrices = useAppSelector(state => state.app.productMaxPrices);
   const subOptionsGroup = useMemo(
     () =>
       products
@@ -144,6 +145,7 @@ function ProductsProviderContent({
             price={product.price}
             imgSrc={product.imgSrc ?? ASSET_PATHS.img.placeholder}
             detail={product.detail}
+            priceMax={productMaxPrices[product.id.toString().replaceAll(/\s/g, "-")]}
             footnote={product.footnote}
             unavailable={product.unavailable}
             imagePosition={product.imagePosition}

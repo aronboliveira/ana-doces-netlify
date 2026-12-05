@@ -1783,35 +1783,25 @@ export function applyVelvetCase(
       /caseiro/gi.test(relParent.id)
     ) {
       const prevPrice = element.innerText;
-      cel
-        ? (element.innerText = new Intl.NumberFormat("pt-BR", {
-            style: "currency",
-            currency: "BRL",
-            maximumFractionDigits: 2,
-          }).format(
-            parseFloat(
-              element.innerText.replace(",", ".").replace("R$", "").trim()
-            ) * 0.75
-          ))
-        : (element.innerText = new Intl.NumberFormat("pt-BR", {
-            style: "currency",
-            currency: "BRL",
-            maximumFractionDigits: 2,
-          }).format(
-            parseFloat(
-              element.innerText.replace(",", ".").replace("R$", "").trim()
-            ) * 1.33333
-          ));
-      if (
-        /NaN/g.test(element.innerText) ||
-        /infinity/gi.test(element.innerText) ||
-        !/[0-9]/g.test(element.innerText)
-      ) {
-        console.warn(
-          `Error defining price for Velvet case. Returning to default price.`
-        );
+      const baseRaw = element.dataset.basePrice ?? prevPrice;
+      const base = Number.parseFloat(
+        baseRaw.replace(/[^\d,]/g, "").replace(",", ".")
+      );
+      if (!Number.isFinite(base)) {
         element.innerText = prevPrice;
+        return;
       }
+      const checked = relParent.querySelector<HTMLInputElement>(
+        'input[type="radio"]:checked'
+      );
+      // Only the Grande size adds 10%; every other state keeps catalog price.
+      const modifier =
+        !cel && checked && /grande/gi.test(checked.value) ? 1.1 : 1;
+      element.innerText = new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        maximumFractionDigits: 2,
+      }).format(base * modifier);
     }
   } catch (e) {
     console.error(`Error executing applyVelvetCase:\n${(e as Error).message}`);

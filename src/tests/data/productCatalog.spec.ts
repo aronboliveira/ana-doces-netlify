@@ -71,7 +71,7 @@ describe("live product catalog", () => {
   });
 
   test("card max includes the Grande size modifier", () => {
-    expect(find(/^bolo caseiro$/i)?.price).toBe("40,00 – 66,00");
+    expect(find(/^bolo caseiro$/i)?.price).toBe("40,00 – 88,00");
   });
 
   test("applies the requested cake price increases and size variants", () => {
@@ -83,7 +83,8 @@ describe("live product catalog", () => {
     expect(priceOf("Chocolate Fit")).toBe("R$ 50,00");
     expect(priceOf("Coco")).toBe("R$ 45,00");
     expect(priceOf("Maçã Fit")).toBe("R$ 60,00");
-    expect(priceOf("Red Velvet")).toBe("R$ 60,00");
+    expect(priceOf("Pequeno — Red Velvet")).toBe("R$ 60,00");
+    expect(priceOf("Grande — Red Velvet")).toBe("R$ 80,00");
 
     const festa = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
     const festaPrice = (name: string) =>

@@ -72,6 +72,7 @@ export interface ProductGridProps {
   footnote?: string;
   unavailable?: boolean;
   imagePosition?: string;
+  priceMax?: number;
   subOptions: Array<string[]>;
 }
 
@@ -80,6 +81,7 @@ export interface ProductOptionsDlgProps
   options?: Array<ProductOptions | undefined>;
   shouldShowOptions?: boolean;
   setOptions?: (value: A) => void;
+  productId?: string;
   root?: Root | nullishEl;
 }
 
