@@ -237,14 +237,9 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Cremoso e reconfortante, um clássico com sabor de casa.",
       ],
       [
-        "Pequeno — Red Velvet",
-        "60,00",
-        "Festivo, chamativo e saboroso, perfeito para momentos especiais!",
-      ],
-      [
-        "Grande — Red Velvet",
+        "Red Velvet",
         "80,00",
-        "Bolo de Red Velvet tamanho grande; com o ajuste de Grande alcança R$ 88,00.",
+        "Festivo, chamativo e saboroso, perfeito para momentos especiais!",
       ],
     ]),
     undefined,

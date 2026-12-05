@@ -83,8 +83,7 @@ describe("live product catalog", () => {
     expect(priceOf("Chocolate Fit")).toBe("R$ 50,00");
     expect(priceOf("Coco")).toBe("R$ 45,00");
     expect(priceOf("Maçã Fit")).toBe("R$ 60,00");
-    expect(priceOf("Pequeno — Red Velvet")).toBe("R$ 60,00");
-    expect(priceOf("Grande — Red Velvet")).toBe("R$ 80,00");
+    expect(priceOf("Red Velvet")).toBe("R$ 80,00");
 
     const festa = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
     const festaPrice = (name: string) =>
