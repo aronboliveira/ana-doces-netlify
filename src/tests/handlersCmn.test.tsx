@@ -76,8 +76,8 @@ describe("isClickOutside", () => {
           clientX: 50,
           clientY: 50,
         }),
-        dlgInBtn
-      )
+        dlgInBtn,
+      ),
     ).toEqual([true, false, true, false]);
   });
   test("should return false when click is inside the element", () => {
@@ -99,8 +99,8 @@ describe("isClickOutside", () => {
           clientX: 150,
           clientY: 150,
         }),
-        dlgInBtn
-      )
+        dlgInBtn,
+      ),
     ).toEqual([false, false, false, false]);
   });
 });
@@ -152,7 +152,9 @@ describe("handleOrderSubtract", () => {
     `;
     subtBtn = document.getElementById("subtBtn__product1") as HTMLButtonElement;
     totalEl = document.getElementById("total") as HTMLOutputElement;
-    tbodyProps.currentRef = document.getElementById("tbodyOrders") as HTMLTableSectionElement;
+    tbodyProps.currentRef = document.getElementById(
+      "tbodyOrders",
+    ) as HTMLTableSectionElement;
   });
   afterEach(() => {
     tbodyProps.currentRef = undefined;
@@ -283,7 +285,7 @@ describe("handleSearchFilter", () => {
     input.value = "";
     handleSearchFilter(input, scope, input.value, ".item");
     const items = scope.querySelectorAll(".item");
-    items.forEach(item => expect(item.hasAttribute("hidden")).toBe(false));
+    items.forEach((item) => expect(item.hasAttribute("hidden")).toBe(false));
   });
   test("should handle invalid input gracefully", () => {
     const consoleSpy = jest.spyOn(console, "error").mockImplementation();
@@ -383,7 +385,7 @@ describe("recalculateByOption", () => {
     scope = document.getElementById("bolo-caseiro") as HTMLElement;
   });
   test('should adjust price for "grande" size', () => {
-    // "bolo caseiro" base price (R$ 45,00) is multiplied by BOTH
+    // "Bolo caseiro ou afetivo" base price (R$ 45,00) is multiplied by BOTH
     // factorMaps["grande"] (1.7778, the size factor) AND the
     // bolo-caseiro-specific correctionFactor for "grande" (0.75):
     // 45 * 1.7778 * 0.75 ~= R$ 60,00. R$ 33,75 (45 * 0.75 alone) would
@@ -392,14 +394,14 @@ describe("recalculateByOption", () => {
     // Intl.NumberFormat("pt-BR", ...) inserts a non-breaking space
     // (U+00A0) between "R$" and the amount, not a regular space.
     expect(
-      (scope.querySelector(".opSpanPrice") as HTMLElement).textContent
+      (scope.querySelector(".opSpanPrice") as HTMLElement).textContent,
     ).toMatch(/R\$\s*60,00/);
   });
   test("should adjust price for unknown factor with default appliedFactor", () => {
     const consoleSpy = jest.spyOn(console, "warn").mockImplementation();
     recalculateByOption(".opSpanPrice", scope, "unknown-factor");
     expect(
-      (scope.querySelector(".opSpanPrice") as HTMLElement).textContent
+      (scope.querySelector(".opSpanPrice") as HTMLElement).textContent,
     ).toContain("R$ 45,00");
     expect(consoleSpy).toHaveBeenCalled();
     consoleSpy.mockRestore();
@@ -496,7 +498,7 @@ describe("applyRelationBdfCases", () => {
     applyRelationBdfCases(
       ["priceId", "chocolate", "R$ 80,00"],
       "grande",
-      scope
+      scope,
     );
     expect(priceEl.innerText).not.toBe("R$ 80,00");
   });
@@ -505,7 +507,7 @@ describe("applyRelationBdfCases", () => {
     applyRelationBdfCases(
       ["nonExistentId", "chocolate", "R$ 80,00"],
       "grande",
-      document.createElement("div")
+      document.createElement("div"),
     );
     expect(consoleSpy).toHaveBeenCalled();
     consoleSpy.mockRestore();
@@ -708,7 +710,7 @@ describe("adjustHeadings", () => {
       </div>
     `;
     adjustHeadings(
-      document.getElementById("targetHeading") as HTMLHeadingElement
+      document.getElementById("targetHeading") as HTMLHeadingElement,
     );
     if (!document.getElementById("targetHeading")) return;
     expect(document.getElementById("targetHeading")!.tagName).toBe("H4");
@@ -722,7 +724,7 @@ describe("adjustHeadings", () => {
       </div>
     `;
     adjustHeadings(
-      document.getElementById("targetHeading") as HTMLHeadingElement
+      document.getElementById("targetHeading") as HTMLHeadingElement,
     );
     if (!document.getElementById("targetHeading")) return;
     expect(document.getElementById("targetHeading")!.tagName).toBe("H1");

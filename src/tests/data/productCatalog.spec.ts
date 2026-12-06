@@ -10,7 +10,7 @@ import {
 import { ASSET_PATHS } from "src/config/assetPaths";
 
 const products = buildMenuProducts(ANA_DOCES_CATALOG);
-const find = (name: RegExp) => products.find(p => name.test(p._name));
+const find = (name: RegExp) => products.find((p) => name.test(p._name));
 
 describe("live product catalog", () => {
   test("builds one Product per active entry", () => {
@@ -21,63 +21,85 @@ describe("live product catalog", () => {
   test("derives card ranges from fully priced sub-items", () => {
     expect(find(/cookie recheado/i)?.price).toBe("14,00 – 15,00");
     expect(find(/tabuleiro de brownie/i)?.price).toBe("95,00 – 120,00");
-    expect(find(/bolos caseiros ou afetivos/i)?.price).toBe("90,00 – 280,00");
+    expect(find(/Bolos festivos/i)?.price).toBe("90,00 – 280,00");
     expect(priceRange(ANA_DOCES_CATALOG[0])).toBe("95,00 – 120,00");
   });
 
   test("sorts the brownie tray next to the other brownie items", () => {
-    const names = products.map(p => p._name);
-    const tray = names.findIndex(name => /tabuleiro de brownie/i.test(name));
-    const brownie = names.findIndex(name => /brownie recheado/i.test(name));
+    const names = products.map((p) => p._name);
+    const tray = names.findIndex((name) => /tabuleiro de brownie/i.test(name));
+    const brownie = names.findIndex((name) => /brownie recheado/i.test(name));
     expect(Math.abs(tray - brownie)).toBeLessThanOrEqual(2);
   });
 
   test("keeps footnotes and new/updated products", () => {
     expect(find(/brownie recheado/i)?.footnote).toBe(
-      "Quantidade mínima de 6 unidades (fornada)"
+      "Quantidade mínima de 6 unidades (fornada)",
     );
     expect(find(/brownie recheado/i)?.price).toBe("14,00");
     for (const [name, image, position] of [
-      ["Mini Cookies (Frasco Personalizado)", ASSET_PATHS.img.products.miniCookieJar, "-0.25rem 0"],
-      ["Mini Cookies (Saquinho)", ASSET_PATHS.img.products.miniCookieBag, "-0.5rem 0"],
-      ["Mini Brownies (Frasco Personalizado)", ASSET_PATHS.img.products.miniBrownieJar, "-0.25rem 0"],
-      ["Mini Brownies (Saquinho)", ASSET_PATHS.img.products.miniBrownieBag, "-0.5rem 0"],
+      [
+        "Mini Cookies (Frasco Personalizado)",
+        ASSET_PATHS.img.products.miniCookieJar,
+        "-0.25rem 0",
+      ],
+      [
+        "Mini Cookies (Saquinho)",
+        ASSET_PATHS.img.products.miniCookieBag,
+        "-0.5rem 0",
+      ],
+      [
+        "Mini Brownies (Frasco Personalizado)",
+        ASSET_PATHS.img.products.miniBrownieJar,
+        "-0.25rem 0",
+      ],
+      [
+        "Mini Brownies (Saquinho)",
+        ASSET_PATHS.img.products.miniBrownieBag,
+        "-0.5rem 0",
+      ],
     ] as const) {
-      const mini = products.find(p => p._name === name);
+      const mini = products.find((p) => p._name === name);
       expect(mini).toBeDefined();
       expect(mini?.price).toBe("25,00");
       expect(mini?.imgSrc).toBe(image);
       expect(mini?.imagePosition).toBe(position);
     }
     expect(find(/^mini cookies \(saquinho\)$/i)?.footnote).toBe(
-      "Quantidade mínima 2 saquinhos"
+      "Quantidade mínima 2 saquinhos",
     );
     expect(find(/^mini brownies \(saquinho\)$/i)?.footnote).toBe(
-      "Quantidade mínima 2 saquinhos"
+      "Quantidade mínima 2 saquinhos",
     );
     expect(find(/geleias artesanais/i)?._name).toBe(
-      "Geleias artesanais (Frutas da época)"
+      "Geleias artesanais (Frutas da época)",
     );
     expect(find(/geleias artesanais/i)?.price).toBe("35,00 – 45,00");
   });
 
-  test("retired cake sub-options are absent from Bolo Caseiro but recoverable", () => {
-    const bolo = products.find(p => /^bolo caseiro$/i.test(p._name));
+  test("retired cake sub-options are absent from Bolo caseiro ou afetivo but recoverable", () => {
+    const bolo = products.find((p) =>
+      /^Bolos caseiros e afetivos$/i.test(p._name),
+    );
     expect(bolo).toBeDefined();
     for (const option of ["Cenoura Fit", "Morango"])
-      expect(bolo?.options.some(o => o.opName === option)).toBe(false);
+      expect(bolo?.options.some((o) => o.opName === option)).toBe(false);
     for (const option of ["Cenoura Fit", "Morango"])
-      expect(DEPRECATED_SUBOPTIONS.some(o => o[0] === option)).toBe(true);
+      expect(DEPRECATED_SUBOPTIONS.some((o) => o[0] === option)).toBe(true);
   });
 
   test("card max includes the Grande size modifier", () => {
-    expect(find(/^bolo caseiro$/i)?.price).toBe("40,00 – 88,00");
+    expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("40,00 – 88,00");
   });
 
   test("applies the requested cake price increases and size variants", () => {
-    const caseiro = products.find(p => /^bolo caseiro$/i.test(p._name));
+    const caseiro = products.find((p) =>
+      /^Bolos caseiros e afetivos$/i.test(p._name),
+    );
     const priceOf = (name: string) =>
-      caseiro?.options.find(o => o.opName === name)?.price.replace(/\u00a0/g, " ");
+      caseiro?.options
+        .find((o) => o.opName === name)
+        ?.price.replace(/\u00a0/g, " ");
     expect(priceOf("Banana Fit")).toBe("R$ 45,00");
     expect(priceOf("Chocolate")).toBe("R$ 40,00");
     expect(priceOf("Chocolate Fit")).toBe("R$ 50,00");
@@ -85,55 +107,61 @@ describe("live product catalog", () => {
     expect(priceOf("Maçã Fit")).toBe("R$ 60,00");
     expect(priceOf("Red Velvet")).toBe("R$ 80,00");
 
-    const festa = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
+    const festa = products.find((p) => /^Bolos festivos$/i.test(p._name));
     const festaPrice = (name: string) =>
-      festa?.options.find(o => o.opName === name)?.price.replace(/\u00a0/g, " ");
+      festa?.options
+        .find((o) => o.opName === name)
+        ?.price.replace(/\u00a0/g, " ");
     expect(festaPrice("Pequeno — Chocolate com Brigadeiro e Kit Kat®")).toBe(
-      "R$ 150,00"
+      "R$ 150,00",
     );
     expect(
-      festaPrice("Médio — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®")
+      festaPrice(
+        "Médio — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+      ),
     ).toBe("R$ 210,00");
     expect(
-      festaPrice("Grande — Red Velvet com Mousse de Chocolate Branco e Morango")
+      festaPrice(
+        "Grande — Red Velvet com Mousse de Chocolate Branco e Morango",
+      ),
     ).toBe("R$ 140,00");
   });
 
   test("Ferrero Rocher is a flavor of the cake product, not a separate item", () => {
-    const ferrero = products.find(p => /ferrero rocher/i.test(p._name));
+    const ferrero = products.find((p) => /ferrero rocher/i.test(p._name));
     expect(ferrero).toBeUndefined();
-    const festa = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
+    const festa = products.find((p) => /^Bolos festivos$/i.test(p._name));
     for (const [size, price] of [
       ["Pequeno", "R$ 150,00"],
       ["Médio", "R$ 200,00"],
       ["Grande", "R$ 250,00"],
     ] as const) {
       const option = festa?.options.find(
-        o => o.opName === `${size} — Bolo de Ferrero Rocher®`
+        (o) => o.opName === `${size} — Bolo de Ferrero Rocher®`,
       );
       expect(option).toBeDefined();
       expect(option?.price.replace(/\u00a0/g, " ")).toBe(price);
     }
     expect(
-      DEPRECATED_PRODUCTS.some(p => p[0] === "Bolo de Ferrero Rocher®")
+      DEPRECATED_PRODUCTS.some((p) => p[0] === "Bolo de Ferrero Rocher®"),
     ).toBe(true);
   });
 
   test("retired Bolo de Festa sub-options are absent and recoverable", () => {
-    const cake = products.find(p => /^bolos caseiros ou afetivos$/i.test(p._name));
+    const cake = products.find((p) => /^Bolos festivos$/i.test(p._name));
     expect(cake).toBeDefined();
     for (const option of [
       "Branco com Mousse de Chocolate Branco e Framboesa",
       "Brigadeiro Confeitado e Morango",
       "Chocolate com Mousse de Ninho®, Nutella® e Morango",
     ]) {
-      expect(cake?.options.some(o => o.opName === option)).toBe(false);
-      expect(DEPRECATED_SUBOPTIONS.some(o => o[0] === option)).toBe(true);
+      expect(cake?.options.some((o) => o.opName === option)).toBe(false);
+      expect(DEPRECATED_SUBOPTIONS.some((o) => o[0] === option)).toBe(true);
     }
   });
 
   test("retired products live in the deprecated record, not the live menu", () => {
-    const liveNames = products.map(p => p._name).join(" ");
+    const liveNames = products.map((p) => p._name).join(" ");
     for (const name of [
       "Bolo de Pote",
       "Palha Gourmet",
@@ -149,8 +177,8 @@ describe("live product catalog", () => {
       expect(liveNames).not.toContain(name);
       expect(
         DEPRECATED_PRODUCTS.some(
-          p => typeof p[0] === "string" && p[0].includes(name)
-        )
+          (p) => typeof p[0] === "string" && p[0].includes(name),
+        ),
       ).toBe(true);
     }
   });

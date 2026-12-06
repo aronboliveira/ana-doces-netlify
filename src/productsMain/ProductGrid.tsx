@@ -7,6 +7,7 @@ import {
   htmlElementNotFound,
 } from "../handlersErrors";
 import { nullishLi, nullishSpan } from "../declarations/types";
+import { ProductOption } from "../declarations/classes";
 import { ErrorBoundary } from "react-error-boundary";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 const ProductOptionsDlg = lazy(() => import("../productOptions/ProductOptionsDlg"));
@@ -28,6 +29,20 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
         .replaceAll(/[êéèë]/g, "e")}__${props.id}`,
     [props.name, props.id]
   );
+  const dialogOptions = useMemo(() => {
+    if (props.options?.length) return props.options;
+    // Products without sub-items still get a single add/remove row so their
+    // units can reach the order table through the same dialog pattern.
+    return [
+      new ProductOption(
+        props.name,
+        String(props.price),
+        props.detail ?? "",
+        props.id
+      ),
+    ];
+  }, [props.options, props.name, props.price, props.detail, props.id]);
+
   const priceText = useMemo(() => {
     if (!props.priceMax) return `R$ ${props.price}`;
     const min = String(props.price).split("–")[0]?.trim() ?? "";
@@ -38,8 +53,9 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
     return min ? `R$ ${min} – ${max}` : `R$ ${max}`;
   }, [props.price, props.priceMax]);
   const handleClick = useCallback((id: string) => {
-    if (refLi.current && new RegExp(id, "g").test(refLi.current.id))
-      setOptions(prev => !prev);
+    // Compare ids directly: product names contain parentheses, em dashes and
+    // accents that a RegExp would misparse, leaving dialogs unopenable.
+    if (refLi.current && refLi.current.id === id) setOptions(prev => !prev);
   }, []);
   // console.log(props.subOptions ?? "none");
   useEffect(() => {
@@ -175,7 +191,7 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
             setOptions={setOptions}
             shouldShowOptions={shouldShowOptions}
             root={props.options?.at(0)?.root ?? undefined}
-            options={props.options}
+            options={dialogOptions}
             productId={String(props.id)}
             subOptions={props.subOptions}
           />

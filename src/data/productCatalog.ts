@@ -169,7 +169,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
 
   [
-    "Bolo Caseiro",
+    "Bolos caseiros e afetivos",
     "35,00 – 80,00",
     ASSET_PATHS.img.products.boloCaseiro,
     "Diversos sabores com um toque especial de doce caseiro. Autênticos e convidativos para todas as horas.",
@@ -248,7 +248,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     1.1,
   ],
   [
-    "Bolos caseiros ou afetivos",
+    "Bolos festivos",
     "120,00 – 280,00",
     ASSET_PATHS.img.products.boloFesta,
     "Caprichados com estilo e muitos detalhes especiais, são perfeitos para celebrações!",
@@ -433,8 +433,8 @@ export function priceRange(seed: ProductSeed): string {
   const parse = (value: string) =>
     Number.parseFloat(value.replace(/[^\d,]/g, "").replace(",", "."));
 
-  const values = seed[4].map(option => parse(option.price));
-  if (!values.length || values.some(value => !Number.isFinite(value)))
+  const values = seed[4].map((option) => parse(option.price));
+  if (!values.length || values.some((value) => !Number.isFinite(value)))
     return seed[1];
 
   const min = Math.min(...values);

@@ -19,7 +19,7 @@ import OrderRow from "./OrderRow";
 
 export default function OrderRemove(props: OrderProps): JSX.Element {
   return (
-    <td className={`celRemove ${styles['order-row__remove']}`}>
+    <td className={`celRemove ${styles["order-row__remove"]}`}>
       <button
         type="button"
         className="biBtn opBtn opBtnRemove tabRemove"
@@ -28,8 +28,12 @@ export default function OrderRemove(props: OrderProps): JSX.Element {
         }`}
         aria-hidden="false"
         aria-label="Remover item"
-        onClick={ev => handleRemoveOrder(ev.currentTarget)}
-        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center" }}
+        onClick={(ev) => handleRemoveOrder(ev.currentTarget)}
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -95,13 +99,13 @@ export function handleRemoveOrder(ref: HTMLElement): void {
           throw elementNotFound(
             celQuant,
             `validation of Relative Cell for Quantity`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (!(celName instanceof HTMLElement))
           throw elementNotFound(
             celName,
             `Validation of Relative Cell for Name`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (
           celQuant.querySelector("output")?.innerText === "0" ||
@@ -131,7 +135,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
                   throw htmlElementNotFound(
                     tab,
                     `Validation of Table fetched`,
-                    ["HTMLTableElement"]
+                    ["HTMLTableElement"],
                   );
                 tbodyProps.root = undefined;
                 const replaceTbody = document.createElement("tbody");
@@ -157,7 +161,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
                 row.innerHTML === "" ||
                 row.querySelector(".outp_orderQuant")?.innerHTML === "0" ||
                 parseFinite(
-                  getComputedStyle(row).height.replace("px", "").trim()
+                  getComputedStyle(row).height.replace("px", "").trim(),
                 ) <= 0
               ) {
                 tbodyProps.roots[`${row.id}`] = undefined;
@@ -174,7 +178,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             throw new Error(`Failed to validated product name in row id`);
           const productIdx = row.id.slice(
             row.id.indexOf("__") + 2,
-            row.id.indexOf("__") + 4
+            row.id.indexOf("__") + 4,
           );
           const mainMenu = document.getElementById("mainMenu");
           if (
@@ -190,27 +194,27 @@ export function handleRemoveOrder(ref: HTMLElement): void {
               `Validation of Main Menu instance`,
               [
                 "HTMLMenuElement | HTMLOListElement | HTMLUListElement | HTMLDListElement",
-              ]
+              ],
             );
           const recoveredItem = Array.from(mainMenu.querySelectorAll("li"))
             .filter(
-              item =>
+              (item) =>
                 item instanceof HTMLLIElement &&
                 item.classList.contains("divProduct") &&
-                /__[0-9]/g.test(item.id)
+                /__[0-9]/g.test(item.id),
             )
-            .find(item => {
+            .find((item) => {
               return (
                 productIdx ===
                 item.id.slice(
                   item.id.indexOf("__") + 2,
-                  item.id.indexOf("__") + 4
+                  item.id.indexOf("__") + 4,
                 )
               );
             });
           if (!recoveredItem)
             throw new Error(
-              `Failed to recover name when trying to fetch item element.`
+              `Failed to recover name when trying to fetch item element.`,
             );
           let itemName = "",
             opt = "";
@@ -233,31 +237,31 @@ export function handleRemoveOrder(ref: HTMLElement): void {
           if (/li-/gi.test(row.id) && /__/gi.test(row.id))
             opt = celName.id.slice(
               celName.id.indexOf("li-") + 3,
-              celName.id.indexOf("__")
+              celName.id.indexOf("__"),
             );
           else
             console.warn(
-              `Failed to read option for product using cell for name id.`
+              `Failed to read option for product using cell for name id.`,
             );
           if (itemName !== "") {
             const replaceOutp = document.createElement("output");
             replaceOutp.classList.add("outp_orderTitle");
             replaceOutp.id = `titleOutp_${celName.id.slice(
-              celName.id.indexOf("li-" + 3)
+              celName.id.indexOf("li-" + 3),
             )}`;
             replaceOutp.innerText = `${itemName} ${opt}`;
             celName.innerHTML = ``;
             celName.append(replaceOutp);
           } else
             console.error(
-              `Failed to recover name after item element data check.`
+              `Failed to recover name after item element data check.`,
             );
         }
       } catch (e) {
         console.error(
           `Error executing 0 check for ${
             row.id || row.classList.toString() || row.tagName
-          }:${(e as Error).message}`
+          }:${(e as Error).message}`,
         );
       }
     }
@@ -271,14 +275,14 @@ export function handleRemoveOrder(ref: HTMLElement): void {
       throw elementNotFound(
         relQuant,
         `Validation of related Quantity Output Element`,
-        ["HTMLElement"]
+        ["HTMLElement"],
       );
     const relOutp = relTr.querySelector(".outp_orderTitle");
     if (!(relOutp instanceof HTMLElement))
       throw elementNotFound(
         relOutp,
         `Validation of Related Title Output Element`,
-        ["HTMLElement"]
+        ["HTMLElement"],
       );
     if (relOutp.innerText === "") {
       console.warn(
@@ -286,7 +290,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
           ref.id ||
           (ref instanceof HTMLButtonElement && ref.name) ||
           ref.tagName
-        }`
+        }`,
       );
       return;
     }
@@ -305,7 +309,8 @@ export function handleRemoveOrder(ref: HTMLElement): void {
       if (subopt === "pequena") subopt = "pequeno";
       product = normText.slice(0, normText.indexOf("(")).trim();
     } else product = normText;
-    if (/bolo caseiro/gi.test(product)) productMainPart = "bolo caseiro";
+    if (/Bolo caseiro ou afetivo/gi.test(product))
+      productMainPart = "Bolo caseiro ou afetivo";
     else if (/bolo de festa/gi.test(product)) productMainPart = "bolo de festa";
     else if (/bolo de pote/gi.test(product)) productMainPart = "bolo de pote";
     else if (/brownie recheado/gi.test(product)) {
@@ -349,12 +354,12 @@ export function handleRemoveOrder(ref: HTMLElement): void {
           `${total.innerText
             .replace("R$", "")
             .replaceAll(" ", "")
-            .slice(0, -3)}.${total.innerText.slice(-2)}`.replaceAll(",", "")
+            .slice(0, -3)}.${total.innerText.slice(-2)}`.replaceAll(",", ""),
         ) -
         productValue * factor;
       if (diffPrice <= 0 || !Number.isFinite(diffPrice)) {
         console.warn(
-          `Failed to calculate Price after difference. Defaulting value.`
+          `Failed to calculate Price after difference. Defaulting value.`,
         );
         diffPrice = 0;
       }
@@ -364,7 +369,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
         maximumFractionDigits: 2,
       }).format(Math.floor(parseFinite(roundToTenth(diffPrice, 1, 2, true))));
     } else {
-      if (productMainPart === "bolo caseiro") {
+      if (productMainPart === "Bolo caseiro ou afetivo") {
         switch (subopt) {
           case "grande":
             correctionFactor = 0.75;
@@ -399,12 +404,12 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             `${total.innerText
               .replace("R$", "")
               .replaceAll(" ", "")
-              .slice(0, -3)}.${total.innerText.slice(-2)}`.replaceAll(",", "")
+              .slice(0, -3)}.${total.innerText.slice(-2)}`.replaceAll(",", ""),
           ) -
           productValue * factor * correctionFactor;
         if (diffPrice <= 0 || !Number.isFinite(diffPrice)) {
           console.warn(
-            `Failed to calculate Price after difference. Defaulting value.`
+            `Failed to calculate Price after difference. Defaulting value.`,
           );
           diffPrice = 0;
         }
@@ -422,13 +427,13 @@ export function handleRemoveOrder(ref: HTMLElement): void {
         let mappedProductValue = baseMappedValues.get(productMainPart);
         if (!mappedProductValue && /ê/gi.test(productMainPart))
           mappedProductValue = baseMappedValues.get(
-            productMainPart.replaceAll("ê", "e")
+            productMainPart.replaceAll("ê", "e"),
           );
         if (!mappedProductValue)
           throw new Error(`Failed to fetch Mapped Product value`);
         if (opt === "")
           throw new Error(
-            `Failed to assign option string for ${productMainPart}. Mapped products need to have an option value for mapping.`
+            `Failed to assign option string for ${productMainPart}. Mapped products need to have an option value for mapping.`,
           );
         let optValue = mappedProductValue.get(opt);
         if (!optValue) throw new Error(`Failed to fetch Option value.`);
@@ -438,12 +443,12 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             `${total.innerText
               .replace("R$", "")
               .replaceAll(" ", "")
-              .slice(0, -3)}.${total.innerText.slice(-2)}`.replaceAll(",", "")
+              .slice(0, -3)}.${total.innerText.slice(-2)}`.replaceAll(",", ""),
           ) -
           optValue * factor;
         if (diffPrice <= 0 || !Number.isFinite(diffPrice)) {
           console.warn(
-            `Failed to calculate Price after difference. Defaulting value.`
+            `Failed to calculate Price after difference. Defaulting value.`,
           );
           diffPrice = 0;
         }
@@ -462,16 +467,16 @@ export function handleRemoveOrder(ref: HTMLElement): void {
         `${total.innerText
           .replace("R$", "")
           .trim()
-          .slice(0, -3)}.${total.innerText.slice(-2).trim()}`
+          .slice(0, -3)}.${total.innerText.slice(-2).trim()}`,
       ) >=
         parseFinite(
           `${iniPrice.replace("R$", "").trim().slice(0, -3)}.${iniPrice
             .slice(-2)
-            .trim()}`
+            .trim()}`,
         )
     ) {
       console.warn(
-        `Invalid value given to Total Price Element inner text. Returning to previous value and aborting process.`
+        `Invalid value given to Total Price Element inner text. Returning to previous value and aborting process.`,
       );
       total.innerText = iniPrice;
       const tbody = document.getElementById("tbodyOrders");
@@ -505,12 +510,12 @@ export function handleRemoveOrder(ref: HTMLElement): void {
     }
     const quant = parseFinite(
       relQuant.innerText.replaceAll(/[^0-9]/g, ""),
-      "int"
+      "int",
     );
     if (!Number.isFinite(quant)) {
       total.innerText = iniPrice;
       throw new Error(
-        `Quantity number not finite. Reverting and aborting process.`
+        `Quantity number not finite. Reverting and aborting process.`,
       );
     }
     if (quant <= 1) {
@@ -552,7 +557,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
           if (
             relTr.innerHTML === "" ||
             parseFinite(
-              getComputedStyle(relTr).height.replace("px", "").trim()
+              getComputedStyle(relTr).height.replace("px", "").trim(),
             ) <= 0
           ) {
             tbodyProps.roots[`${relTr.id}`] = undefined;
@@ -580,7 +585,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             throw elementNotFound(
               celName,
               `Validation of Relative Cell for Name`,
-              ["HTMLElement"]
+              ["HTMLElement"],
             );
           else return;
         }
@@ -599,7 +604,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
                   throw htmlElementNotFound(
                     tab,
                     `Validation of Table fetched`,
-                    ["HTMLTableElement"]
+                    ["HTMLTableElement"],
                   );
                 tbodyProps.root = undefined;
                 const replaceTbody = document.createElement("tbody");
@@ -624,7 +629,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
               if (
                 relTr.innerHTML === "" ||
                 parseFinite(
-                  getComputedStyle(relTr).height.replace("px", "").trim()
+                  getComputedStyle(relTr).height.replace("px", "").trim(),
                 ) <= 0
               ) {
                 tbodyProps.roots[`${relTr.id}`] = undefined;
@@ -640,7 +645,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             throw new Error(`Failed to validated product name in row id`);
           const productIdx = row.id.slice(
             row.id.indexOf("__") + 2,
-            row.id.indexOf("__") + 4
+            row.id.indexOf("__") + 4,
           );
           const mainMenu = document.getElementById("mainMenu");
           if (
@@ -656,27 +661,27 @@ export function handleRemoveOrder(ref: HTMLElement): void {
               `Validation of Main Menu instance`,
               [
                 "HTMLMenuElement | HTMLOListElement | HTMLUListElement | HTMLDListElement",
-              ]
+              ],
             );
           const recoveredItem = Array.from(mainMenu.querySelectorAll("li"))
             .filter(
-              item =>
+              (item) =>
                 item instanceof HTMLLIElement &&
                 item.classList.contains("divProduct") &&
-                /__[0-9]/g.test(item.id)
+                /__[0-9]/g.test(item.id),
             )
-            .find(item => {
+            .find((item) => {
               return (
                 productIdx ===
                 item.id.slice(
                   item.id.indexOf("__") + 2,
-                  item.id.indexOf("__") + 4
+                  item.id.indexOf("__") + 4,
                 )
               );
             });
           if (!recoveredItem)
             throw new Error(
-              `Failed to recover name when trying to fetch item element.`
+              `Failed to recover name when trying to fetch item element.`,
             );
           let itemName = "";
           const itemNameEl = recoveredItem.querySelector(".divProductName");
@@ -699,14 +704,14 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             const replaceOutp = document.createElement("output");
             replaceOutp.classList.add("outp_orderTitle");
             replaceOutp.id = `titleOutp_${celName.id.slice(
-              celName.id.indexOf("li-" + 3)
+              celName.id.indexOf("li-" + 3),
             )}`;
             replaceOutp.innerText = `${itemName} ${opt}`;
             celName.innerHTML = ``;
             celName.append(replaceOutp);
           } else
             console.error(
-              `Failed to recover name after item element data check.`
+              `Failed to recover name after item element data check.`,
             );
         }
       } catch (e) {
@@ -715,7 +720,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
             console.error(
               `Error executing check for ${
                 row.id || row.classList.toString() || row.tagName
-              }:${(e as Error).message}`
+              }:${(e as Error).message}`,
             );
         }, 500);
       }
@@ -724,7 +729,7 @@ export function handleRemoveOrder(ref: HTMLElement): void {
     console.error(
       `Error executing callback for ${
         ref.id || ref.classList.toString() || ref.tagName
-      }:${(e as Error).message}`
+      }:${(e as Error).message}`,
     );
   }
 }

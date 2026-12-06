@@ -104,6 +104,20 @@ describe("ProductGrid Component", () => {
     consoleErrorSpy.mockRestore();
   });
 
+  test("offers a single add/remove option even without sub-items", async () => {
+    const ProductOptionsDlg = (await import(
+      "src/productOptions/ProductOptionsDlg"
+    )).default as jest.Mock;
+    render(<ProductGrid {...defaultProps} />);
+    fireEvent.click(screen.getByRole("button", { name: /Test Product/i }));
+    await screen.findByText("ProductOptionsDlg");
+    expect(ProductOptionsDlg).toHaveBeenCalled();
+    const call = ProductOptionsDlg.mock.calls.at(-1)?.[0];
+    expect(call.options).toHaveLength(1);
+    expect(call.options[0].opName).toBe("Test Product");
+    expect(call.productId).toBe("1");
+  });
+
   test("shows an availability alert and dims the image when unavailable", () => {
     render(<ProductGrid {...defaultProps} unavailable />);
     expect(screen.getByText("Indisponível no momento")).toBeInTheDocument();

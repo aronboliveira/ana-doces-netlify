@@ -36,7 +36,7 @@ export const formatPrice = (priceEl: nullishHTMLEl) => {
 
 export function isClickOutside(
   event: MouseEvent | React.MouseEvent,
-  dlgInBtn: Element
+  dlgInBtn: Element,
 ): boolean[] {
   const rect = dlgInBtn.getBoundingClientRect();
   const { clientX, clientY } = event;
@@ -54,7 +54,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
       throw elementNotFound(
         addBtn,
         `Button for Adding order id: ${(addBtn as any)?.id ?? "nullish"}`,
-        ["<button>"]
+        ["<button>"],
       );
     const relLi =
       addBtn.closest("li") ||
@@ -65,7 +65,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
       throw elementNotFound(
         relLi,
         `Menu item related to ${addBtn?.id || "falsish"}`,
-        ["<li>"]
+        ["<li>"],
       );
     const updatesValidation: number[] = [0, 0];
     //atualização de preço
@@ -76,7 +76,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
           `Input for fetching updated order sum id ${
             (totalEl as any)?.id ?? "nullish"
           }`,
-          ["<output>"]
+          ["<output>"],
         );
       const prevPrice = formatPrice(totalEl);
       if (!prevPrice || prevPrice === "")
@@ -85,12 +85,12 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
         addBtn.closest("li")!.querySelector(`.opSpanPrice`) ||
         document
           .querySelector(
-            `li[id$="${addBtn.id.slice(addBtn.id.indexOf("__") + 3)}"]`
+            `li[id$="${addBtn.id.slice(addBtn.id.indexOf("__") + 3)}"]`,
           )
           ?.querySelector(".divProductPrice");
       if (!(relPrice instanceof HTMLElement)) {
         console.warn(
-          `Element for Related price not found in the option container. Defaulting to main product price.`
+          `Element for Related price not found in the option container. Defaulting to main product price.`,
         );
         relPrice =
           relLi
@@ -100,8 +100,8 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
             .querySelector(
               `li[id$="${addBtn.id.slice(
                 addBtn.id.indexOf("__") + 3,
-                addBtn.id.indexOf("__") + 6
-              )}"]`
+                addBtn.id.indexOf("__") + 6,
+              )}"]`,
             )
             ?.querySelector(".divProductPrice");
       }
@@ -113,9 +113,9 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
           }\n Search made: 
           li[id$="${addBtn.id.slice(
             addBtn.id.indexOf("__") + 3,
-            addBtn.id.indexOf("__") + 6
+            addBtn.id.indexOf("__") + 6,
           )}"] .divProductPrice`,
-          ["HTMLElement"]
+          ["HTMLElement"],
         );
       const price = formatPrice(relPrice);
       if (!price) throw stringError(price, "/[0-9]*/");
@@ -139,15 +139,15 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
           .previousElementSibling!.querySelector(
             `[id$="${addBtn.id.slice(
               addBtn.id.indexOf("__") + 3,
-              addBtn.id.indexOf("__") + 6
-            )}"]`
+              addBtn.id.indexOf("__") + 6,
+            )}"]`,
           ) ||
         document
           .querySelector(
             `[id$="${addBtn.id.slice(
               addBtn.id.indexOf("__") + 3,
-              addBtn.id.indexOf("__") + 6
-            )}"]`
+              addBtn.id.indexOf("__") + 6,
+            )}"]`,
           )
           ?.querySelector(".divProductPrice") ||
         "falsish"
@@ -158,15 +158,15 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
             .previousElementSibling!.querySelector(
               `[id$="${addBtn.id.slice(
                 addBtn.id.indexOf("__") + 3,
-                addBtn.id.indexOf("__") + 6
-              )}"]`
+                addBtn.id.indexOf("__") + 6,
+              )}"]`,
             ) ||
             document
               .querySelector(
                 `[id$="${addBtn.id.slice(
                   addBtn.id.indexOf("__") + 3,
-                  addBtn.id.indexOf("__") + 6
-                )}"]`
+                  addBtn.id.indexOf("__") + 6,
+                )}"]`,
               )
               ?.querySelector(".divProductPrice")) as HTMLElement
         )?.innerText
@@ -181,7 +181,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
           throw htmlElementNotFound(
             errorAlert,
             `Error alert related to ${addBtn.id}`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (/indefinido/gi.test(errorAlert.innerText))
           errorAlert.innerText.replace(/indefinido/gi, "");
@@ -207,7 +207,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
           throw htmlElementNotFound(
             errorAlert,
             `Error alert related to ${addBtn.id}`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (/indefinido/gi.test(errorAlert.innerText))
           errorAlert.innerText.replace(/indefinido/gi, "");
@@ -229,9 +229,9 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
         throw htmlElementNotFound(
           addAlert,
           `Element for displaying alert for add button id ${addBtn.id}`,
-          ["HTMLElement"]
+          ["HTMLElement"],
         );
-      if (!updatesValidation.every(num => num === 0)) {
+      if (!updatesValidation.every((num) => num === 0)) {
         if (
           updatesValidation[0] === 0 &&
           !/Erro calculando total/gi.test(addAlert.innerText)
@@ -256,7 +256,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
         }
       }
       if (
-        updatesValidation.every(num => num === 0) &&
+        updatesValidation.every((num) => num === 0) &&
         !/Erro adicionando pedido/gi.test(addAlert.innerText)
       ) {
         addAlert.innerText = `Erro adicionando pedido`;
@@ -275,7 +275,7 @@ export function handleOrderAdd(addBtn: nullishBtn, totalEl: nullishEl) {
           throw htmlElementNotFound(
             errorAlert,
             `Error alert related to ${addBtn.id}`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (/indefinido/gi.test(errorAlert.innerText))
           errorAlert.innerText.replace(/indefinido/gi, "");
@@ -300,7 +300,7 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
       throw elementNotFound(
         subtBtn,
         `Button for Subtracting order id: ${(subtBtn as any)?.id ?? "nullish"}`,
-        ["<button>"]
+        ["<button>"],
       );
     const relLi =
       subtBtn.closest("li") ||
@@ -311,7 +311,7 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
       throw elementNotFound(
         relLi,
         `Menu item related to ${subtBtn?.id || "falsish"}`,
-        ["<li>"]
+        ["<li>"],
       );
     const updatesValidation: number[] = [0, 0];
     try {
@@ -321,7 +321,7 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
           `Input for fetching updated order sum id ${
             (totalEl as any)?.id ?? "nullish"
           }`,
-          ["<output>"]
+          ["<output>"],
         );
       const prevPrice = formatPrice(totalEl);
       if (!prevPrice || prevPrice === "")
@@ -330,12 +330,12 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
         subtBtn.closest("li")!.querySelector(`.opSpanPrice`) ||
         document
           .querySelector(
-            `li[id$="${subtBtn.id.slice(subtBtn.id.indexOf("__") + 3)}"]`
+            `li[id$="${subtBtn.id.slice(subtBtn.id.indexOf("__") + 3)}"]`,
           )
           ?.querySelector(".divProductPrice");
       if (!(relPrice instanceof HTMLElement)) {
         console.warn(
-          `Element for Related price not found in the option container. Defaulting to main product price.`
+          `Element for Related price not found in the option container. Defaulting to main product price.`,
         );
         relPrice =
           relLi
@@ -345,8 +345,8 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
             .querySelector(
               `li[id$="${subtBtn.id.slice(
                 subtBtn.id.indexOf("__") + 3,
-                subtBtn.id.indexOf("__") + 6
-              )}"]`
+                subtBtn.id.indexOf("__") + 6,
+              )}"]`,
             )
             ?.querySelector(".divProductPrice");
       }
@@ -358,14 +358,14 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
           }\n Search made: 
           li[id$="${subtBtn.id.slice(
             subtBtn.id.indexOf("__") + 3,
-            subtBtn.id.indexOf("__") + 6
+            subtBtn.id.indexOf("__") + 6,
           )}"] .divProductPrice`,
-          ["HTMLElement"]
+          ["HTMLElement"],
         );
       const price = formatPrice(relPrice);
       if (!price) throw stringError(price, "/[0-9]*/");
       const relTr = tbodyProps.currentRef?.querySelector(
-        `tr[id*=${subtBtn.id.slice(subtBtn.id.indexOf("__"))}]`
+        `tr[id*=${subtBtn.id.slice(subtBtn.id.indexOf("__"))}]`,
       );
       if (relTr) {
         totalEl.innerText =
@@ -378,8 +378,8 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
       } else
         console.warn(
           `No related <tr> found:\nSearch made:${subtBtn.id.slice(
-            subtBtn.id.indexOf("__")
-          )} `
+            subtBtn.id.indexOf("__"),
+          )} `,
         );
       if (/-/g.test(totalEl.innerText)) totalEl.innerText = `R$ 0,00`;
     } catch (e2) {
@@ -401,9 +401,9 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
         throw htmlElementNotFound(
           minusAlert,
           `Element for displaying alert for add button id ${subtBtn.id}`,
-          ["HTMLElement"]
+          ["HTMLElement"],
         );
-      if (!updatesValidation.every(num => num === 0)) {
+      if (!updatesValidation.every((num) => num === 0)) {
         if (updatesValidation[0] === 0) {
           minusAlert.innerText += ` Erro calculando total`;
           minusAlert.style.color = `#cf6d12`;
@@ -421,7 +421,7 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
           }, 2000);
         }
       }
-      if (updatesValidation.every(num => num === 0)) {
+      if (updatesValidation.every((num) => num === 0)) {
         minusAlert.innerText = `Erro removendo pedido!`;
         minusAlert.style.color = `#cf6d12`;
         setTimeout(() => {
@@ -441,7 +441,7 @@ export function handleOrderSubtract(subtBtn: nullishBtn, totalEl: nullishEl) {
 
 export function handleMultipleOrder(
   relLi: HTMLElement,
-  context: string = "add"
+  context: string = "add",
 ) {
   //atualização de células em tabela
   try {
@@ -451,7 +451,7 @@ export function handleMultipleOrder(
         `Error fetching HTMLElement for tbody rows.\nObtained value: ${
           tbodyProps.currentRef
         }\nid check: ${tbodyProps.currentRef && "id" in tbodyProps.currentRef}`,
-        ["HTMLElement"]
+        ["HTMLElement"],
       );
     if (!tbodyProps.root || !("_internalRoot" in tbodyProps.root))
       throw new Error(
@@ -459,7 +459,7 @@ export function handleMultipleOrder(
           tbodyProps.root
         }\ninternalRoot check:${
           tbodyProps.root && "_internalRoot" in tbodyProps.root
-        }`
+        }`,
       );
     let productName = "";
     try {
@@ -470,14 +470,14 @@ export function handleMultipleOrder(
       if (!(productNameEl instanceof HTMLElement))
         throw htmlElementNotFound(
           productNameEl,
-          `Validation of Related Product Name Element`
+          `Validation of Related Product Name Element`,
         );
       productName = productNameEl.id;
     } catch (e) {
       console.error(
         `Error executing procedure for including main part of product id in handleMultipleOrder:\n${
           (e as Error).message
-        }`
+        }`,
       );
     }
     let unfillableId =
@@ -514,7 +514,7 @@ export function handleMultipleOrder(
         throw htmlElementNotFound(
           relDlg,
           `validation of Related Active Dialog for ${unfillableId}`,
-          ["HTMLElement"]
+          ["HTMLElement"],
         );
       let opGroups = Array.from(relDlg.querySelectorAll(".opGroup"));
       if (opGroups.length === 0)
@@ -522,10 +522,10 @@ export function handleMultipleOrder(
           ...relDlg.querySelectorAll("div"),
           ...relDlg.children,
         ].filter(
-          div =>
+          (div) =>
             div.querySelector('input[type="radio"]') ||
             div.querySelector('input[type="checkbox"]') ||
-            div.querySelector('input[type="range"]')
+            div.querySelector('input[type="range"]'),
         );
       if (opGroups.length === 0)
         console.warn(`No Option Group detected. Be sure this is intended.`);
@@ -534,8 +534,8 @@ export function handleMultipleOrder(
           let chosenOptionText = "";
           if (opGroup.querySelector('input[type="radio"]')) {
             const chosenOption = Array.from(
-              opGroup.querySelectorAll("input")
-            ).filter(inp => inp.checked === true)[0];
+              opGroup.querySelectorAll("input"),
+            ).filter((inp) => inp.checked === true)[0];
             if (!chosenOption) throw new Error(`No available radio chosen`);
             const closestLabel = chosenOption.closest("label");
             if (!(closestLabel instanceof HTMLElement))
@@ -546,7 +546,7 @@ export function handleMultipleOrder(
                   chosenOption.value ||
                   chosenOption.classList.toString() ||
                   chosenOption.tagName
-                }`
+                }`,
               );
             const relSpan = closestLabel.querySelector("span");
             if (relSpan instanceof HTMLElement)
@@ -558,17 +558,17 @@ export function handleMultipleOrder(
                   closestLabel.htmlFor ||
                   closestLabel.classList.toString() ||
                   closestLabel.tagName
-                }`
+                }`,
               );
               chosenOptionText = `(${closestLabel.innerText})`;
             }
           } else if (opGroup.querySelector('input[type="checkbox"]')) {
             const chosenOptions = Array.from(
-              opGroup.querySelectorAll("input")
-            ).filter(inp => inp.checked === true);
+              opGroup.querySelectorAll("input"),
+            ).filter((inp) => inp.checked === true);
             if (chosenOptions.length === 0)
               throw new Error(`No available checkboxes checked`);
-            chosenOptions.forEach(chosenOption => {
+            chosenOptions.forEach((chosenOption) => {
               const closestLabel = chosenOption.closest("label");
               if (!(closestLabel instanceof HTMLElement))
                 throw htmlElementNotFound(
@@ -578,7 +578,7 @@ export function handleMultipleOrder(
                     chosenOption.value ||
                     chosenOption.classList.toString() ||
                     chosenOption.tagName
-                  }`
+                  }`,
                 );
               const relSpan = closestLabel.querySelector("span");
               if (relSpan instanceof HTMLElement)
@@ -590,7 +590,7 @@ export function handleMultipleOrder(
                     closestLabel.htmlFor ||
                     closestLabel.classList.toString() ||
                     closestLabel.tagName
-                  }`
+                  }`,
                 );
                 chosenOptionText = `(${closestLabel.innerText})`;
               }
@@ -608,7 +608,7 @@ export function handleMultipleOrder(
                   chosenOption.value ||
                   chosenOption.classList.toString() ||
                   chosenOption.tagName
-                }`
+                }`,
               );
             const relSpan = closestLabel.querySelector(".activeSpan");
             if (relSpan instanceof HTMLElement)
@@ -620,7 +620,7 @@ export function handleMultipleOrder(
                   closestLabel.htmlFor ||
                   closestLabel.classList.toString() ||
                   closestLabel.tagName
-                }`
+                }`,
               );
               chosenOptionText = `(${closestLabel.innerText})`;
             }
@@ -636,12 +636,12 @@ export function handleMultipleOrder(
       console.error(
         `Error executing routine for including suboption:\n${
           (e as Error).message
-        }`
+        }`,
       );
     }
     if (tbodyProps.currentRef.querySelector("#tr_order_ph"))
       tbodyProps.root.render(
-        <OrderRow title={unfillableTitle} id={unfillableId} quantity={"1"} />
+        <OrderRow title={unfillableTitle} id={unfillableId} quantity={"1"} />,
       );
     else {
       const tbody =
@@ -671,7 +671,7 @@ export function handleMultipleOrder(
               <OrderTitle title={unfillableTitle} id={unfillableId} />
               <OrderQuantity quantity={"1"} id={`${unfillableId}`} />
               <OrderRemove title={unfillableTitle} id={unfillableId} />
-            </ErrorBoundary>
+            </ErrorBoundary>,
           );
           setTimeout(() => {
             const currNewTr = document.getElementById(newTr.id);
@@ -695,7 +695,7 @@ export function handleMultipleOrder(
                   <OrderTitle title={unfillableTitle} id={unfillableId} />
                   <OrderQuantity quantity={"1"} id={`${unfillableId}`} />
                   <OrderRemove title={unfillableTitle} id={unfillableId} />
-                </ErrorBoundary>
+                </ErrorBoundary>,
               );
             }
           }, 200);
@@ -708,7 +708,7 @@ export function handleMultipleOrder(
           let outpQuantCount = outpQuant.innerText;
           if (!Number.isFinite(parseInt(outpQuantCount))) {
             console.warn(
-              `innerText of Output Element for order id ${unfillableId}} not parseable. Value defaulted`
+              `innerText of Output Element for order id ${unfillableId}} not parseable. Value defaulted`,
             );
             outpQuant.innerText = "1";
           } else {
@@ -730,7 +730,7 @@ export function handleMultipleOrder(
                     if (
                       relTr.innerHTML === "" ||
                       parseFinite(
-                        getComputedStyle(relTr).height.replace("px", "").trim()
+                        getComputedStyle(relTr).height.replace("px", "").trim(),
                       ) <= 0
                     ) {
                       tbodyProps.roots[`${relTr.id}`] = undefined;
@@ -739,17 +739,17 @@ export function handleMultipleOrder(
                       if (
                         !tbody?.querySelector("tr") ||
                         Array.from(tbody.querySelectorAll("tr")).filter(
-                          tr =>
+                          (tr) =>
                             tr.hidden === false &&
                             parseFinite(
-                              getComputedStyle(tr).height.replace("px", "")
-                            ) > 0
+                              getComputedStyle(tr).height.replace("px", ""),
+                            ) > 0,
                         ).length === 1 ||
                         Array.from(tbody.querySelectorAll("tr")).every(
-                          tr =>
+                          (tr) =>
                             tr instanceof HTMLElement &&
                             (getComputedStyle(tr).height === "0" ||
-                              tr.hidden === true)
+                              tr.hidden === true),
                         )
                       ) {
                         tbodyProps.root.render(
@@ -757,7 +757,7 @@ export function handleMultipleOrder(
                             key={"order_ph"}
                             id={"order_ph"}
                             quantity={"0"}
-                          />
+                          />,
                         );
                         setTimeout(() => {
                           if (!document.getElementById("tr_order_ph")) {
@@ -765,13 +765,13 @@ export function handleMultipleOrder(
                               document.getElementById("productsTab") ??
                               document.querySelector('table[id*="products"]') ??
                               Array.from(document.querySelectorAll("table")).at(
-                                -1
+                                -1,
                               );
                             if (!(tab instanceof HTMLTableElement))
                               throw htmlElementNotFound(
                                 tab,
                                 `Validation of Table fetched`,
-                                ["HTMLTableElement"]
+                                ["HTMLTableElement"],
                               );
                             tbodyProps.root = undefined;
                             const replaceTbody =
@@ -786,7 +786,7 @@ export function handleMultipleOrder(
                             )
                               tbodyProps.root = createRoot(replaceTbody);
                             tbodyProps.root.render(
-                              <OrderRow id="order_ph" title="" />
+                              <OrderRow id="order_ph" title="" />,
                             );
                           }
                         }, 500);
@@ -796,7 +796,7 @@ export function handleMultipleOrder(
                             throw htmlElementNotFound(
                               totalEl,
                               `Element for total order value in procedure for defaulting table`,
-                              ["HTMLElement"]
+                              ["HTMLElement"],
                             );
                           totalEl.innerText =
                             ` ${new Intl.NumberFormat("pt-BR", {
@@ -807,7 +807,7 @@ export function handleMultipleOrder(
                           console.error(
                             `Error defaulting total order value: \n${
                               (eP as Error).message
-                            }`
+                            }`,
                           );
                         }
                       }
@@ -816,17 +816,17 @@ export function handleMultipleOrder(
                   if (
                     !tbody.querySelector("tr") ||
                     Array.from(tbody.querySelectorAll("tr")).filter(
-                      tr =>
+                      (tr) =>
                         tr.hidden === false &&
                         parseFinite(
-                          getComputedStyle(tr).height.replace("px", "")
-                        ) > 0
+                          getComputedStyle(tr).height.replace("px", ""),
+                        ) > 0,
                     ).length === 1 ||
                     Array.from(tbody.querySelectorAll("tr")).every(
-                      tr =>
+                      (tr) =>
                         tr instanceof HTMLElement &&
                         (getComputedStyle(tr).height === "0" ||
-                          tr.hidden === true)
+                          tr.hidden === true),
                     )
                   ) {
                     tbodyProps.root.render(
@@ -834,7 +834,7 @@ export function handleMultipleOrder(
                         key={"order_ph"}
                         id={"order_ph"}
                         quantity={"0"}
-                      />
+                      />,
                     );
                     setTimeout(() => {
                       if (!document.getElementById("tr_order_ph")) {
@@ -846,7 +846,7 @@ export function handleMultipleOrder(
                           throw htmlElementNotFound(
                             tab,
                             `Validation of Table fetched`,
-                            ["HTMLTableElement"]
+                            ["HTMLTableElement"],
                           );
                         tbodyProps.root = undefined;
                         const replaceTbody = document.createElement("tbody");
@@ -857,7 +857,7 @@ export function handleMultipleOrder(
                         if (!tbodyProps.root || !tbodyProps.root._internalRoot)
                           tbodyProps.root = createRoot(replaceTbody);
                         tbodyProps.root.render(
-                          <OrderRow id="order_ph" title="" />
+                          <OrderRow id="order_ph" title="" />,
                         );
                       }
                     }, 500);
@@ -867,7 +867,7 @@ export function handleMultipleOrder(
                         throw htmlElementNotFound(
                           totalEl,
                           `Element for total order value in procedure for defaulting table`,
-                          ["HTMLElement"]
+                          ["HTMLElement"],
                         );
                       totalEl.innerText =
                         ` ${new Intl.NumberFormat("pt-BR", {
@@ -878,7 +878,7 @@ export function handleMultipleOrder(
                       console.error(
                         `Error defaulting total order value: \n${
                           (eP as Error).message
-                        }`
+                        }`,
                       );
                     }
                   }
@@ -886,7 +886,7 @@ export function handleMultipleOrder(
                 break;
               default:
                 console.warn(
-                  `Error getting operation context for ${unfillableId}`
+                  `Error getting operation context for ${unfillableId}`,
                 );
                 if (parseFinite(outpQuantCount, "int", 1) < 1) {
                   if (
@@ -899,7 +899,7 @@ export function handleMultipleOrder(
                     if (
                       relTr.innerHTML === "" ||
                       parseFinite(
-                        getComputedStyle(relTr).height.replace("px", "").trim()
+                        getComputedStyle(relTr).height.replace("px", "").trim(),
                       ) <= 0
                     ) {
                       tbodyProps.roots[`${relTr.id}`] = undefined;
@@ -913,7 +913,7 @@ export function handleMultipleOrder(
         } catch (_eTr) {
           if (!tbodyProps.root || !tbodyProps.root._internalRoot) {
             console.warn(
-              `no root validated in tbody props. initiating replacement.`
+              `no root validated in tbody props. initiating replacement.`,
             );
             try {
               const tbody = document.getElementById("tbodyOrders");
@@ -921,14 +921,14 @@ export function handleMultipleOrder(
                 throw htmlElementNotFound(
                   tbody,
                   `Reference for Orders Table Body`,
-                  ["HTMLElement"]
+                  ["HTMLElement"],
                 );
               tbodyProps.root.render(
                 <OrderRow
                   title={unfillableTitle}
                   id={unfillableId}
                   quantity={"1"}
-                />
+                />,
               );
               const totalEl = document.getElementById("total");
               try {
@@ -936,7 +936,7 @@ export function handleMultipleOrder(
                   throw htmlElementNotFound(
                     totalEl,
                     `Element for total order value in procedure for defaulting table`,
-                    ["HTMLElement"]
+                    ["HTMLElement"],
                   );
                 totalEl.innerText =
                   ` ${new Intl.NumberFormat("pt-BR", {
@@ -947,7 +947,7 @@ export function handleMultipleOrder(
                 console.error(
                   `Error defaulting total order value: \n${
                     (eP as Error).message
-                  }`
+                  }`,
                 );
               }
             } catch (_eR) {
@@ -958,7 +958,7 @@ export function handleMultipleOrder(
             }
           } else {
             tbodyProps.root.render(
-              <OrderRow key={"order_ph"} id={"order_ph"} quantity={"0"} />
+              <OrderRow key={"order_ph"} id={"order_ph"} quantity={"0"} />,
             );
             setTimeout(() => {
               if (!document.getElementById("tr_order_ph")) {
@@ -970,7 +970,7 @@ export function handleMultipleOrder(
                   throw htmlElementNotFound(
                     tab,
                     `Validation of Table fetched`,
-                    ["HTMLTableElement"]
+                    ["HTMLTableElement"],
                   );
                 tbodyProps.root = undefined;
                 const replaceTbody = document.createElement("tbody");
@@ -991,7 +991,7 @@ export function handleMultipleOrder(
                       throw htmlElementNotFound(
                         tab,
                         `Validation of Table fetched`,
-                        ["HTMLTableElement"]
+                        ["HTMLTableElement"],
                       );
                     tbodyProps.root = undefined;
                     const replaceTbody = document.createElement("tbody");
@@ -1012,7 +1012,7 @@ export function handleMultipleOrder(
                 throw htmlElementNotFound(
                   totalEl,
                   `Element for total order value in procedure for defaulting table`,
-                  ["HTMLElement"]
+                  ["HTMLElement"],
                 );
               totalEl.innerText =
                 ` ${new Intl.NumberFormat("pt-BR", {
@@ -1021,7 +1021,7 @@ export function handleMultipleOrder(
                 }).format(0)}` || totalEl.innerText;
             } catch (eP) {
               console.error(
-                `Error defaulting total order value: \n${(eP as Error).message}`
+                `Error defaulting total order value: \n${(eP as Error).message}`,
               );
             }
           }
@@ -1030,7 +1030,7 @@ export function handleMultipleOrder(
     }
   } catch (eT) {
     console.error(
-      `Error generating Table Row for Order: \n${(eT as Error).message}`
+      `Error generating Table Row for Order: \n${(eT as Error).message}`,
     );
   }
 }
@@ -1041,14 +1041,14 @@ export function addListenerCopyMessage() {
       throw htmlElementNotFound(
         tbodyProps.currentRef,
         `Current Reference for Orders Table Body`,
-        ["HTMLElement"]
+        ["HTMLElement"],
       );
     const totalEl = document.getElementById("total");
     if (!(totalEl instanceof HTMLElement))
       throw htmlElementNotFound(
         totalEl,
         `HTMLElement for copying total price of message to clipboard`,
-        ["HTMLElement"]
+        ["HTMLElement"],
       );
     const copyAlert = document.getElementById("copyAlert");
     try {
@@ -1057,20 +1057,22 @@ export function addListenerCopyMessage() {
         throw htmlElementNotFound(
           copyBtnWp,
           `Button for copying message to clipboard`,
-          ["<button>"]
+          ["<button>"],
         );
       copyBtnWp.addEventListener("click", () => {
         const orderMsg = concatProducts(
           `_Olá, Ana_! 🖐 Gostaria de fazer um pedido:\n*Preço total 💲*:\n\t${
             totalEl.innerText || "Não calculado"
-          }.\n*Produtos do pedido 🍰*:`
+          }.\n*Produtos do pedido 🍰*:`,
         );
         navigator.clipboard
           .writeText(orderMsg)
           .then(() => {
             switchAlertOp(copyAlert, orderMsg, "copying message for WhatsApp");
           })
-          .catch(err => console.error(`Error copying message: ${err.message}`));
+          .catch((err) =>
+            console.error(`Error copying message: ${err.message}`),
+          );
       });
     } catch (e2) {
       console.error(`Error adding listener to copyBtnWp:
@@ -1082,13 +1084,13 @@ export function addListenerCopyMessage() {
         throw htmlElementNotFound(
           copyBtnInst,
           `Button for copying message to clipboard`,
-          ["<button>"]
+          ["<button>"],
         );
       copyBtnInst.addEventListener("click", () => {
         const orderMsg = concatProducts(
           `Olá, Ana! 🖐 Gostaria de fazer um pedido:\nPreço total 💲:\n\t${
             totalEl.innerText || "Não calculado"
-          }.\nProdutos do pedido 🍰:`
+          }.\nProdutos do pedido 🍰:`,
         );
         navigator.clipboard
           .writeText(orderMsg)
@@ -1096,10 +1098,12 @@ export function addListenerCopyMessage() {
             switchAlertOp(
               copyAlert,
               orderMsg,
-              "copying message for Default Pattern"
+              "copying message for Default Pattern",
             );
           })
-          .catch(err => console.error(`Error copying message: ${err.message}`));
+          .catch((err) =>
+            console.error(`Error copying message: ${err.message}`),
+          );
       });
     } catch (e3) {
       console.error(`Error adding listener to copyBtnWp:
@@ -1120,14 +1124,14 @@ export function concatProducts(orderMsg: string): string {
       throw htmlElementNotFound(tbody, `Reference for Orders in Table Body`, [
         "HTMLElement",
       ]);
-    Array.from(tbody.querySelectorAll("tr")).forEach(tr => {
+    Array.from(tbody.querySelectorAll("tr")).forEach((tr) => {
       try {
         const titleEl = tr.querySelector(".outp_orderTitle");
         if (!(titleEl instanceof HTMLElement))
           throw htmlElementNotFound(
             titleEl,
             `Title Element for Table Row id ${tr.id || "Unidentified"}`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (
           !/\w/g.test(titleEl.innerText) ||
@@ -1137,7 +1141,7 @@ export function concatProducts(orderMsg: string): string {
         )
           throw stringError(
             titleEl.innerText,
-            "letters, not containing undefined, unfilled or null"
+            "letters, not containing undefined, unfilled or null",
           );
         const title = titleEl.innerText;
         const quantEl = tr.querySelector(".outp_orderQuant");
@@ -1145,7 +1149,7 @@ export function concatProducts(orderMsg: string): string {
           throw htmlElementNotFound(
             quantEl,
             `quantity Element for Table Row id ${tr.id || "Unidentified"}`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         const quant = quantEl.innerText;
         if (!Number.isFinite(parseInt(quant)))
@@ -1155,7 +1159,7 @@ export function concatProducts(orderMsg: string): string {
         console.error(
           `Error concatening product for clipboard message:${
             (eC as Error).message
-          }`
+          }`,
         );
       }
     });
@@ -1169,25 +1173,25 @@ export function concatProducts(orderMsg: string): string {
 export function switchAlertOp(
   alertEl: nullishHTMLEl,
   message?: string,
-  context?: string
+  context?: string,
 ) {
   //@ts-ignore
   !Number.isFinite &&
     console.warn(
-      `The current browser does not support ES6. That might result in wrongly conducted effects. Please update your navigator version.`
+      `The current browser does not support ES6. That might result in wrongly conducted effects. Please update your navigator version.`,
     );
   try {
     if (!(alertEl instanceof Element))
       throw elementNotFound(
         alertEl,
         `Element for displaying alert for ${context}`,
-        ["Element"]
+        ["Element"],
       );
     if (message && context) {
       const pattern = `Produtos do pedido 🍰:`;
       const products = message.slice(
         message.indexOf(pattern) + pattern.length,
-        message.length
+        message.length,
       );
       if (products.length < 2) {
         alertEl.innerText = `Mensagem copiada com algum erro...`;
@@ -1251,22 +1255,23 @@ export function handleDoubleClick(inps: (nullishHTMLEl | undefined)[]): void {
   try {
     if (
       !(
-        Array.isArray(inps) && inps.some(inp => inp instanceof HTMLInputElement)
+        Array.isArray(inps) &&
+        inps.some((inp) => inp instanceof HTMLInputElement)
       )
     )
       throw typeError(
         inps,
         `validation of inps argument in handleDoubleClick`,
-        ["Array<void | HTMLInputElement>"]
+        ["Array<void | HTMLInputElement>"],
       );
     inps = inps.filter(
-      inp =>
+      (inp) =>
         inp instanceof HTMLInputElement &&
-        (inp.type === "radio" || inp.type === "checkbox")
+        (inp.type === "radio" || inp.type === "checkbox"),
     );
     if (inps.length === 0)
       throw new Error(
-        `Error validating length of inps arguments in handleDoubleClick`
+        `Error validating length of inps arguments in handleDoubleClick`,
       );
     inps.forEach((inp, i) => {
       try {
@@ -1279,7 +1284,7 @@ export function handleDoubleClick(inps: (nullishHTMLEl | undefined)[]): void {
           throw htmlElementNotFound(inp, `validation of Input`, [
             '<input type="radio"> || <input type="checkbox">',
           ]);
-        inp.addEventListener("doubleclick", ev => {
+        inp.addEventListener("doubleclick", (ev) => {
           try {
             if (
               !(
@@ -1294,7 +1299,7 @@ export function handleDoubleClick(inps: (nullishHTMLEl | undefined)[]): void {
             console.error(
               `Error executing callback for ${ev.type} during ${
                 ev.timeStamp
-              }:\n${(eC as Error).message}`
+              }:\n${(eC as Error).message}`,
             );
           }
         });
@@ -1302,13 +1307,13 @@ export function handleDoubleClick(inps: (nullishHTMLEl | undefined)[]): void {
         console.error(
           `Error executing iteration ${i} in handleDoubleClick loop:\n${
             (eI as Error).message
-          }`
+          }`,
         );
       }
     });
   } catch (e) {
     console.error(
-      `Error executing handleDoubleClick:\n${(e as Error).message}`
+      `Error executing handleDoubleClick:\n${(e as Error).message}`,
     );
   }
 }
@@ -1324,7 +1329,7 @@ export function handleSearchFilter(
       throw htmlElementNotFound(
         inp,
         `validation of inp argument in handleSearchFilter`,
-        ["HTMLInputElement"]
+        ["HTMLInputElement"],
       );
     if (
       !(
@@ -1336,35 +1341,35 @@ export function handleSearchFilter(
       throw new Error(`Invalid scope passed to handleSearchFilter`);
     if (!(scope instanceof HTMLElement))
       console.warn(
-        `Scope passed to handleSearchFilter not an HTMLElement. Be sure this is intended.`
+        `Scope passed to handleSearchFilter not an HTMLElement. Be sure this is intended.`,
       );
     if (typeof filter !== "string")
       throw typeError(
         filter,
         `validation of filter argument in handleSearchFilter`,
-        ["string"]
+        ["string"],
       );
     const normalizeSpacingHifen = (value: string) => {
       return value.replaceAll(" ", "-");
     };
     const filterNormalized = normalizeSpacingHifen(filter).toLowerCase();
     targSelectors = targSelectors.filter(
-      selector => typeof selector === "string"
+      (selector) => typeof selector === "string",
     );
     if (
       !(
         Array.isArray(targSelectors) &&
-        targSelectors.every(targSelector => typeof targSelector === "string")
+        targSelectors.every((targSelector) => typeof targSelector === "string")
       )
     )
       throw typeError(
         targSelectors,
         `validation of targSelectors in handleSearchFilter`,
-        ["string[]"]
+        ["string[]"],
       );
-    if (!targSelectors.some(selector => scope.querySelector(selector)))
+    if (!targSelectors.some((selector) => scope.querySelector(selector)))
       throw new Error(
-        `No correspondence of selector in the passed scope for handleSearchFilter`
+        `No correspondence of selector in the passed scope for handleSearchFilter`,
       );
     for (const selector of targSelectors) {
       scope.querySelectorAll(selector).forEach((selected, i) => {
@@ -1372,15 +1377,15 @@ export function handleSearchFilter(
           if (!(selected instanceof HTMLElement))
             throw htmlElementNotFound(
               selected,
-              `validation of Selected Element instance`
+              `validation of Selected Element instance`,
             );
           if (filter === "") {
-            scope.querySelectorAll("li").forEach(item => {
+            scope.querySelectorAll("li").forEach((item) => {
               if (
                 item instanceof HTMLElement &&
                 item.querySelector(".divProductPrice") &&
                 /[0-9]/g.test(
-                  item.querySelector(".divProductPrice")!.textContent || ""
+                  item.querySelector(".divProductPrice")!.textContent || "",
                 )
               )
                 item.hidden = false;
@@ -1392,26 +1397,26 @@ export function handleSearchFilter(
             if (
               testExp.test(selected.id) ||
               testExpNormalized.test(
-                normalizeSpacingHifen(selected.id.toLowerCase())
+                normalizeSpacingHifen(selected.id.toLowerCase()),
               ) ||
               testExp.test(selected.classList.toString()) ||
               testExpNormalized.test(
                 normalizeSpacingHifen(
-                  selected.classList.toString().toLowerCase()
-                )
+                  selected.classList.toString().toLowerCase(),
+                ),
               ) ||
               (selected.dataset.title &&
                 (testExp.test(selected.dataset.title) ||
                   testExpNormalized.test(
                     normalizeSpacingHifen(
-                      selected.dataset.title.toLocaleLowerCase()
-                    )
+                      selected.dataset.title.toLocaleLowerCase(),
+                    ),
                   ))) ||
-              innerSpans.some(span => testExp.test(span.innerText)) ||
-              innerSpans.some(span =>
+              innerSpans.some((span) => testExp.test(span.innerText)) ||
+              innerSpans.some((span) =>
                 testExpNormalized.test(
-                  normalizeSpacingHifen(span.innerText.toLowerCase())
-                )
+                  normalizeSpacingHifen(span.innerText.toLowerCase()),
+                ),
               )
             ) {
               selected.hidden = false;
@@ -1421,14 +1426,14 @@ export function handleSearchFilter(
           console.error(
             `Error executing iteration ${i} for ${selector} in handleSearchFilter query:\n${
               (e as Error).message
-            }`
+            }`,
           );
         }
       });
     }
   } catch (e) {
     console.error(
-      `Error executing handleSearchFilter:\n${(e as Error).message}`
+      `Error executing handleSearchFilter:\n${(e as Error).message}`,
     );
   }
 }
@@ -1476,7 +1481,9 @@ export const baseMappedValues: Map<string, Map<string, number>> = new Map([
   ],
 ]);
 export const baseValues: Map<string, number> = new Map([
-  ["bolo caseiro".toLowerCase(), 45.0],
+  ["bolo caseiro", 45.0],
+  ["Bolo caseiro ou afetivo".toLowerCase(), 45.0],
+  ["bolos caseiros e afetivos", 45.0],
   ["bolo de festa".toLowerCase(), 60.0],
   ["bolo de pote".toLowerCase(), 15.0],
   ["brownie recheado".toLowerCase(), 10.0],
@@ -1586,45 +1593,45 @@ export const averageFestPricesMap: Map<string, number> = new Map([
   [
     "pequeno",
     (Array.from(baseFestValues.values() ?? [85.0])
-      .filter(num => Number.isFinite(num))
-      .map(num => Math.abs(num))
+      .filter((num) => Number.isFinite(num))
+      .map((num) => Math.abs(num))
       .reduce((acc, num) => (acc += num), 0) || 85.0) /
-      Array.from(baseFestValues.values() ?? [85.0]).filter(num =>
-        Number.isFinite(num)
+      Array.from(baseFestValues.values() ?? [85.0]).filter((num) =>
+        Number.isFinite(num),
       ).length,
   ],
   [
     "médio",
     ((Array.from(baseFestValues.values() ?? [85.0])
-      .filter(num => Number.isFinite(num))
-      .map(num => Math.abs(num))
+      .filter((num) => Number.isFinite(num))
+      .map((num) => Math.abs(num))
       .reduce((acc, num) => (acc += num), 0) || 85.0) *
       ((Array.from(factorFestValues.get("médio")?.values() ?? [1.5])
-        .filter(num => Number.isFinite(num))
-        .map(num => Math.abs(num))
+        .filter((num) => Number.isFinite(num))
+        .map((num) => Math.abs(num))
         .reduce((acc, num) => (acc += num), 0) || 1.5) /
-        Array.from(baseFestValues.values() ?? [85.0]).filter(num =>
-          Number.isFinite(num)
+        Array.from(baseFestValues.values() ?? [85.0]).filter((num) =>
+          Number.isFinite(num),
         ).length)) /
-      Array.from(baseFestValues.values() ?? [85.0]).filter(num =>
-        Number.isFinite(num)
+      Array.from(baseFestValues.values() ?? [85.0]).filter((num) =>
+        Number.isFinite(num),
       ).length,
   ],
   [
     "grande",
     ((Array.from(baseFestValues.values() ?? [85.0])
-      .filter(num => Number.isFinite(num))
-      .map(num => Math.abs(num))
+      .filter((num) => Number.isFinite(num))
+      .map((num) => Math.abs(num))
       .reduce((acc, num) => (acc += num), 0) || 85.0) *
       ((Array.from(factorFestValues.get("grande")?.values() ?? [2.0])
-        .filter(num => Number.isFinite(num))
-        .map(num => Math.abs(num))
+        .filter((num) => Number.isFinite(num))
+        .map((num) => Math.abs(num))
         .reduce((acc, num) => (acc += num), 0) || 2.0) /
-        Array.from(baseFestValues.values() ?? [85.0]).filter(num =>
-          Number.isFinite(num)
+        Array.from(baseFestValues.values() ?? [85.0]).filter((num) =>
+          Number.isFinite(num),
         ).length)) /
-      Array.from(baseFestValues.values() ?? [85.0]).filter(num =>
-        Number.isFinite(num)
+      Array.from(baseFestValues.values() ?? [85.0]).filter((num) =>
+        Number.isFinite(num),
       ).length,
   ],
 ]);
@@ -1632,7 +1639,7 @@ export const averageFestPricesMap: Map<string, number> = new Map([
 export function recalculateByOption(
   refClass: string,
   scope: nodeScope,
-  factor: string
+  factor: string,
 ): void {
   try {
     if (
@@ -1643,19 +1650,19 @@ export function recalculateByOption(
       )
     )
       throw new Error(
-        `Error validating scope for recalculateByOption. Expected instances: HTMLElement | Document | DocumentFragment`
+        `Error validating scope for recalculateByOption. Expected instances: HTMLElement | Document | DocumentFragment`,
       );
     if (typeof refClass !== "string")
       throw typeError(
         refClass,
         `validation of refClass argument in recalculateByOption`,
-        ["string"]
+        ["string"],
       );
     if (typeof factor !== "string")
       throw typeError(
         factor,
         `validation of factor argument in recalculateByOption`,
-        ["string"]
+        ["string"],
       );
     if (!refClass.startsWith(".")) refClass = `.${refClass}`;
     refClass = refClass.trim();
@@ -1673,11 +1680,11 @@ export function recalculateByOption(
           throw htmlElementNotFound(
             relDlg,
             `validation of Related dialog window`,
-            ["HTMLElement"]
+            ["HTMLElement"],
           );
         if (/bolo/gis.test(relDlg.id)) {
           if (/caseiro/gis.test(relDlg.id)) {
-            targProduct = "bolo caseiro";
+            targProduct = "Bolo caseiro ou afetivo";
             switch (factor) {
               case "grande":
                 correctionFactor = 0.75;
@@ -1689,26 +1696,26 @@ export function recalculateByOption(
             targProduct = "bolo de festa";
             try {
               relationPrices = fetchRelationBdfCases(relDlg).filter(
-                relationPrice =>
+                (relationPrice) =>
                   typeof relationPrice[0] === "string" &&
                   typeof relationPrice[1] === "string" &&
-                  typeof relationPrice[2] === "string"
+                  typeof relationPrice[2] === "string",
               );
               if (!relationPrices || relationPrices.length === 0)
                 throw new Error(
-                  `Failed to fetch Relation of Bolos de Festa and their prices.`
+                  `Failed to fetch Relation of Bolos de Festa and their prices.`,
                 );
             } catch (e) {
               console.error(
                 `Error executing routine for Bolos de Festa:${
                   (e as Error).message
-                }`
+                }`,
               );
             }
           } else
             throw stringError(
               relDlg.id,
-              "/bolo/gi && (/caseiro/gi || /festa/gi)"
+              "/bolo/gi && (/caseiro/gi || /festa/gi)",
             );
         } else if (/torta/gis.test(relDlg.id)) targProduct = "torta";
         else if (/palha/gis.test(relDlg.id)) targProduct = "palha italiana";
@@ -1716,7 +1723,7 @@ export function recalculateByOption(
         else
           throw stringError(
             relDlg.id,
-            "/bolo/gi || /torta/gi || /palha/gi || /cookie/gi"
+            "/bolo/gi || /torta/gi || /palha/gi || /cookie/gi",
           );
         if (/bolo/gis.test(relDlg.id) && /festa/gis.test(relDlg.id)) {
           relationPrices.forEach((relationPrice, i) => {
@@ -1728,33 +1735,33 @@ export function recalculateByOption(
             console.warn(`Error mapping appliedFactor. Defaulted to 1.`);
             appliedFactor = 1;
           }
-          const targBaseValue = baseValues.get(targProduct);
+          const targBaseValue = baseValues.get(targProduct.toLowerCase());
           if (!targBaseValue)
             throw new Error(
-              `Error mapping Target Base Value. Aborting update of price.`
+              `Error mapping Target Base Value. Aborting update of price.`,
             );
           applyFactorProductCase(
             appliedFactor,
             targBaseValue as number,
             correctionFactor,
             refClass,
-            scope
+            scope,
           );
         }
       } catch (eD) {
         console.error(
           `Error fetching related <dialog> for filling fallback factors:\n${
             (eD as Error).message
-          }`
+          }`,
         );
       }
     } else
       console.warn(
-        `scope for filling fallbackFactorMaps not validated as instance of HTMLElement. Be sure this is intended.\nObtained instance: ${scope.constructor.name}\n Obtained nodeType: ${scope.nodeType}`
+        `scope for filling fallbackFactorMaps not validated as instance of HTMLElement. Be sure this is intended.\nObtained instance: ${scope.constructor.name}\n Obtained nodeType: ${scope.nodeType}`,
       );
   } catch (e) {
     console.error(
-      `Error executing recalculateByOption:${(e as Error).message}`
+      `Error executing recalculateByOption:${(e as Error).message}`,
     );
   }
 }
@@ -1762,7 +1769,7 @@ export function recalculateByOption(
 export function applyVelvetCase(
   name: string,
   element: voidishHTMLEl,
-  cel?: HTMLElement
+  cel?: HTMLElement,
 ) {
   try {
     if (typeof name !== "string")
@@ -1772,7 +1779,7 @@ export function applyVelvetCase(
     if (!(element instanceof HTMLElement))
       throw htmlElementNotFound(
         element,
-        `validation of element argument in applyVelvetCase`
+        `validation of element argument in applyVelvetCase`,
       );
     const relParent = element.closest("dialog") || cel?.closest("tr");
     if (!(relParent instanceof HTMLElement))
@@ -1785,14 +1792,14 @@ export function applyVelvetCase(
       const prevPrice = element.innerText;
       const baseRaw = element.dataset.basePrice ?? prevPrice;
       const base = Number.parseFloat(
-        baseRaw.replace(/[^\d,]/g, "").replace(",", ".")
+        baseRaw.replace(/[^\d,]/g, "").replace(",", "."),
       );
       if (!Number.isFinite(base)) {
         element.innerText = prevPrice;
         return;
       }
       const checked = relParent.querySelector<HTMLInputElement>(
-        'input[type="radio"]:checked'
+        'input[type="radio"]:checked',
       );
       // Only the Grande size adds 10%; every other state keeps catalog price.
       const modifier =
@@ -1820,14 +1827,14 @@ export function fetchRelationBdfCases(scope: nodeScope): Array<string[]> {
       throw new Error(`Invalid scope passed to fetchRelationBdfCases`);
     if (!(scope instanceof HTMLElement))
       console.warn(
-        `Scope argumented to handleBoloDeFestCases not an HTMLElement. Be sure this is intended.`
+        `Scope argumented to handleBoloDeFestCases not an HTMLElement. Be sure this is intended.`,
       );
     let bdfItems = scope.querySelectorAll(".opLi");
     if (bdfItems.length === 0)
       scope.querySelector(".menuOpMenu")?.querySelectorAll("li");
     if (!bdfItems || bdfItems.length === 0)
       throw new Error(
-        `Error validating Bdf Items query: ${bdfItems?.length || "undefined"}`
+        `Error validating Bdf Items query: ${bdfItems?.length || "undefined"}`,
       );
     return Array.from(bdfItems)
       .map((bdf, i) => {
@@ -1839,7 +1846,7 @@ export function fetchRelationBdfCases(scope: nodeScope): Array<string[]> {
           if (!(bdfPrice instanceof HTMLElement))
             throw htmlElementNotFound(
               bdfPrice,
-              `validation of Price Element for Bolo de Festa item`
+              `validation of Price Element for Bolo de Festa item`,
             );
           if (!/[0-9]/g.test(bdfPrice.innerText))
             throw stringError(bdfPrice.innerText, `/[0-9]/g`);
@@ -1852,7 +1859,7 @@ export function fetchRelationBdfCases(scope: nodeScope): Array<string[]> {
             bdf.querySelector(".opInfoDiv")?.firstElementChild;
           if (!(bdfTitleEl instanceof HTMLElement))
             console.warn(
-              `Error validating of Title Element for Bolo de Festa item`
+              `Error validating of Title Element for Bolo de Festa item`,
             );
           else bdfTitle = bdfTitleEl.innerText.toLowerCase();
           if (!baseFestValues.has(bdfTitle))
@@ -1862,15 +1869,15 @@ export function fetchRelationBdfCases(scope: nodeScope): Array<string[]> {
           console.error(
             `Error executing iteration ${i} for fetchRelationBdfCases:\n${
               (e as Error).message
-            }`
+            }`,
           );
           return [];
         }
       })
-      .filter(price => price && typeof price[1] === "string");
+      .filter((price) => price && typeof price[1] === "string");
   } catch (e) {
     console.error(
-      `Error executing fetchRelationBdfCases:\n${(e as Error).message}`
+      `Error executing fetchRelationBdfCases:\n${(e as Error).message}`,
     );
     return [[]];
   }
@@ -1880,20 +1887,20 @@ export function applyRelationBdfCases(
   relationPrice: string[],
   factor: string,
   scope: nodeScope,
-  cicle: number = NaN
+  cicle: number = NaN,
 ) {
   try {
     if (!Array.isArray(relationPrice))
       throw typeError(
         relationPrice,
         `validation of relationPrice argument for applyRelationBdfCases`,
-        ["Array"]
+        ["Array"],
       );
     if (typeof factor !== "string")
       throw typeError(
         factor,
         `validation of factor argument for applyRelationBdfCases`,
-        ["string"]
+        ["string"],
       );
     if (
       !(
@@ -1905,16 +1912,16 @@ export function applyRelationBdfCases(
       throw typeError(
         scope,
         `validation of scope argument for applyRelationBdfCases`,
-        ["HTMLElement", "Document", "DocumentFragment"]
+        ["HTMLElement", "Document", "DocumentFragment"],
       );
     if (typeof cicle !== "number") {
       console.warn(
-        `Invalid type for cicle argument in applyRelationBdfCases. Defaulting to NaN`
+        `Invalid type for cicle argument in applyRelationBdfCases. Defaulting to NaN`,
       );
       cicle = NaN;
     }
     let correctionFactor = 1;
-    if (relationPrice.filter(info => typeof info === "string").length < 3)
+    if (relationPrice.filter((info) => typeof info === "string").length < 3)
       throw numberError(relationPrice, `validation of relationPrice length`);
     let [idf, title] = relationPrice,
       appliedFactor = factorMaps.get(factor);
@@ -1954,12 +1961,12 @@ export function applyRelationBdfCases(
       throw typeError(
         relatedMap,
         `validation of Related Map for Bolo de Festas factor`,
-        ["Map"]
+        ["Map"],
       );
     let relFactor = relatedMap.get(title) ?? relatedMap.get(idf);
     if (typeof relFactor !== "number" || !Number.isFinite(relFactor)) {
       console.warn(
-        `Failed to fetch Related Factor by title. Getting average factor value.`
+        `Failed to fetch Related Factor by title. Getting average factor value.`,
       );
       relFactor = averageFestPricesMap.get(factor);
     }
@@ -1967,7 +1974,7 @@ export function applyRelationBdfCases(
       console.warn(
         `Error getting Related Factor for Bolo de Festas case ${
           title || idf || "undefined"
-        }. Defaulted to Factor Switch.`
+        }. Defaulted to Factor Switch.`,
       );
       switch (factor) {
         case "grande":
@@ -1986,13 +1993,13 @@ export function applyRelationBdfCases(
       relationBaseValue,
       correctionFactor,
       `#${idf}`,
-      scope
+      scope,
     );
   } catch (eP) {
     console.error(
       `Error executing iteration ${cicle} for relationPrices for Bolos de Festa:\n${
         (eP as Error).message
-      }`
+      }`,
     );
   }
 }
@@ -2002,18 +2009,18 @@ export function applyFactorProductCase(
   targBaseValue: number,
   correctionFactor: number,
   refClass: string,
-  scope: nodeScope
+  scope: nodeScope,
 ) {
   try {
     if (typeof appliedFactor !== "number")
       throw stringError(
         appliedFactor,
-        "grande || pequeno || 75g || 150g || saco || lata personalizada"
+        "grande || pequeno || 75g || 150g || saco || lata personalizada",
       );
     if (typeof targBaseValue !== "number")
       throw stringError(
         targBaseValue,
-        `bolo caseiro || bolo de festa || torta || palha italiana`
+        `Bolo caseiro ou afetivo || bolo de festa || torta || palha italiana`,
       );
     if (
       !(
@@ -2032,7 +2039,7 @@ export function applyFactorProductCase(
       try {
         if (!(scope instanceof HTMLElement))
           throw new Error(
-            `Scope not an HTMLElement. Aborting check for Bolo Caseiro cases.`
+            `Scope not an HTMLElement. Aborting check for Bolo caseiro ou afetivo cases.`,
           );
         const relDlg =
           scope.closest("dialog") || scope.closest(".modal-content");
@@ -2047,9 +2054,9 @@ export function applyFactorProductCase(
         }
       } catch (eB) {
         console.error(
-          `Error executing procedure for checking Bolo Caseiro cases:${
+          `Error executing procedure for checking Bolo caseiro ou afetivo cases:${
             (eB as Error).message
-          }`
+          }`,
         );
       }
       try {
@@ -2070,9 +2077,9 @@ export function applyFactorProductCase(
                 ...relDlg.querySelectorAll('[id*="Velvet"]'),
                 ...relDlg.querySelectorAll('[id*="velvet"]'),
               ].filter(
-                el =>
+                (el) =>
                   el.classList.contains("opSpanPrice") &&
-                  el instanceof HTMLElement
+                  el instanceof HTMLElement,
               );
               if (velvetPrices.length === 0)
                 throw numberError(velvetPrices, `no Velvet price found`);
@@ -2081,14 +2088,14 @@ export function applyFactorProductCase(
                   if (!(velvetPrice instanceof HTMLElement))
                     throw htmlElementNotFound(
                       velvetPrice,
-                      `validation of velvetPrice instance`
+                      `validation of velvetPrice instance`,
                     );
                   applyVelvetCase(velvetPrice.id, velvetPrice);
                 } catch (e) {
                   console.error(
                     `Error executing iteration ${v} for velvetPrices:\n${
                       (e as Error).message
-                    }`
+                    }`,
                   );
                 }
               });
@@ -2097,7 +2104,7 @@ export function applyFactorProductCase(
             console.error(
               `Error executing procedure for fixing Velvet pricing:\n${
                 (e as Error).message
-              }`
+              }`,
             );
           }
         };
@@ -2123,9 +2130,9 @@ export function applyFactorProductCase(
           }).format(
             parseFinite(
               roundToTenth(
-                targBaseValue * appliedFactor * correctionFactor * fitFactor
-              )
-            )
+                targBaseValue * appliedFactor * correctionFactor * fitFactor,
+              ),
+            ),
           );
           checkVelvetPrices();
           if (
@@ -2156,10 +2163,13 @@ export function applyFactorProductCase(
               Math.round(
                 parseFinite(
                   roundToTenth(
-                    targBaseValue * appliedFactor * correctionFactor * fitFactor
-                  )
-                )
-              )
+                    targBaseValue *
+                      appliedFactor *
+                      correctionFactor *
+                      fitFactor,
+                  ),
+                ),
+              ),
             );
             checkVelvetPrices();
           };
@@ -2253,7 +2263,7 @@ export function applyFactorProductCase(
         console.error(
           `Error executing iteration ${i} for loop in recalculateByOption:${
             (eN as Error).message
-          }`
+          }`,
         );
       }
     });
@@ -2261,7 +2271,7 @@ export function applyFactorProductCase(
     console.error(
       `Error executing routine for applying price factor change based on option event:\n${
         (eP as Error).message
-      }`
+      }`,
     );
   }
 }
@@ -2271,13 +2281,13 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
     if (!(optRef instanceof HTMLElement))
       throw htmlElementNotFound(
         optRef,
-        `validation of optRef in applySubOptParam`
+        `validation of optRef in applySubOptParam`,
       );
     const relSubGroup = optRef.closest(".opSubGroup");
     if (!(relSubGroup instanceof HTMLElement))
       throw htmlElementNotFound(
         relSubGroup,
-        `validation of Related Group of Suboptions`
+        `validation of Related Group of Suboptions`,
       );
     Array.from(relSubGroup.querySelectorAll('input[type="radio"]')).forEach(
       (radio, i, arr) => {
@@ -2286,7 +2296,7 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
             throw htmlElementNotFound(
               radio,
               `validation of Radio instance and type`,
-              ['<input type="radio">']
+              ['<input type="radio">'],
             );
           if (/&Op-/g.test(location.href)) {
             const subOpParam = decodeURIComponent(
@@ -2294,7 +2304,7 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
                 .slice(location.href.indexOf("&Op-"))
                 .replace("&Op-", "")
                 .replace("Op-", "")
-                .replaceAll("_", "")
+                .replaceAll("_", ""),
             );
             if (new RegExp(subOpParam, "gi").test(radio.value)) {
               for (const otherRadio of arr)
@@ -2308,7 +2318,7 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
               const relMenu = relDlg?.querySelector("menu");
               radio.checked &&
                 relMenu &&
-                !(relDlg && /(festa|afetivos)/i.test(relDlg.id)) &&
+                !(relDlg && /(festa|festivo|festivos|afetivo|afetivos)/i.test(relDlg.id)) &&
                 recalculateByOption(".opSpanPrice", relMenu, radio.value);
             }
           }
@@ -2316,16 +2326,16 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
           console.error(
             `Error executing iteration ${i} for applying url param for suboption:\n${
               (e as Error).message
-            }`
+            }`,
           );
         }
-      }
+      },
     );
   } catch (eP) {
     console.error(
       `Error executing procedure for matching url param for suboption:\n${
         (eP as Error).message
-      }`
+      }`,
     );
   }
 }
@@ -2334,7 +2344,7 @@ export function roundToTenth(
   num: number,
   multiplier: number = 2,
   fixeds: number = 2,
-  up: boolean = false
+  up: boolean = false,
 ): string {
   try {
     if (typeof num !== "number")
@@ -2345,13 +2355,13 @@ export function roundToTenth(
       throw typeError(
         multiplier,
         `validation of multipler argument for roundToTenth`,
-        ["number"]
+        ["number"],
       );
     if (typeof fixeds !== "number")
       throw typeError(
         fixeds,
         `validation of fixeds argument for roundToTenth`,
-        ["number"]
+        ["number"],
       );
     if (typeof up !== "boolean")
       throw typeError(up, `validation of up argument for roundToTenth`, [
@@ -2377,7 +2387,7 @@ export function capitalizeFirstLetter(text: string): string {
     return text;
   } catch (e) {
     console.error(
-      `Error executing capitalizeFirstLetter:\n${(e as Error).message}`
+      `Error executing capitalizeFirstLetter:\n${(e as Error).message}`,
     );
     return String(text);
   }
@@ -2393,7 +2403,7 @@ export function textTransformPascal(text: string): string {
     return text;
   } catch (e) {
     console.error(
-      `Error executing capitalizeFirstLetter:\n${(e as Error).message}`
+      `Error executing capitalizeFirstLetter:\n${(e as Error).message}`,
     );
     return String(text);
   }
@@ -2405,7 +2415,7 @@ export function normalizeSpacing(value: string): string {
       throw typeError(
         normalizeSpacing,
         `validation of value argument for normalizeSpacing`,
-        ["string"]
+        ["string"],
       );
     return value.replaceAll(",", "_").replaceAll(" ", "_");
   } catch (e) {
@@ -2427,13 +2437,13 @@ export function attemptRender(
     if (
       !(
         Array.isArray(children) &&
-        children.every(child => "type" in child && "props" in child)
+        children.every((child) => "type" in child && "props" in child)
       )
     )
       throw typeError(
         children,
         `validation of children argument for attemptRender`,
-        ["JSX.Element[]"]
+        ["JSX.Element[]"],
       );
     if (parent.querySelector(".spinner") || !parent.querySelector("*")) {
       root.render(children);
@@ -2443,7 +2453,7 @@ export function attemptRender(
     setTimeout(() => {
       document.querySelector("dialog")
         ? console.error(
-            `Error executing attemptRender:\n${(e as Error).message}`
+            `Error executing attemptRender:\n${(e as Error).message}`,
           )
         : console.warn(`No element for render attempt.`);
     }, 500);
@@ -2460,7 +2470,7 @@ export async function testSource(source: string): Promise<boolean> {
     const res = await fetch(source);
     if (!res.ok)
       throw new Error(
-        `Error validating source. Used string: ${source}. Status: ${res.status}`
+        `Error validating source. Used string: ${source}. Status: ${res.status}`,
       );
     return true;
   } catch (e) {
@@ -2472,7 +2482,7 @@ export async function testSource(source: string): Promise<boolean> {
 export function clearURLAfterModal(idf: string): void {
   if (typeof idf !== "string") {
     console.warn(
-      `No valid idf argument given to clearURLAfterModal. Aborting process`
+      `No valid idf argument given to clearURLAfterModal. Aborting process`,
     );
     return;
   }
@@ -2480,11 +2490,11 @@ export function clearURLAfterModal(idf: string): void {
     const activeQuery = /\?q=/g.test(location.href)
       ? `${location.href.slice(
           location.href.indexOf("?q="),
-          location.href.indexOf("?&")
+          location.href.indexOf("?&"),
         )}`
       : "";
     let index = location.href.slice(
-      /\?&/g.exec(location.href)?.index || 0
+      /\?&/g.exec(location.href)?.index || 0,
     ).length;
     const prevhRef = location.href;
     if (/\?&/g.test(location.href)) {
@@ -2493,7 +2503,7 @@ export function clearURLAfterModal(idf: string): void {
         history.pushState(
           {},
           "",
-          `${location.href.slice(0, -index)}${activeQuery}`
+          `${location.href.slice(0, -index)}${activeQuery}`,
         );
     }
   }, 500);
@@ -2510,7 +2520,7 @@ export function adjustIdentifiers(scope: nodeScope = document): void {
     )
       throw new Error(`Invalid scope passed to adjustIdentifiers`);
     if (scope instanceof HTMLElement)
-      [scope, ...scope.querySelectorAll("*")].forEach(el => {
+      [scope, ...scope.querySelectorAll("*")].forEach((el) => {
         if (el.id !== "") {
           if (/\s/g.test(el.id)) el.id = normalizeSpacing(el.id);
           if (
@@ -2529,7 +2539,7 @@ export function adjustIdentifiers(scope: nodeScope = document): void {
         // contain a space -- only accents and a leading digit/symbol
         // need normalizing, and it applies to any element, not just
         // form controls.
-        el.classList.forEach(classListed => {
+        el.classList.forEach((classListed) => {
           let fixedClass = classListed;
           if (/[êéèë]/g.test(fixedClass))
             fixedClass = fixedClass.replaceAll(/[êéèë]/g, "e");
@@ -2568,7 +2578,7 @@ export function adjustIdentifiers(scope: nodeScope = document): void {
         }
       });
     else
-      scope.querySelectorAll("*").forEach(el => {
+      scope.querySelectorAll("*").forEach((el) => {
         if (el.id !== "") {
           if (/\s/g.test(el.id)) el.id = normalizeSpacing(el.id);
           if (
@@ -2579,7 +2589,7 @@ export function adjustIdentifiers(scope: nodeScope = document): void {
           )
             el.id = `_${el.id}`;
         }
-        el.classList.forEach(classListed => {
+        el.classList.forEach((classListed) => {
           let fixedClass = classListed;
           if (
             /^[0-9]/g.test(fixedClass) ||
@@ -2611,7 +2621,7 @@ export function adjustIdentifiers(scope: nodeScope = document): void {
       });
   } catch (e) {
     console.error(
-      `Error executing adjustIdentifiers:\n${(e as Error).message}`
+      `Error executing adjustIdentifiers:\n${(e as Error).message}`,
     );
   }
 }
@@ -2622,7 +2632,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
       throw htmlElementNotFound(
         refEl,
         `Reference for Heading Element in adjustHeadings`,
-        ["HTMLHeadingElement"]
+        ["HTMLHeadingElement"],
       );
     const attributes: { [k: string]: string } = {};
     for (const attr of refEl.attributes)
@@ -2639,7 +2649,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
         currElement = currElement.parentElement;
       } else break;
     }
-    const lowestPrioHeadingNum = parentElements.find(parentEl => {
+    const lowestPrioHeadingNum = parentElements.find((parentEl) => {
       switch (parentEl.tagName) {
         case "H5":
           return "H5";
@@ -2662,7 +2672,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
           refEl.className && newHeadingh6.classList.add(refEl.className);
           refEl.parentElement!.replaceChild(
             Object.assign(newHeadingh6, headingProps),
-            refEl
+            refEl,
           );
           break;
         case "H4":
@@ -2670,7 +2680,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
           refEl.className && newHeadingh5.classList.add(refEl.className);
           refEl.parentElement!.replaceChild(
             Object.assign(newHeadingh5, headingProps),
-            refEl
+            refEl,
           );
           break;
         case "H3":
@@ -2678,7 +2688,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
           refEl.className && newHeadingh4.classList.add(refEl.className);
           refEl.parentElement!.replaceChild(
             Object.assign(newHeadingh4, headingProps),
-            refEl
+            refEl,
           );
           break;
         case "H2":
@@ -2686,7 +2696,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
           refEl.className && newHeadingh3.classList.add(refEl.className);
           refEl.parentElement!.replaceChild(
             Object.assign(newHeadingh3, headingProps),
-            refEl
+            refEl,
           );
           break;
         case "H1":
@@ -2694,7 +2704,7 @@ export function adjustHeadings(refEl: voidishHTMLEl): void {
           refEl.className && newHeadingh2.classList.add(refEl.className);
           refEl.parentElement!.replaceChild(
             Object.assign(newHeadingh2, headingProps),
-            refEl
+            refEl,
           );
           break;
         default:
@@ -2746,7 +2756,7 @@ export function watchLabels(): void {
       }
     } catch (e) {
       console.error(
-        `Error executing interval for watchLabels:\n${(e as Error).message}`
+        `Error executing interval for watchLabels:\n${(e as Error).message}`,
       );
     }
   }, 3000);
@@ -2764,15 +2774,15 @@ export function syncAriaStates(scope: nodeScope = document): void {
       throw new Error(`Error validating scope for syncAriaStates`);
     if (scope instanceof Document)
       console.warn(
-        `scope passed to syncAriaStates was the documentElement itself. Be sure this is intended.`
+        `scope passed to syncAriaStates was the documentElement itself. Be sure this is intended.`,
       );
     const els = scope.querySelectorAll("*");
     if (
       (Array.isArray(els) || els instanceof NodeList) &&
       els.length > 0 &&
-      Array.from(els).every(el => el instanceof Element)
+      Array.from(els).every((el) => el instanceof Element)
     ) {
-      els.forEach(el => {
+      els.forEach((el) => {
         if (el instanceof HTMLElement) {
           el.hidden && !el.focus
             ? (el.ariaHidden = "true")
@@ -2792,13 +2802,13 @@ export function syncAriaStates(scope: nodeScope = document): void {
           ) {
             if (el instanceof HTMLSelectElement) {
               if (el.querySelectorAll("option").length > 0) {
-                el.querySelectorAll("option").forEach(option => {
+                el.querySelectorAll("option").forEach((option) => {
                   option.selected
                     ? (option.ariaSelected = "true")
                     : (option.ariaSelected = "false");
                 });
                 el.addEventListener("change", () => {
-                  el.querySelectorAll("option").forEach(option => {
+                  el.querySelectorAll("option").forEach((option) => {
                     option.selected
                       ? (option.ariaSelected = "true")
                       : (option.ariaSelected = "false");
@@ -2878,11 +2888,13 @@ export function syncAriaStates(scope: nodeScope = document): void {
                   : (el.ariaDisabled = "false");
                 el.addEventListener("change", () => {
                   if (el.name) {
-                    el.form?.querySelectorAll<HTMLInputElement>(
-                      `input[type="radio"][name="${CSS.escape(el.name)}"]`
-                    ).forEach(sibling => {
-                      sibling.ariaChecked = String(sibling.checked);
-                    });
+                    el.form
+                      ?.querySelectorAll<HTMLInputElement>(
+                        `input[type="radio"][name="${CSS.escape(el.name)}"]`,
+                      )
+                      .forEach((sibling) => {
+                        sibling.ariaChecked = String(sibling.checked);
+                      });
                   } else el.ariaChecked = String(el.checked);
                   el.disabled
                     ? (el.ariaDisabled = "true")
@@ -2894,10 +2906,10 @@ export function syncAriaStates(scope: nodeScope = document): void {
                   el.type === "submit" ||
                   el.type === "reset")
               ) {
-                el.addEventListener("mousedown", click => {
+                el.addEventListener("mousedown", (click) => {
                   if (click.button === 0) el.ariaPressed = "true";
                 });
-                el.addEventListener("mouseup", release => {
+                el.addEventListener("mouseup", (release) => {
                   if (release.button === 0) el.ariaPressed = "false";
                 });
               }
@@ -2909,10 +2921,10 @@ export function syncAriaStates(scope: nodeScope = document): void {
             }
           }
           if (el instanceof HTMLButtonElement) {
-            el.addEventListener("mousedown", click => {
+            el.addEventListener("mousedown", (click) => {
               if (click.button === 0) el.ariaPressed = "true";
             });
-            el.addEventListener("mouseup", release => {
+            el.addEventListener("mouseup", (release) => {
               if (release.button === 0) el.ariaPressed = "false";
             });
             if (el.textContent?.match(/consultar/gi)) {
@@ -2941,7 +2953,7 @@ export function fixModalOpening(idf: string): void {
         `validation of dialog instance using identificator ${
           idf || "unidentified"
         }`,
-        ["HTMLDialogElement"]
+        ["HTMLDialogElement"],
       );
     dialog.show();
     dialog.close();

@@ -4,6 +4,7 @@ import { useAppDispatch } from "../config/reduxHooks";
 import { setProductMaxPrice } from "../config/store";
 import {
   applySizeFilter,
+  applySizePrices,
   buildSizePriceMap,
   maxPriceForSize,
   normalizeSize,
@@ -115,6 +116,7 @@ export default function ProductOptionsDlg({
       if (size) {
         activeSizeRef.current = size;
         applySizeFilter(dialog, size);
+        applySizePrices(dialog, sizePriceMap, size);
         dialog.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(
           radio => {
             radio.checked = radio === ev.target;
@@ -310,6 +312,7 @@ export default function ProductOptionsDlg({
       setTimeout(() => {
         if (optionsRef.current)
           applySizeFilter(optionsRef.current, activeSizeRef.current);
+          applySizePrices(optionsRef.current!, sizePriceMap, activeSizeRef.current);
       }, 600);
     } else
       elementNotFound(
@@ -481,7 +484,7 @@ export default function ProductOptionsDlg({
         if (/bolo/gi.test(optionsRef.current.id)) {
           if (/caseiro/gi.test(optionsRef.current.id))
             optionTextRef = "bolo-caseiro";
-          else if (/festa/gi.test(optionsRef.current.id))
+          else if (/(festa|festivo|festivos|afetivo|afetivos)/gi.test(optionsRef.current.id))
             optionTextRef = "bolo-de-festa";
           else if (/pote/gi.test(optionsRef.current.id))
             optionTextRef = "bolo-de-pote";
@@ -542,6 +545,7 @@ export default function ProductOptionsDlg({
                   radio.setAttribute("aria-checked", String(radio.checked))
                 );
               applySizeFilter(optionsRef.current, size);
+              applySizePrices(optionsRef.current!, sizePriceMap, size);
             }
           }, 300);
         }

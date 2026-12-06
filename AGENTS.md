@@ -7,17 +7,17 @@
 
 ## Quick Facts
 
-| Field | Value |
-|---|---|
-| Project | Ana Doces — Interactive Digital Menu |
-| Stack | React 19, TypeScript 5.9, Vite 8, react-router-dom 7 |
-| Test | Jest 30 (babel-jest com Babel 7), @testing-library/react 16, @testing-library/user-event 14 |
-| State | Redux Toolkit + react-redux (`systemConfig`, `app`, `roots` slices) |
-| Lint | ESLint 9 (flat config), typescript-eslint 8 |
-| Node | 22 (`.nvmrc`, Netlify, Docker, CI) |
-| Deploy | Netlify (`dist/` output) |
-| License | GNU/GPL v3 |
-| Author | Aron Barbosa de Oliveira |
+| Field   | Value                                                                                       |
+| ------- | ------------------------------------------------------------------------------------------- |
+| Project | Ana Doces — Interactive Digital Menu                                                        |
+| Stack   | React 19, TypeScript 5.9, Vite 8, react-router-dom 7                                        |
+| Test    | Jest 30 (babel-jest com Babel 7), @testing-library/react 16, @testing-library/user-event 14 |
+| State   | Redux Toolkit + react-redux (`systemConfig`, `app`, `roots` slices)                         |
+| Lint    | ESLint 9 (flat config), typescript-eslint 8                                                 |
+| Node    | 22 (`.nvmrc`, Netlify, Docker, CI)                                                          |
+| Deploy  | Netlify (`dist/` output)                                                                    |
+| License | GNU/GPL v3                                                                                  |
+| Author  | Aron Barbosa de Oliveira                                                                    |
 
 ## Commands
 
@@ -82,7 +82,7 @@ never nested inside it:
 
 This sibling placement is **load-bearing**, not stylistic: `ProductOptionGrid`
 (`src/productOptions/ProductOptionGrid.tsx:55`) — rendered inside `ProductOptionsDlg`'s
-dialog — has to relate each option row back to its *product*, and it does so purely by
+dialog — has to relate each option row back to its _product_, and it does so purely by
 DOM adjacency, not by prop-drilling an id:
 
 ```ts
@@ -91,7 +91,7 @@ if (!(productLi instanceof HTMLLIElement))
   productLi = document.querySelector(`[id*="${...}"]`); // id-substring fallback
 ```
 
-If `ProductOptionsDlg` were ever rendered *inside* the `<li>` instead of next to it,
+If `ProductOptionsDlg` were ever rendered _inside_ the `<li>` instead of next to it,
 `closest("dialog")?.previousElementSibling` would resolve to the wrong element (or
 `null`), silently breaking option-price/name derivation that reads the product's price
 and name off `productLi`. The id-substring `querySelector` fallback exists for exactly
@@ -111,7 +111,7 @@ for a "deep-linked" product:
 - The `<li>` id (`div-<name>__<id>`) is normalized (strip `div-`/`®`/`-—-conjunto`,
   lowercase) and compared against the URL slice via `RegExp.test`.
 - When a match is found: `matchedItem.scrollIntoView()`, then `matchedItem.click()` —
-  this is the *only* code path that opens a query-param-driven modal; there's no
+  this is the _only_ code path that opens a query-param-driven modal; there's no
   separate "render this product's dialog because the URL says so" branch anywhere else.
 - No match (and the URL isn't just `/`): logs a warning and resets the URL to `basePath`
   via `history.pushState`, so a stale/invalid slug doesn't leave the page stuck on a dead
@@ -164,32 +164,32 @@ For components that are mounted/unmounted frequently. Every stylesheet — globa
 and module — lives in `src/styles/`; components import them from there
 (e.g. `import styles from "../styles/Header.module.scss"`).
 
-| Component | Module File |
-|---|---|
-| `Header.tsx` | `Header.module.scss` |
+| Component               | Module File                     |
+| ----------------------- | ------------------------------- |
+| `Header.tsx`            | `Header.module.scss`            |
 | `ProductOptionsDlg.tsx` | `ProductOptionsDlg.module.scss` |
 | `ProductOptionGrid.tsx` | `ProductOptionGrid.module.scss` |
-| `InfosModal.tsx` | `InfosModal.module.scss` |
-| `MaintenanceModal.tsx` | `MaintenanceModal.module.scss` |
-| `SearchBar.tsx` | `SearchBar.module.scss` |
-| `MaintenanceBar.tsx` | `MaintenanceBar.module.scss` |
-| `ProductGrid.tsx` | `ProductGrid.module.scss` |
-| `OrderRow.tsx` | `OrderRow.module.scss` |
-| `SuboptionsCont.tsx` | `SuboptionsCont.module.scss` |
+| `InfosModal.tsx`        | `InfosModal.module.scss`        |
+| `MaintenanceModal.tsx`  | `MaintenanceModal.module.scss`  |
+| `SearchBar.tsx`         | `SearchBar.module.scss`         |
+| `MaintenanceBar.tsx`    | `MaintenanceBar.module.scss`    |
+| `ProductGrid.tsx`       | `ProductGrid.module.scss`       |
+| `OrderRow.tsx`          | `OrderRow.module.scss`          |
+| `SuboptionsCont.tsx`    | `SuboptionsCont.module.scss`    |
 
 ### Breakpoint Tokens
 
 Consolidated from all CSS files — use these in `_variables.scss`:
 
-| Token | Value | Usage |
-|---|---|---|
-| `$bp-mobile-sm` | `460px` | Small mobile |
-| `$bp-mobile` | `600px` | Mobile |
-| `$bp-tablet` | `750px` | Tablet |
-| `$bp-desktop-sm` | `900px` | Small desktop |
-| `$bp-desktop` | `1020px` | Desktop |
+| Token            | Value    | Usage         |
+| ---------------- | -------- | ------------- |
+| `$bp-mobile-sm`  | `460px`  | Small mobile  |
+| `$bp-mobile`     | `600px`  | Mobile        |
+| `$bp-tablet`     | `750px`  | Tablet        |
+| `$bp-desktop-sm` | `900px`  | Small desktop |
+| `$bp-desktop`    | `1020px` | Desktop       |
 | `$bp-desktop-lg` | `1250px` | Large desktop |
-| `$bp-wide` | `1420px` | Wide screens |
+| `$bp-wide`       | `1420px` | Wide screens  |
 
 ### Pointer Query
 
@@ -227,17 +227,18 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Accessibility audit**: COMPLETE — critical + important fixes applied.
 - **SEO**: COMPLETE — meta tags, JSON-LD, semantic HTML.
 - **Task B (Maintenance)**: COMPLETE — useMaintenanceMode hook, MaintenanceModal, MaintenanceBar.
-- **Test suites**: ALL 46 suites passing (254/254 tests) after Claude agent's fixes.
+- **Test suites**: ALL 46 suites passing (257/257 tests) after Claude agent's fixes.
 - **Dependency hygiene (2026-11-29)**: `npm audit` clean (0 vulnerabilities) via scoped `glob`/`minimatch` overrides; Babel aligned to 7.x for Jest 30 compatibility.
 - **Maintenance feature flag (2026-11-29)**: `maintenance_mode=0|1` in root `.env` (currently `0`); read by `src/config/maintenance.ts`, stored in Redux `systemConfig.maintenanceMode`, and enforced by self-gating renders in `MaintenanceModal`/`MaintenanceBar`.
 - **Global state lifted to Redux (2026-11-29)**: former module globals in `src/index.tsx` (`mainItems`, `pathInfo`, root handles) and the `AppContext` roots registry now live in the `app` and `roots` slices; `basePath` stays a static config constant. `AppProvider` and `ProductsProvider` self-wrap with `<Provider>` because they are mounted into separate React roots.
 - **React 19 pass (2026-11-29)**: context value memoized; `MaintenanceBar` lazy-loaded; `SearchBar` uses `useTransition` with an opaque pending spinner and is memoized; `ProductsProvider` memoizes `subOptionsGroup` and the rendered list so `memo(ProductGrid)` works; `ProductOptionGrid` gets a stable `root` element; static `ErrorBoundary` fallbacks are module-scope components; static info sections are memoized. Playwright core-flow suite added (`e2e/core.spec.ts`), pinned to port 5174 because 5173 may host another app.
 - **Single catalog source (2026-11-29)**: Playwright confirmed `AnaDocesApp`'s catalog is the one rendered, so its data moved to `src/data/productCatalog.ts` as a `ProductCatalog`-typed constant consumed via `useMemo`. The redundant `index.tsx` fallback catalog/boot branch and `HomeFallback` were removed. `priceRange()` derives a card's min–max from fully priced sub-items at render time; partially priced items keep their seed range. Optional footnotes render as `<small><i>…</i></small>`. Retired products (and retired sub-options via `DEPRECATED_SUBOPTIONS`) live in `src/data/deprecatedProducts.ts` — never delete them from source. Social/OG cards use the Brownie Recheado image.
-- **Pricing update (2026-12-02)**: Bolo Caseiro variations gained +5 (Banana/Café treated as 0 → R$ 5, Maçã Fit +10 → R$ 10; Red Velvet is now a single option at R$ 80,00, R$ 88,00 with the Grande size); Bolo de Festa flavors were split into Pequeno/Médio/Grande options with the supplied prices; new `Bolo de Ferrero Rocher®` (150/200/250).
-- **Size Map (2026-12-05)**: `Bolos caseiros ou afetivos` options are driven by a memoized flavor→size→price `Map` from `src/productOptions/sizePrices.ts`; radio events only switch the active size and filter rows (no legacy price rewrites). URL `&Op-` values are decoded, and radio `aria-checked` stays unique.
+- **Pricing update (2026-12-02)**: Bolo caseiro ou afetivo variations gained +5 (Banana/Café treated as 0 → R$ 5, Maçã Fit +10 → R$ 10; Red Velvet is now a single option at R$ 80,00, R$ 88,00 with the Grande size); Bolo de Festa flavors were split into Pequeno/Médio/Grande options with the supplied prices; new `Bolo de Ferrero Rocher®` (150/200/250).
+- **Size price updates (2026-12-05)**: `applySizePrices` now updates every displayed price from the memoized Map on each radio change, and generic (non-size-prefixed) options receive the +10% Grande uplift. `Bolos caseiros e afetivos` is the current cake heading; `baseValues` lookups are lowercased and aliased for old names.
+- **Size Map (2026-12-05)**: `Bolos festivos` options are driven by a memoized flavor→size→price `Map` from `src/productOptions/sizePrices.ts`; radio events only switch the active size and filter rows (no legacy price rewrites). URL `&Op-` values are decoded, and radio `aria-checked` stays unique.
 - **Reachable max (2026-12-05)**: when an options modal opens, `ProductOptionsDlg` derives the maximum reachable price (option prices + 10% Grande variation) and persists it in `app.productMaxPrices`; real radio `change` events can only raise it. `ProductGrid` displays that persisted max. Headed Playwright MCP confirmed Red Velvet Grande `R$ 88,00` and the card `R$ 40,00 – 88,00` with no console errors.
-- **Card price rule (2026-12-05)**: `priceRange()` takes the max across all sub-items and applies `grandeMultiplier` (1.1 for Bolo Caseiro) so the card shows the largest reachable price (e.g. R$ 40,00 – 88,00), not just declared seed bounds.
-- **Image offsets / cake fix (2026-12-03)**: mini cookie/brownie cards carry `imagePosition` (`-0.25rem 0` for frasco, `-0.5rem 0` for saquinho) applied with `object-fit: cover`. `Bolo de Ferrero Rocher®` is now a flavor of `Bolos caseiros ou afetivos` (Pequeno/Médio/Grande); the standalone product was deprecated, not deleted.
+- **Card price rule (2026-12-05)**: `priceRange()` takes the max across all sub-items and applies `grandeMultiplier` (1.1 for Bolo caseiro ou afetivo) so the card shows the largest reachable price (e.g. R$ 40,00 – 88,00), not just declared seed bounds.
+- **Image offsets / cake fix (2026-12-03)**: mini cookie/brownie cards carry `imagePosition` (`-0.25rem 0` for frasco, `-0.5rem 0` for saquinho) applied with `object-fit: cover`. `Bolo de Ferrero Rocher®` is now a flavor of `Bolos festivos` (Pequeno/Médio/Grande); the standalone product was deprecated, not deleted.
 - **Mini partition (2026-12-02)**: `Mini Cookies`/`Mini Brownies` now come in `(Frasco Personalizado)` and `(Saquinho)` variants (4 products) using `cookie-bag.png`, `cookie-jar.png`, `brownie-bag.png`, `brownie-jar.png`; the two former mini products were deprecated, not deleted.
 - **Catalog polish (2026-11-30)**: `ProductSeed` has an optional `sortKey` so the brownie tray sits with the other brownies; a second delivery/production tip row sits under the logo; each `ProductGrid` keeps a local `isUnavailable` state (synced from the optional prop) that shows a top-right "Indisponível no momento" badge and dims its image — inert until a future source of truth drives it.
 - **CI/CD**: GitHub Actions workflow + push rule added. Ready for pipeline test.

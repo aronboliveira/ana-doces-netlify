@@ -52,6 +52,39 @@ export function applySizeFilter(dialog: HTMLElement, size: SizeKey): void {
   });
 }
 
+/** Rewrites each size-prefixed row's displayed price from the memoized Map for
+ * the active size. Generic rows keep their own catalog price. */
+export function applySizePrices(
+  dialog: HTMLElement,
+  map: ReadonlyMap<string, ReadonlyMap<SizeKey, number>>,
+  size: SizeKey
+): void {
+  const format = (value: number) =>
+    new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+      maximumFractionDigits: 2,
+    }).format(value);
+  dialog.querySelectorAll<HTMLElement>(".menuOpMenu .opLi").forEach(row => {
+    const name = row.querySelector(".opSpanName")?.textContent?.trim() ?? "";
+    const rowSize = SIZES.find(key => SIZE_PREFIX[key].test(name));
+    if (!rowSize) {
+      // Generic options (no size prefix) only change on Grande: +10%.
+      if (size !== "grande") return;
+      const priceEl = row.querySelector<HTMLElement>(".opSpanPrice");
+      if (!priceEl) return;
+      const base = parsePrice(priceEl.dataset.basePrice ?? priceEl.innerText);
+      if (Number.isFinite(base)) priceEl.innerText = format(base * 1.1);
+      return;
+    }
+    const flavor = name.replace(SIZE_PREFIX[rowSize], "").trim();
+    const price = map.get(flavor)?.get(size);
+    if (price === undefined) return;
+    const priceEl = row.querySelector<HTMLElement>(".opSpanPrice");
+    if (priceEl) priceEl.innerText = format(price);
+  });
+}
+
 /** Largest catalog price reachable for a given size, including generic rows. */
 export function maxPriceForSize(
   map: ReadonlyMap<string, ReadonlyMap<SizeKey, number>>,
@@ -64,7 +97,8 @@ export function maxPriceForSize(
     const rowSize = SIZES.find(key => SIZE_PREFIX[key].test(name));
     if (rowSize && rowSize !== size) continue;
     const price = parsePrice(option?.price ?? "");
-    if (Number.isFinite(price)) values.push(price);
+    if (!Number.isFinite(price)) continue;
+    values.push(!rowSize && size === "grande" ? price * 1.1 : price);
   }
   for (const bySize of map.values()) {
     const price = bySize.get(size);
