@@ -29,6 +29,14 @@ describe("size price map", () => {
     expect(maxPriceForSize(map, options, "grande")).toBe(250);
   });
 
+  test("reuses a deeply frozen table per session", () => {
+    const first = buildSizePriceMap(options);
+    const second = buildSizePriceMap(options);
+    expect(second).toBe(first);
+    expect(Object.isFrozen(first)).toBe(true);
+    expect(Object.isFrozen(first.get("Bolo X"))).toBe(true);
+  });
+
   test("filters rows to the active size, keeping generic ones", () => {
     const dialog = document.createElement("dialog");
     dialog.innerHTML = `

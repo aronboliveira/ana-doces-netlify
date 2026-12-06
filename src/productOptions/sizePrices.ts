@@ -25,10 +25,29 @@ export function normalizeSize(value: string): SizeKey | undefined {
 export const parsePrice = (raw: string): number =>
   Number.parseFloat(raw.replace(/[^\d,]/g, "").replace(",", "."));
 
-/** Flavor → size → catalog price, built once from the options prop. */
+/** Deep-freezes the map and every nested size map. */
+function deepFreeze<T>(value: T): Readonly<T> {
+  if (value instanceof Map)
+    value.forEach(entry => {
+      if (entry instanceof Map) deepFreeze(entry);
+    });
+  return Object.freeze(value);
+}
+
+/** One frozen price table per options array, reused for the whole session. */
+const sessionPriceTables = new WeakMap<
+  ReadonlyArray<ProductOption | undefined>,
+  ReadonlyMap<string, ReadonlyMap<SizeKey, number>>
+>();
+
+/** Flavor → size → catalog price. Frozen, and computed only once per session
+ * for each options array identity (instead of rebuilt on every render). */
 export function buildSizePriceMap(
   options: ReadonlyArray<ProductOption | undefined>
-): Map<string, Map<SizeKey, number>> {
+): ReadonlyMap<string, ReadonlyMap<SizeKey, number>> {
+  const cached = sessionPriceTables.get(options);
+  if (cached) return cached;
+
   const map = new Map<string, Map<SizeKey, number>>();
   for (const option of options ?? []) {
     const name = option?.opName ?? "";
@@ -39,7 +58,9 @@ export function buildSizePriceMap(
     if (!map.has(flavor)) map.set(flavor, new Map());
     if (size) map.get(flavor)!.set(size, price);
   }
-  return map;
+  const frozen = deepFreeze(map);
+  sessionPriceTables.set(options, frozen);
+  return frozen;
 }
 
 /** Hides size-specific rows that don't match the active radio; generic rows
