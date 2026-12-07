@@ -822,7 +822,7 @@ table.table {
   .menuOpMainDiv {
     justify-content: space-between;
 
-    &:first-child(:not(.opGroup)) {
+    &:first-child:not(.opGroup) {
       padding-bottom: 2.5vh;
 
       .menuOpH {
