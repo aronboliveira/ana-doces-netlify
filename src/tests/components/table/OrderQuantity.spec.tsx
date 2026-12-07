@@ -35,12 +35,12 @@ describe("OrderQuantity Component", () => {
   });
 
   test("renders without crashing", () => {
-    render(<OrderQuantity {...defaultProps} />);
+    render(<table><tbody><OrderQuantity {...defaultProps} /></tbody></table>);
     expect(screen.getByText("2")).toBeInTheDocument();
   });
 
   test("validates quantity in useEffect", () => {
-    render(<OrderQuantity {...defaultProps} />);
+    render(<table><tbody><OrderQuantity {...defaultProps} /></tbody></table>);
     const output = screen.getByText("2");
     expect(output).toBeInTheDocument();
   });
@@ -67,7 +67,7 @@ describe("OrderQuantity Component", () => {
         return callCount === 2 ? undefined : originalUseRef(...args);
       });
 
-    render(<OrderQuantity {...defaultProps} />);
+    render(<table><tbody><OrderQuantity {...defaultProps} /></tbody></table>);
 
     expect(consoleErrorSpy).toHaveBeenCalled();
     consoleErrorSpy.mockRestore();

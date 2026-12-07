@@ -590,14 +590,14 @@ describe("attemptRender", () => {
     container.innerHTML = '<div class="spinner"></div>';
     let rendered = false;
     act(() => {
-      rendered = attemptRender(root, container, <div>Content</div>);
+      rendered = attemptRender(root, container, <div key="content">Content</div>);
     });
     expect(rendered).toBe(true);
     expect(container.textContent).toBe("Content");
   });
   test("should not render when parent already has content", () => {
     container.innerHTML = "<div>Existing Content</div>";
-    expect(attemptRender(root, container, <div>New Content</div>)).toBe(false);
+    expect(attemptRender(root, container, <div key="new-content">New Content</div>)).toBe(false);
     expect(container.textContent).toBe("Existing Content");
   });
 });

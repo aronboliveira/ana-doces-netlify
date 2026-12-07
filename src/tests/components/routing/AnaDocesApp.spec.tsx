@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import AnaDocesApp from "src/routing/AnaDocesApp";
 import { AppContext } from "src/routing/AppProvider";
 import { MemoryRouter, useNavigate, useSearchParams } from "react-router-dom";
@@ -42,6 +42,18 @@ describe("AnaDocesApp Component", () => {
     setRoot: setRootMock,
   };
 
+  const renderApp = async () => {
+    await act(async () => {
+      render(
+        <AppContext.Provider value={contextValue}>
+          <MemoryRouter>
+            <AnaDocesApp />
+          </MemoryRouter>
+        </AppContext.Provider>
+      );
+    });
+  };
+
   beforeEach(() => {
     jest.clearAllMocks();
     // clearAllMocks() only resets call history, not a mock's
@@ -64,25 +76,13 @@ describe("AnaDocesApp Component", () => {
       .forEach(el => el.remove());
   });
 
-  test("renders without crashing", () => {
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+  test("renders without crashing", async () => {
+    await renderApp();
     expect(screen.getByText("Carregando aplicativo...")).toBeInTheDocument();
   });
 
   test("initializes roots and calls setRoot", async () => {
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+    await renderApp();
 
     await waitFor(() => {
       expect(setRootMock).toHaveBeenCalled();
@@ -97,13 +97,7 @@ describe("AnaDocesApp Component", () => {
       throw new Error("Test Error");
     });
 
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+    await renderApp();
 
     await waitFor(() => {
       expect(consoleErrorSpy).toHaveBeenCalled();
@@ -126,13 +120,7 @@ describe("AnaDocesApp Component", () => {
       return Promise.resolve();
     });
 
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+    await renderApp();
 
     await waitFor(() => {
       expect(screen.getByText("Home")).toBeInTheDocument();
@@ -157,13 +145,7 @@ describe("AnaDocesApp Component", () => {
       `<div id="productsRoot"></div><div id="rootTab"></div><div id="divBtns"></div>`
     );
 
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+    await renderApp();
 
     await waitFor(
       () => {
@@ -181,27 +163,17 @@ describe("AnaDocesApp Component", () => {
     // render, no useState mocking needed.
     const adjustIdentifiersMock = handlersCmn.adjustIdentifiers as jest.Mock;
 
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+    await renderApp();
 
     await waitFor(() => {
       expect(adjustIdentifiersMock).toHaveBeenCalled();
     });
   });
 
-  test("renders Spinner when loading", () => {
-    render(
-      <AppContext.Provider value={contextValue}>
-        <MemoryRouter>
-          <AnaDocesApp />
-        </MemoryRouter>
-      </AppContext.Provider>
-    );
+  test("renders Spinner when loading", async () => {
+    // Keep setRoot unresolved so `rooted` is never set and the Spinner stays.
+    (contextValue.setRoot as jest.Mock).mockImplementation(() => undefined);
+    await renderApp();
     expect(screen.getByText("Carregando aplicativo...")).toBeInTheDocument();
   });
 });

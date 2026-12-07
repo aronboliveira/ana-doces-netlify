@@ -13,12 +13,12 @@ describe("OrderTitle Component", () => {
   });
 
   test("renders without crashing", () => {
-    render(<OrderTitle {...defaultProps} />);
+    render(<table><tbody><OrderTitle {...defaultProps} /></tbody></table>);
     expect(screen.getByText("Test Product")).toBeInTheDocument();
   });
 
   test("sets correct IDs and classes", () => {
-    render(<OrderTitle {...defaultProps} />);
+    render(<table><tbody><OrderTitle {...defaultProps} /></tbody></table>);
     const td = screen.getByText("Test Product").closest("td");
     expect(td).toHaveAttribute("id", "titleCel_1");
     expect(td).toHaveClass("celName");

@@ -38,8 +38,12 @@ describe("GenericErrorComponent", () => {
     // (can't be spied or replaced); jsdom's own implementation just logs
     // "not implemented" for navigation rather than throwing, so the
     // reachable, assertable outcome is the retry counter incrementing.
+    // jsdom's location.reload only logs "not implemented"; silence that
+    // environment-only noise while asserting the retry counter.
+    const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation();
     render(<GenericErrorComponent message="Erro" />);
     act(() => jest.advanceTimersByTime(8000));
     expect(sessionStorage.getItem("retryAcc")).toBe("1");
+    consoleErrorSpy.mockRestore();
   });
 });

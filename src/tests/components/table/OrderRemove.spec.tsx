@@ -53,7 +53,7 @@ describe("OrderRemove Component", () => {
   });
 
   test("renders without crashing", () => {
-    render(<OrderRemove {...defaultProps} />);
+    render(<table><tbody><OrderRemove {...defaultProps} /></tbody></table>);
     expect(screen.getByRole("button")).toBeInTheDocument();
   });
 
@@ -65,7 +65,7 @@ describe("OrderRemove Component", () => {
     // #total element, so the reachable, real signal that the handler
     // actually ran is its own graceful-failure console.error.
     const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation();
-    render(<OrderRemove {...defaultProps} />);
+    render(<table><tbody><OrderRemove {...defaultProps} /></tbody></table>);
     const button = screen.getByRole("button");
 
     fireEvent.click(button);
