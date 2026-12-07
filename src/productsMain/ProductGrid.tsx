@@ -193,6 +193,7 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
             root={props.options?.at(0)?.root ?? undefined}
             options={dialogOptions}
             productId={String(props.id)}
+            productName={props.name}
             subOptions={props.subOptions}
           />
         </Suspense>

@@ -54,6 +54,7 @@ export interface ProductsProviderProps extends SearchBarProps {
 }
 
 export interface ProductOptionsProps {
+  productName?: string;
   opName: string;
   price: string;
   desc: string;
@@ -82,6 +83,7 @@ export interface ProductOptionsDlgProps
   shouldShowOptions?: boolean;
   setOptions?: (value: A) => void;
   productId?: string;
+  productName?: string;
   root?: Root | nullishEl;
 }
 

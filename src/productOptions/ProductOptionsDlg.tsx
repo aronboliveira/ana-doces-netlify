@@ -2,14 +2,11 @@ import { ProductOptionsDlgProps } from "../declarations/interfaces";
 import { useRef, useEffect, useMemo } from "react";
 import { useAppDispatch } from "../config/reduxHooks";
 import { setProductMaxPrice } from "../config/store";
+import { applySizeFilter, normalizeSize, type SizeKey } from "./sizePrices";
 import {
-  applySizeFilter,
-  applySizePrices,
-  buildSizePriceMap,
-  maxPriceForSize,
-  normalizeSize,
-  type SizeKey,
-} from "./sizePrices";
+  applyTablePrices,
+  maxPriceFor,
+} from "../data/priceTable";
 import { Root, createRoot } from "react-dom/client";
 import {
   nullishDlg,
@@ -55,6 +52,7 @@ export default function ProductOptionsDlg({
   root = null,
   setOptions = undefined,
   productId,
+  productName,
 }: ProductOptionsDlgProps): JSX.Element {
   const fallbackDialog = useMemo(
     () => (
@@ -79,7 +77,6 @@ export default function ProductOptionsDlg({
   }
   const dispatch = useAppDispatch();
   const optionsRef = useRef<nullishDlg>(null);
-  const sizePriceMap = useMemo(() => buildSizePriceMap(options), [options]);
   const sizeFromUrl = (): SizeKey | undefined => {
     const marker = location.href.indexOf("&Op-");
     if (marker < 0) return undefined;
@@ -116,14 +113,16 @@ export default function ProductOptionsDlg({
       if (size) {
         activeSizeRef.current = size;
         applySizeFilter(dialog, size);
-        applySizePrices(dialog, sizePriceMap, size);
+        applyTablePrices(dialog, size);
         dialog.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(
           radio => {
             radio.checked = radio === ev.target;
             radio.setAttribute("aria-checked", String(radio.checked));
           }
         );
-        const reached = maxPriceForSize(sizePriceMap, options, size);
+        const reached = productName
+          ? maxPriceFor(productName, options, size)
+          : 0;
         if (reached > 0)
           dispatch(setProductMaxPrice({ id: productId, value: reached }));
         return;
@@ -138,7 +137,7 @@ export default function ProductOptionsDlg({
     };
     dialog.addEventListener("change", handleChange);
     return () => dialog.removeEventListener("change", handleChange);
-  }, [productId, options, dispatch, sizePriceMap]);
+  }, [productId, productName, options, dispatch]);
 
   const menuRef = useRef<nullishMenu>(null);
   useEffect(() => {
@@ -201,6 +200,7 @@ export default function ProductOptionsDlg({
                         altRoot={root}
                         altJsx={
                           <ProductOptionGrid
+                            productName={productName}
                             opName={option.opName}
                             desc={option.desc}
                             price={option.price}
@@ -213,6 +213,7 @@ export default function ProductOptionsDlg({
                   >
                     <SearchBar />
                     <ProductOptionGrid
+                      productName={productName}
                       key={`grid_${option.__id}`}
                       opName={option.opName}
                       price={option.price}
@@ -234,6 +235,7 @@ export default function ProductOptionsDlg({
                         altRoot={root}
                         altJsx={
                           <ProductOptionGrid
+                            productName={productName}
                             opName={option.opName}
                             desc={option.desc}
                             price={option.price}
@@ -245,6 +247,7 @@ export default function ProductOptionsDlg({
                     )}
                   >
                     <ProductOptionGrid
+                      productName={productName}
                       key={`grid_${option.__id}`}
                       opName={option.opName}
                       price={option.price}
@@ -310,9 +313,11 @@ export default function ProductOptionsDlg({
       const menuRoot = createRoot(menuRef.current!);
       renderOptions(options, optionsRef.current, menuRoot);
       setTimeout(() => {
-        if (optionsRef.current)
-          applySizeFilter(optionsRef.current, activeSizeRef.current);
-          applySizePrices(optionsRef.current!, sizePriceMap, activeSizeRef.current);
+        const dialog = optionsRef.current;
+        if (dialog) {
+          applySizeFilter(dialog, activeSizeRef.current);
+          applyTablePrices(dialog, activeSizeRef.current);
+        }
       }, 600);
     } else
       elementNotFound(
@@ -545,7 +550,7 @@ export default function ProductOptionsDlg({
                   radio.setAttribute("aria-checked", String(radio.checked))
                 );
               applySizeFilter(optionsRef.current, size);
-              applySizePrices(optionsRef.current!, sizePriceMap, size);
+              applyTablePrices(optionsRef.current, size);
             }
           }, 300);
         }

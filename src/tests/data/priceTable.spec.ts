@@ -1,0 +1,51 @@
+import {
+  applyTablePrices,
+  maxPriceFor,
+  PRICE_TABLE,
+  priceFor,
+} from "src/data/priceTable";
+
+describe("frozen nested price table", () => {
+  test("is recursively immutable", () => {
+    expect(Object.isFrozen(PRICE_TABLE)).toBe(true);
+    expect(Object.isFrozen(PRICE_TABLE["Bolos festivos"])).toBe(true);
+  });
+
+  test("stores plain prices and nested size records", () => {
+    expect(priceFor("Cookie Recheado", "Ferrero Rocher®")).toBe("15,00");
+    expect(
+      priceFor(
+        "Bolos festivos",
+        "Chocolate com Brigadeiro e Kit Kat®",
+        "grande"
+      )
+    ).toBe("250,00");
+    expect(
+      priceFor("Bolos caseiros e afetivos", "Banana", "grande")
+    ).toBe("55,00");
+  });
+
+  test("applies prices from DOM attributes", () => {
+    const dialog = document.createElement("dialog");
+    dialog.innerHTML = `
+      <nav class="menuOpMenu">
+        <li class="opLi" data-product-name="Bolos festivos" data-option-name="Chocolate com Brigadeiro e Kit Kat®">
+          <span class="opSpanPrice">old</span>
+        </li>
+      </nav>`;
+    document.body.appendChild(dialog);
+    applyTablePrices(dialog, "médio");
+    expect(dialog.querySelector(".opSpanPrice")?.innerText).toBe("R$ 200,00");
+    document.body.removeChild(dialog);
+  });
+
+  test("derives the largest reachable price for a size", () => {
+    expect(
+      maxPriceFor(
+        "Bolos festivos",
+        [{ opName: "Chocolate com Brigadeiro e Kit Kat®", price: "150,00" }],
+        "grande"
+      )
+    ).toBe(250);
+  });
+});
