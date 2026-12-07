@@ -1,7 +1,7 @@
 import {
   ORIGINAL_CATALOG,
   originalPriceOf,
-} from "src/data/originalCatalog";
+} from "../../../.deprecated/originalCatalog";
 import {
   ANA_DOCES_CATALOG,
   buildMenuProducts,

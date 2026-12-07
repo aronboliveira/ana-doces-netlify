@@ -1,6 +1,6 @@
-import { Product } from "../declarations/classes";
-import type { ProductCatalog } from "../declarations/interfaces";
-import { ASSET_PATHS } from "../config/assetPaths";
+import { Product } from "../src/declarations/classes";
+import type { ProductCatalog } from "../src/declarations/interfaces";
+import { ASSET_PATHS } from "../src/config/assetPaths";
 
 /** Products retired from the live menu. Kept here for easy recovery. */
 export const DEPRECATED_PRODUCTS: ProductCatalog = [

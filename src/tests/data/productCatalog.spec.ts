@@ -6,7 +6,7 @@ import {
 import {
   DEPRECATED_PRODUCTS,
   DEPRECATED_SUBOPTIONS,
-} from "src/data/deprecatedProducts";
+} from "../../../.deprecated/deprecatedProducts";
 import { ASSET_PATHS } from "src/config/assetPaths";
 
 const products = buildMenuProducts(ANA_DOCES_CATALOG);

@@ -1,6 +1,6 @@
-import { Product } from "../declarations/classes";
-import { ASSET_PATHS } from "../config/assetPaths";
-import type { ProductCatalog } from "../declarations/interfaces";
+import { Product } from "../src/declarations/classes";
+import { ASSET_PATHS } from "../src/config/assetPaths";
+import type { ProductCatalog } from "../src/declarations/interfaces";
 
 /** Catalog exactly as shipped in prodGeneratorNetlify-v1, before any of the
  * current pricing/retirement adjustments. Kept immutable for reference. */

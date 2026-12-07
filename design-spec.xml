@@ -107,7 +107,8 @@
       <folder name="src/interactives/" purpose="Header, SearchBar, MaintenanceBar" />
       <folder name="src/routing/" purpose="App shell, routing, Home page" />
       <folder name="src/declarations/" purpose="Types, interfaces, class definitions; all *.d.ts except jsx.d.ts and vite-env.d.ts" />
-      <folder name="src/data/" purpose="Typed active catalog, memoized price ranges, buildMenuProducts; retired products in deprecatedProducts.ts" />
+      <folder name="src/data/" purpose="Typed active catalog, memoized price ranges, buildMenuProducts" />
+      <folder name=".deprecated/" purpose="Archived original and retired catalogs; reference only" />
       <folder name="src/config/assetPaths.ts" purpose="Recursively frozen ASSET_PATHS Record + imgPath() helper; single source for /img/ URLs" />
       <folder name="src/handlersCmn.tsx" purpose="Shared handlers (large, ~3k lines)" />
       <folder name="src/tests/" purpose="Jest specs, mirrors src/ structure" />
