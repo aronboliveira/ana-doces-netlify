@@ -29,10 +29,9 @@ const SIZE_PREFIX: Record<SizeKey, RegExp> = {
   grande: /^grande\s*[—-]\s*/i,
 };
 
-/** Products whose plain options gain a +10% Grande size (no explicit size
- * options in the catalog). */
+/** Products whose options are toggled by Pequeno/Médio/Grande radios. */
 const hasGenericSizes = (product: string): boolean =>
-  /caseiro|afetiv/i.test(product) && !/festivo/i.test(product);
+  /caseiro|afetiv|festiv/i.test(product);
 
 /** Flavors marked "same absolute increment as pequeno" in
  * `.tmp/DEC-2026-NEW-PRICES.md` follow the default size rule instead of a

@@ -146,23 +146,23 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     Product.fabricOption([
       [
         "Frutas Vermelhas",
-        "25,00",
+        "35,00",
         "Um clássico conquistador! A combinação de frutas vermelhas é garantia de doçura equilibrada e paladar requintado.",
       ],
       [
         "Maracujá",
-        "",
+        "35,00",
         "O sabor intenso e suavemente ácido do Maracujá em uma geleia perfeita para acompanhar massas doces e pães.",
       ],
 
       [
         "Morango",
-        "",
+        "40,00",
         "Feita com frutos frescos e doces, a geleia de morango é um clássico e garantia de satisfação!",
       ],
       [
         "Pêssego",
-        "",
+        "45,00",
         "Delicado e ao mesmo tempo intenso com acento equilibrado, a geleia de pêssego é perfeita para todas as sobremesas!",
       ],
     ]),
@@ -430,27 +430,33 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
 ];
 
-/** Card price derived from sub-items when all of them are priced.
- * Called inside the useMemo that builds the menu, so it is memoized at render
- * time along with the catalog itself. Partially priced items keep their seed
- * price (e.g. "35,00 – 80,00"). */
+/** Card price mirrored from the option prices shown in the dialog.
+ * Options without their own price inherit the seed's floor, exactly as the
+ * dialog does, so both views agree. Called inside the useMemo that builds the
+ * menu, so the calculation is memoized at render time. */
 export function priceRange(seed: ProductSeed): string {
   const format = (value: number) =>
     value.toLocaleString("pt-BR", {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
-  const parse = (value: string) =>
-    Number.parseFloat(value.replace(/[^\d,]/g, "").replace(",", "."));
+  const parse = (value: string) => {
+    const match = value.match(/\d+(?:[.,]\d+)?/);
+    return match ? Number.parseFloat(match[0].replace(",", ".")) : NaN;
+  };
 
-  const values = seed[4].map((option) => parse(option.price));
-  if (!values.length || values.some((value) => !Number.isFinite(value)))
-    return seed[1];
+  const fallback = parse(seed[1]);
+  const values = seed[4]
+    .map(option => parse(option.price))
+    .map(value => (Number.isFinite(value) ? value : fallback))
+    .filter(Number.isFinite);
+  if (!values.length) return seed[1];
 
   const min = Math.min(...values);
   // The largest possible price includes state-driven size modifiers (e.g.
   // Grande adds 10%), so the card never understates the top option price.
-  const max = Math.max(...values) * (seed[8] ?? 1);
+  const hasSizeRadios = /caseiro|afetiv|festiv/i.test(seed[0]);
+  const max = Math.max(...values) * (seed[8] ?? (hasSizeRadios ? 1.1 : 1));
   return min === max ? format(min) : `${format(min)} – ${format(max)}`;
 }
 

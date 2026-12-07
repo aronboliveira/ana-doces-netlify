@@ -21,7 +21,7 @@ describe("live product catalog", () => {
   test("derives card ranges from fully priced sub-items", () => {
     expect(find(/cookie recheado/i)?.price).toBe("14,00 – 15,00");
     expect(find(/tabuleiro de brownie/i)?.price).toBe("95,00 – 120,00");
-    expect(find(/Bolos festivos/i)?.price).toBe("90,00 – 280,00");
+    expect(find(/Bolos festivos/i)?.price).toBe("90,00 – 308,00");
     expect(priceRange(ANA_DOCES_CATALOG[0])).toBe("95,00 – 120,00");
   });
 

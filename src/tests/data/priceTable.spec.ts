@@ -14,12 +14,33 @@ describe("frozen nested price table", () => {
   test("stores plain prices and nested size records", () => {
     expect(priceFor("Cookie Recheado", "Ferrero Rocher®")).toBe("15,00");
     expect(
+      priceFor("Geleias artesanais (Frutas da época)", "Frutas Vermelhas")
+    ).toBe("35,00");
+    expect(
+      priceFor("Geleias artesanais (Frutas da época)", "Pêssego")
+    ).toBe("45,00");
+    expect(
       priceFor(
         "Bolos festivos",
         "Chocolate com Brigadeiro e Kit Kat®",
         "grande"
       )
     ).toBe("250,00");
+    expect(
+      priceFor("Bolos festivos", "Branco com Chantili e Morango", "pequeno")
+    ).toBe("280,00");
+    expect(
+      priceFor("Bolos festivos", "Branco com Chantili e Morango", "médio")
+    ).toBe("294,00");
+    expect(
+      priceFor("Bolos festivos", "Branco com Chantili e Morango", "grande")
+    ).toBe("308,00");
+    expect(
+      priceFor("Bolos festivos", "Brigadeiro Granulado", "médio")
+    ).toBe("126,00");
+    expect(priceFor("Bolos festivos", "Ouro Branco®", "grande")).toBe(
+      "132,00"
+    );
     expect(
       priceFor("Bolos festivos", "Brigadeiro com Morango", "pequeno")
     ).toBe("90,00");
