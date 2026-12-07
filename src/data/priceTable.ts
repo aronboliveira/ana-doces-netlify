@@ -51,8 +51,11 @@ function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, Price
         if (!node[name] || typeof node[name] === "string") node[name] = {};
         (node[name] as Record<string, PriceLeaf>)[size] = format(value);
       } else if (hasGenericSizes(product)) {
+        // Generic options have no explicit size rows: derive each level from
+        // the base price, keeping Grande at the accepted +10%.
         node[name] = {
           pequeno: format(value),
+          médio: format(value * 1.05),
           grande: format(value * 1.1),
         };
       } else node[name] = format(value);
