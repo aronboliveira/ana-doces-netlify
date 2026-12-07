@@ -34,6 +34,29 @@ const SIZE_PREFIX: Record<SizeKey, RegExp> = {
 const hasGenericSizes = (product: string): boolean =>
   /caseiro|afetiv/i.test(product) && !/festivo/i.test(product);
 
+/** Flavors marked "same absolute increment as pequeno" in
+ * `.tmp/DEC-2026-NEW-PRICES.md` follow the default size rule instead of a
+ * fixed exception price. */
+const DEFAULT_INCREMENT_FLAVORS = new Set(["Brigadeiro com Morango"]);
+
+function applyDefaultIncrements(
+  table: Record<string, Record<string, PriceLeaf | Record<string, PriceLeaf>>>
+): void {
+  for (const node of Object.values(table)) {
+    for (const [flavor, value] of Object.entries(node)) {
+      if (!DEFAULT_INCREMENT_FLAVORS.has(flavor)) continue;
+      if (typeof value === "string") continue;
+      const base = Math.min(...Object.values(value).map(parsePrice));
+      if (!Number.isFinite(base)) continue;
+      node[flavor] = {
+        pequeno: format(base),
+        médio: format(base * 1.05),
+        grande: format(base * 1.1),
+      };
+    }
+  }
+}
+
 function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, PriceNode>> {
   const table: Record<string, Record<string, PriceLeaf | Record<string, PriceLeaf>>> = {};
   for (const seed of catalog) {
@@ -62,6 +85,7 @@ function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, Price
     }
     table[product] = node;
   }
+  applyDefaultIncrements(table);
   return deepFreeze(table);
 }
 

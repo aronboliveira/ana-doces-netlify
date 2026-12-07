@@ -260,6 +260,11 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
 
       [
+        "Pequeno — Brigadeiro com Morango",
+        "90,00",
+        "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
+      ],
+      [
         "Médio — Brigadeiro com Morango",
         "90,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",

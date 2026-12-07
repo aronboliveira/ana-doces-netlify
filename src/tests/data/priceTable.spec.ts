@@ -21,6 +21,15 @@ describe("frozen nested price table", () => {
       )
     ).toBe("250,00");
     expect(
+      priceFor("Bolos festivos", "Brigadeiro com Morango", "pequeno")
+    ).toBe("90,00");
+    expect(
+      priceFor("Bolos festivos", "Brigadeiro com Morango", "médio")
+    ).toBe("94,50");
+    expect(
+      priceFor("Bolos festivos", "Brigadeiro com Morango", "grande")
+    ).toBe("99,00");
+    expect(
       priceFor("Bolos caseiros e afetivos", "Banana", "pequeno")
     ).toBe("50,00");
     expect(
