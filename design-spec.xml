@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<design-spec project="Ana Doces Digital Menu" version="4.5" last-updated="2026-12-07">
+<design-spec project="Ana Doces Digital Menu" version="4.6" last-updated="2026-12-08">
 
   <branding>
     <palette name="Chocolate &amp; Gold">
@@ -142,7 +142,7 @@
       <command name="dev"     script="vite" description="Start Vite dev server" />
       <command name="build"   script="tsc --noEmit &amp;&amp; vite build" description="Type-check + production build" />
       <command name="test"    script="jest" description="Run Jest test suite" />
-      <command name="test:e2e" script="playwright test" description="Playwright core-flow tests (e2e/core.spec.ts)" />
+      <command name="test:e2e" script="playwright test" description="Playwright core-flow + suboption/total tests (e2e/)" />
       <command name="lint"    script="eslint ." description="Run ESLint flat config (npx eslint . --report-unused-disable-directives --max-warnings 0)" />
       <command name="audit"   script="npm audit --audit-level=moderate" description="Fail on moderate-or-higher dependency vulnerabilities" />
     </commands>

@@ -649,7 +649,12 @@ export function handleMultipleOrder(
         Array.from(document.querySelectorAll("tbody")).at(-1);
       if (!(tbody instanceof HTMLElement))
         throw htmlElementNotFound(tbody, `Validation of Table Body`);
-      const relTr = tbody.querySelector(`#tr_${unfillableId}`);
+      // Product ids contain parentheses/dashes, so a `#id` selector can throw.
+      const rowId = `tr_${unfillableId}`;
+      const relTr =
+        Array.from(tbody.querySelectorAll<HTMLElement>("[id]")).find(
+          element => element.id === rowId
+        ) ?? null;
       if (!relTr) {
         if (context === "add") {
           const newTr = Object.assign(document.createElement("tr"), {
