@@ -6,10 +6,10 @@ import {
 
 describe("centralized asset paths", () => {
   test("every path derives from the single /img/ root", () => {
-    expect(imgPath("sample.png")).toBe("/img/sample.png");
-    expect(ASSET_PATHS.img.logo).toBe(`${ASSET_ROOTS.img}AnaDoces_colorido.png`);
+    expect(imgPath("sample.webp")).toBe("/img/sample.webp");
+    expect(ASSET_PATHS.img.logo).toBe(`${ASSET_ROOTS.img}AnaDoces_colorido.webp`);
     expect(ASSET_PATHS.img.products.brownieRecheado).toBe(
-      "/img/brownie_generic.jpeg"
+      "/img/brownie_generic.webp"
     );
   });
 
