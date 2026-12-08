@@ -48,3 +48,47 @@ test("adding and removing an option updates the order total", async ({
   await page.locator('dialog [aria-label="Remover"]').first().click();
   await expect(total).toHaveText(/R\$\s*0,00/);
 });
+
+test("PATCH-2 cakes show fixed size prices without legacy fallback errors", async ({
+  page,
+}) => {
+  const fallbackErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (
+      msg.type() === "error" &&
+      /fallback factors|Expected pattern of value/i.test(msg.text())
+    )
+      fallbackErrors.push(msg.text());
+  });
+
+  for (const [card, prices] of [
+    [
+      /bolo de nozes/i,
+      [
+        ["pequeno", "45,00"],
+        ["médio", "70,00"],
+        ["grande", "85,00"],
+      ],
+    ],
+    [
+      /bolo de churros/i,
+      [
+        ["pequeno", "40,00"],
+        ["médio", "55,00"],
+        ["grande", "70,00"],
+      ],
+    ],
+  ] as const) {
+    await page.locator("menu li").filter({ hasText: card }).first().click();
+    for (const [size, price] of prices) {
+      await page.locator(`dialog input[type=radio][value="${size}"]`).click();
+      await expect(page.locator("dialog")).toContainText(price);
+    }
+    await expect(page.locator("dialog input[type=radio]:checked")).toHaveCount(
+      1,
+    );
+    await page.keyboard.press("Escape");
+  }
+
+  expect(fallbackErrors).toEqual([]);
+});

@@ -92,6 +92,15 @@ describe("live product catalog", () => {
     expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("40,00 – 88,00");
   });
 
+  test("includes the PATCH-2 cakes with menu ranges", () => {
+    expect(
+      find(/^Bolo de Nozes com cobertura/i)?.price
+    ).toBe("45,00 – 85,00");
+    expect(
+      find(/^Bolo de Churros com Cobertura de Mousse de Doce de Leite$/i)?.price
+    ).toBe("40,00 – 70,00");
+  });
+
   test("applies the requested cake price increases and size variants", () => {
     const caseiro = products.find((p) =>
       /^Bolos caseiros e afetivos$/i.test(p._name),

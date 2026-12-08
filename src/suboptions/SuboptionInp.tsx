@@ -143,7 +143,7 @@ export default function SuboptionInp({
                   );
                 const sizeHandled = Boolean(
                   ev.currentTarget.closest("dialog") &&
-                    /(festa|festivo|festivos|afetivo|afetivos|mini[-_ ]?(cookies|brownies))/i.test(
+                    /(festa|festivo|festivos|afetivo|afetivos|mini[-_ ]?(cookies|brownies)|nozes|churros)/i.test(
                       ev.currentTarget.closest("dialog")!.id
                     )
                 );

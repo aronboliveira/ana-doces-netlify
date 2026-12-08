@@ -61,6 +61,19 @@ describe("frozen nested price table", () => {
     ).toBe("55,00");
   });
 
+  test("includes the PATCH-2 cakes with their size prices", () => {
+    const nozes =
+      "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)";
+    const churros =
+      "Bolo de Churros com Cobertura de Mousse de Doce de Leite";
+    expect(priceFor(nozes, "Pequeno")).toBe("45,00");
+    expect(priceFor(nozes, "Médio")).toBe("70,00");
+    expect(priceFor(nozes, "Grande")).toBe("85,00");
+    expect(priceFor(churros, "Pequeno")).toBe("40,00");
+    expect(priceFor(churros, "Médio")).toBe("55,00");
+    expect(priceFor(churros, "Grande")).toBe("70,00");
+  });
+
   test("applies prices from DOM attributes", () => {
     const dialog = document.createElement("dialog");
     dialog.innerHTML = `

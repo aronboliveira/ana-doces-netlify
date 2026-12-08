@@ -491,6 +491,10 @@ export default function ProductOptionsDlg({
             optionTextRef = "bolo-caseiro";
           else if (/(festa|festivo|festivos|afetivo|afetivos)/gi.test(optionsRef.current.id))
             optionTextRef = "bolo-de-festa";
+          else if (/nozes/gi.test(optionsRef.current.id))
+            optionTextRef = "bolo-de-nozes";
+          else if (/churros/gi.test(optionsRef.current.id))
+            optionTextRef = "bolo-de-churros";
           else if (/pote/gi.test(optionsRef.current.id))
             optionTextRef = "bolo-de-pote";
         } else if (/brownie/gi.test(optionsRef.current.id)) {
