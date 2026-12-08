@@ -11,6 +11,9 @@ describe("centralized asset paths", () => {
     expect(ASSET_PATHS.img.products.brownieRecheado).toBe(
       "/img/brownie_generic.webp"
     );
+    expect(ASSET_PATHS.img.products.cookieRecheado).toBe(
+      "/img/regular-cookie.webp"
+    );
   });
 
   test("the record is recursively frozen", () => {

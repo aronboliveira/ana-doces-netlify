@@ -137,6 +137,9 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Massa de Red Velvet com recheio de chocolate branco, proporcionando suavidade e doçura.",
       ],
     ]),
+    undefined,
+    undefined,
+    "-12px 0",
   ],
 
   [

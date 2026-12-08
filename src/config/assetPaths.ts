@@ -37,7 +37,7 @@ export const ASSET_PATHS = deepFreeze({
       miniBrownieRecheado: imgPath("mini_brownie_generic.webp"),
       miniBrownieBag: imgPath("brownie-bag.webp"),
       miniBrownieJar: imgPath("brownie-jar.webp"),
-      cookieRecheado: imgPath("cookie_generic.webp"),
+      cookieRecheado: imgPath("regular-cookie.webp"),
       miniCookie: imgPath("mini-cookie.webp"),
       miniCookieBag: imgPath("cookie-bag.webp"),
       miniCookieJar: imgPath("cookie-jar.webp"),

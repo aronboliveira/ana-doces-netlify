@@ -18,6 +18,13 @@ describe("live product catalog", () => {
     expect(products.length).toBeGreaterThanOrEqual(8);
   });
 
+  test("positions the Cookie Recheado figure", () => {
+    expect(find(/^Cookie Recheado$/i)?.imagePosition).toBe("-12px 0");
+    expect(find(/^Cookie Recheado$/i)?.imgSrc).toBe(
+      ASSET_PATHS.img.products.cookieRecheado
+    );
+  });
+
   test("derives card ranges from fully priced sub-items", () => {
     expect(find(/cookie recheado/i)?.price).toBe("14,00 – 15,00");
     expect(find(/tabuleiro de brownie/i)?.price).toBe("95,00 – 120,00");
