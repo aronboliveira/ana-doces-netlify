@@ -343,6 +343,35 @@ export const DEPRECATED_PRODUCTS: ProductCatalog = [
     undefined,
     "Bolo de Ferrero Rocher",
   ],
+
+  // PATCH-2 cakes were first modeled as standalone products, then correctly
+  // folded into "Bolos caseiros e afetivos" as fixed size options.
+  [
+    "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+    "45,00 – 85,00",
+    ASSET_PATHS.img.products.boloCaseiro,
+    "Bolo de nozes com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
+    Product.fabricOption([
+      ["Pequeno", "45,00", "Bolo de nozes pequeno com cobertura."],
+      ["Médio", "70,00", "Bolo de nozes médio com cobertura."],
+      ["Grande", "85,00", "Bolo de nozes grande com cobertura."],
+    ]),
+    undefined,
+    "Bolo de Nozes",
+  ],
+  [
+    "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+    "40,00 – 70,00",
+    ASSET_PATHS.img.products.boloFesta,
+    "Bolo de churros com cobertura de mousse de doce de leite.",
+    Product.fabricOption([
+      ["Pequeno", "40,00", "Bolo de churros pequeno com cobertura."],
+      ["Médio", "55,00", "Bolo de churros médio com cobertura."],
+      ["Grande", "70,00", "Bolo de churros grande com cobertura."],
+    ]),
+    undefined,
+    "Bolo de Churros",
+  ],
 ];
 
 /** Sub-options retired from "Bolo caseiro ou afetivo", kept for recovery. */

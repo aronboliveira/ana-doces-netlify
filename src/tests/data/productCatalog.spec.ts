@@ -92,13 +92,42 @@ describe("live product catalog", () => {
     expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("40,00 – 88,00");
   });
 
-  test("includes the PATCH-2 cakes with menu ranges", () => {
+  test("keeps the PATCH-2 cakes as options inside Bolos caseiros e afetivos", () => {
+    expect(find(/^Bolo de Nozes com cobertura/i)).toBeUndefined();
     expect(
-      find(/^Bolo de Nozes com cobertura/i)?.price
-    ).toBe("45,00 – 85,00");
-    expect(
-      find(/^Bolo de Churros com Cobertura de Mousse de Doce de Leite$/i)?.price
-    ).toBe("40,00 – 70,00");
+      find(/^Bolo de Churros com Cobertura de Mousse de Doce de Leite$/i)
+    ).toBeUndefined();
+
+    const caseiro = products.find((p) =>
+      /^Bolos caseiros e afetivos$/i.test(p._name),
+    );
+    const priceOf = (name: string) =>
+      caseiro?.options
+        .find((o) => o.opName === name)
+        ?.price.replace(/\u00a0/g, " ");
+    for (const [size, price] of [
+      ["Pequeno", "R$ 40,00"],
+      ["Médio", "R$ 55,00"],
+      ["Grande", "R$ 70,00"],
+    ] as const)
+      expect(
+        priceOf(
+          `${size} — Bolo de Churros com Cobertura de Mousse de Doce de Leite`,
+        ),
+      ).toBe(price);
+    for (const [size, price] of [
+      ["Pequeno", "R$ 45,00"],
+      ["Médio", "R$ 70,00"],
+      ["Grande", "R$ 85,00"],
+    ] as const)
+      expect(
+        priceOf(
+          `${size} — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)`,
+        ),
+      ).toBe(price);
+
+    // Explicit size prices must not be uplifted by the generic Grande factor.
+    expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("40,00 – 88,00");
   });
 
   test("applies the requested cake price increases and size variants", () => {

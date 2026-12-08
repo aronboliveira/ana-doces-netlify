@@ -2323,10 +2323,7 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
               const relMenu = relDlg?.querySelector("menu");
               radio.checked &&
                 relMenu &&
-                !(relDlg &&
-                  /(festa|festivo|festivos|afetivo|afetivos|nozes|churros)/i.test(
-                    relDlg.id
-                  )) &&
+                !(relDlg && /(festa|festivo|festivos|afetivo|afetivos)/i.test(relDlg.id)) &&
                 recalculateByOption(".opSpanPrice", relMenu, radio.value);
             }
           }

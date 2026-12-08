@@ -49,7 +49,7 @@ test("adding and removing an option updates the order total", async ({
   await expect(total).toHaveText(/R\$\s*0,00/);
 });
 
-test("PATCH-2 cakes show fixed size prices without legacy fallback errors", async ({
+test("PATCH-2 cakes are size options of Bolos caseiros e afetivos", async ({
   page,
 }) => {
   const fallbackErrors: string[] = [];
@@ -61,9 +61,19 @@ test("PATCH-2 cakes show fixed size prices without legacy fallback errors", asyn
       fallbackErrors.push(msg.text());
   });
 
-  for (const [card, prices] of [
+  // No standalone cards for the new cakes.
+  await expect(page.locator("menu li").filter({ hasText: /bolo de nozes/i })).toHaveCount(0);
+  await expect(page.locator("menu li").filter({ hasText: /bolo de churros/i })).toHaveCount(0);
+
+  await page
+    .locator("menu li")
+    .filter({ hasText: /bolos caseiros e afetivos/i })
+    .first()
+    .click();
+
+  for (const [flavor, prices] of [
     [
-      /bolo de nozes/i,
+      "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
       [
         ["pequeno", "45,00"],
         ["médio", "70,00"],
@@ -71,7 +81,7 @@ test("PATCH-2 cakes show fixed size prices without legacy fallback errors", asyn
       ],
     ],
     [
-      /bolo de churros/i,
+      "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
       [
         ["pequeno", "40,00"],
         ["médio", "55,00"],
@@ -79,16 +89,16 @@ test("PATCH-2 cakes show fixed size prices without legacy fallback errors", asyn
       ],
     ],
   ] as const) {
-    await page.locator("menu li").filter({ hasText: card }).first().click();
+    const priceCell = page.locator(
+      `dialog .opLi[data-option-name="${flavor}"]:visible .opSpanPrice`,
+    );
+    await expect(priceCell).toHaveCount(1);
     for (const [size, price] of prices) {
       await page.locator(`dialog input[type=radio][value="${size}"]`).click();
-      await expect(page.locator("dialog")).toContainText(price);
+      await expect(priceCell).toHaveText(`R$ ${price}`);
     }
-    await expect(page.locator("dialog input[type=radio]:checked")).toHaveCount(
-      1,
-    );
-    await page.keyboard.press("Escape");
   }
 
+  await expect(page.locator("dialog input[type=radio]:checked")).toHaveCount(1);
   expect(fallbackErrors).toEqual([]);
 });

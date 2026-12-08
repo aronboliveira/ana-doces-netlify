@@ -1,6 +1,7 @@
 import { Product, ProductOption } from "../declarations/classes";
 import type { ProductCatalog, ProductSeed } from "../declarations/interfaces";
 import { ASSET_PATHS } from "../config/assetPaths";
+import { splitSize } from "../productOptions/sizePrices";
 
 /** Static menu catalog, formerly an inline array literal in AnaDocesApp. */
 export const ANA_DOCES_CATALOG: ProductCatalog = [
@@ -183,6 +184,36 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Banana Fit",
         "45,00",
         "Versão com uso de Adoçantes e Farelo de Aveia. Ideal para sobremesas mais balanceadas!",
+      ],
+      [
+        "Pequeno — Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "40,00",
+        "Bolo de churros pequeno com cobertura de mousse de doce de leite.",
+      ],
+      [
+        "Médio — Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "55,00",
+        "Bolo de churros médio com cobertura de mousse de doce de leite.",
+      ],
+      [
+        "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "70,00",
+        "Bolo de churros grande com cobertura de mousse de doce de leite.",
+      ],
+      [
+        "Pequeno — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+        "45,00",
+        "Bolo de nozes pequeno com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
+      ],
+      [
+        "Médio — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+        "70,00",
+        "Bolo de nozes médio com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
+      ],
+      [
+        "Grande — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+        "85,00",
+        "Bolo de nozes grande com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
       ],
       [
         "Café",
@@ -428,32 +459,6 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     "Mini brownies",
     "-0.5rem 0",
   ],
-  [
-    "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
-    "45,00 – 85,00",
-    ASSET_PATHS.img.products.boloCaseiro,
-    "Bolo de nozes com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
-    Product.fabricOption([
-      ["Pequeno", "45,00", "Bolo de nozes pequeno com cobertura."],
-      ["Médio", "70,00", "Bolo de nozes médio com cobertura."],
-      ["Grande", "85,00", "Bolo de nozes grande com cobertura."],
-    ]),
-    undefined,
-    "Bolo de Nozes",
-  ],
-  [
-    "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
-    "40,00 – 70,00",
-    ASSET_PATHS.img.products.boloFesta,
-    "Bolo de churros com cobertura de mousse de doce de leite.",
-    Product.fabricOption([
-      ["Pequeno", "40,00", "Bolo de churros pequeno com cobertura."],
-      ["Médio", "55,00", "Bolo de churros médio com cobertura."],
-      ["Grande", "70,00", "Bolo de churros grande com cobertura."],
-    ]),
-    undefined,
-    "Bolo de Churros",
-  ],
 ];
 
 /** Card price mirrored from the option prices shown in the dialog.
@@ -479,10 +484,25 @@ export function priceRange(seed: ProductSeed): string {
   if (!values.length) return seed[1];
 
   const min = Math.min(...values);
-  // The largest possible price includes state-driven size modifiers (e.g.
-  // Grande adds 10%), so the card never understates the top option price.
+  // Generic options follow the state-driven size modifier (Grande adds 10%),
+  // but options with explicit Pequeno/Médio/Grande rows already carry their
+  // final price — uplifting those would overstate the card.
   const hasSizeRadios = /caseiro|afetiv|festiv/i.test(seed[0]);
-  const max = Math.max(...values) * (seed[8] ?? (hasSizeRadios ? 1.1 : 1));
+  const multiplier = seed[8] ?? (hasSizeRadios ? 1.1 : 1);
+  const explicitPrices = seed[4]
+    .filter(option => splitSize(option.opName).size)
+    .map(option => parse(option.price))
+    .filter(Number.isFinite);
+  const genericPrices = seed[4]
+    .filter(option => !splitSize(option.opName).size)
+    .map(option => parse(option.price))
+    .map(value => (Number.isFinite(value) ? value : fallback))
+    .filter(Number.isFinite);
+  const max = Math.max(
+    0,
+    ...explicitPrices,
+    ...genericPrices.map(value => value * multiplier),
+  );
   return min === max ? format(min) : `${format(min)} – ${format(max)}`;
 }
 
