@@ -41,6 +41,9 @@ test("opening the options dialog keeps the current scroll position", async ({
   page,
 }) => {
   await page.goto("/");
+  // The menu mounts asynchronously after the load event; wait for real cards
+  // before measuring scroll, otherwise the NodeList is still empty.
+  await expect(page.locator("li.divProduct").nth(6)).toBeVisible();
   const before = await page.evaluate(async () => {
     document.documentElement.style.scrollBehavior = "auto";
     const items = [...document.querySelectorAll("li.divProduct")] as HTMLElement[];

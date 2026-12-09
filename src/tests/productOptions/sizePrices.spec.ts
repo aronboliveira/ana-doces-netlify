@@ -68,4 +68,20 @@ describe("size helpers", () => {
     expect(rows.map(row => row.hidden)).toEqual([true, false, true]);
     document.body.removeChild(dialog);
   });
+
+  test("treats unknown size metadata as generic instead of hiding the row", () => {
+    expect(optionSize("Bolo de Churros", "gigante")).toEqual({
+      flavor: "Bolo de Churros",
+      size: undefined,
+    });
+    const dialog = document.createElement("dialog");
+    dialog.innerHTML = `
+      <nav class="menuOpMenu">
+        <li class="opLi" data-size="gigante"><strong class="opSpanName">Bolo X</strong></li>
+      </nav>`;
+    document.body.appendChild(dialog);
+    applySizeFilter(dialog, "pequeno");
+    expect(dialog.querySelector<HTMLElement>(".opLi")?.hidden).toBe(false);
+    document.body.removeChild(dialog);
+  });
 });

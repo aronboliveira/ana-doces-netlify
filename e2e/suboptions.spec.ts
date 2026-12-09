@@ -71,6 +71,9 @@ test("PATCH-2 cakes are size options of Bolos caseiros e afetivos", async ({
     .first()
     .click();
 
+  // Wait for the dialog to actually open before counting size-filtered rows.
+  await expect(page.locator("dialog .opLi").first()).toBeVisible();
+
   for (const [flavor, prices] of [
     [
       "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
@@ -117,6 +120,39 @@ test("PATCH-2 cakes are size options of Bolos caseiros e afetivos", async ({
 
   await expect(page.locator("dialog input[type=radio]:checked")).toHaveCount(1);
   expect(fallbackErrors).toEqual([]);
+});
+
+test("the same cake flavor in two sizes creates separate order rows", async ({
+  page,
+}) => {
+  const total = page.locator("#total");
+  await expect(total).toHaveText(/R\$\s*0,00/);
+
+  await page
+    .locator("menu li")
+    .filter({ hasText: /bolos caseiros e afetivos/i })
+    .first()
+    .click();
+
+  // Both rows share the same visible label after TEXT PATCH-4, so the order
+  // table must key them by option id + size, not by the label alone.
+  const flavor = "Bolo de Churros com Cobertura de Mousse de Doce de Leite";
+  const row = page.locator(`dialog .opLi[data-option-name="${flavor}"]:visible`);
+
+  await page.locator('dialog input[type=radio][value="pequeno"]').click();
+  await expect(row).toHaveCount(1);
+  await row.locator('[aria-label="Adicionar"]').click();
+  await expect(total).toHaveText(/R\$\s*40,00/);
+
+  await page.locator('dialog input[type=radio][value="grande"]').click();
+  await expect(row).toHaveCount(1);
+  await row.locator('[aria-label="Adicionar"]').click();
+  await expect(total).toHaveText(/R\$\s*110,00/);
+
+  const orderRows = page.locator("#tbodyOrders tr", { hasText: /churros/i });
+  await expect(orderRows).toHaveCount(2);
+  await expect(page.locator("#tbodyOrders")).toContainText(/pequeno/i);
+  await expect(page.locator("#tbodyOrders")).toContainText(/grande/i);
 });
 
 test("mini cookies expose only the two PATCH-4 options", async ({ page }) => {
