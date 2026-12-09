@@ -33,6 +33,17 @@ describe("ProductOptionGrid Component", () => {
     expect(screen.getByText("R$10,00")).toBeInTheDocument();
   });
 
+  test("exposes the size as metadata without prefixing the visible name", () => {
+    const { container } = render(
+      <ProductOptionGrid {...defaultProps} opName="Bolo de Churros" size="médio" />
+    );
+    const row = container.querySelector<HTMLElement>("li.opLi");
+    expect(row).toHaveAttribute("data-size", "médio");
+    expect(row).toHaveAttribute("data-option-name", "Bolo de Churros");
+    expect(row).toHaveAttribute("data-option-label", "Bolo de Churros");
+    expect(screen.getByText("Bolo de Churros")).toBeInTheDocument();
+  });
+
   test("calls adjustIdentifiers in useEffect", () => {
     const adjustIdentifiersMock = handlersCmn.adjustIdentifiers as jest.Mock;
     render(<ProductOptionGrid {...defaultProps} />);

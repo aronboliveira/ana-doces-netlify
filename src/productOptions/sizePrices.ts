@@ -34,12 +34,28 @@ export function splitSize(name: string): { flavor: string; size?: SizeKey } {
   };
 }
 
+/** Resolves an option's size from explicit metadata first, falling back to a
+ * legacy `Pequeno — …` name prefix. The flavor is always the plain name. */
+export function optionSize(
+  opName: string,
+  declaredSize?: string
+): { flavor: string; size?: SizeKey } {
+  const fromName = splitSize(opName);
+  return {
+    flavor: fromName.flavor,
+    size: declaredSize ? normalizeSize(declaredSize) : fromName.size,
+  };
+}
+
 /** Hides size-specific rows that don't match the active radio; generic rows
- * (no size prefix) stay visible. */
+ * (no declared size) stay visible. Rows can declare their size in `data-size`
+ * instead of encoding it in the visible name. */
 export function applySizeFilter(dialog: HTMLElement, size: SizeKey): void {
   dialog.querySelectorAll<HTMLElement>(".menuOpMenu .opLi").forEach(row => {
     const name = row.querySelector(".opSpanName")?.textContent?.trim() ?? "";
-    const { size: rowSize } = splitSize(name);
+    const rowSize = row.dataset.size
+      ? normalizeSize(row.dataset.size)
+      : splitSize(name).size;
     row.hidden = Boolean(rowSize && rowSize !== size);
   });
 }

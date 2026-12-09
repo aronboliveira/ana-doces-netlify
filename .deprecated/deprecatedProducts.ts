@@ -401,5 +401,10 @@ export const DEPRECATED_SUBOPTIONS: ReadonlyArray<readonly string[]> = [
     "45",
     "Versão utilizando Adoçantes no lugar de Açúcar, para refeições mais equilibradas.",
   ],
+  [
+    "Red Velvet com gotas de chocolate branco",
+    "",
+    "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
+  ],
   ["Morango", "", "Suculento e doce, uma celebração de frescor e suavidade."],
 ];

@@ -1,7 +1,7 @@
 import { Product, ProductOption } from "../declarations/classes";
 import type { ProductCatalog, ProductSeed } from "../declarations/interfaces";
 import { ASSET_PATHS } from "../config/assetPaths";
-import { SIZES, splitSize } from "../productOptions/sizePrices";
+import { optionSize, SIZES } from "../productOptions/sizePrices";
 import { caseiroSizePrices } from "./cakeSizePrices";
 import {
   getPriceOverride,
@@ -196,34 +196,46 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Versão com uso de Adoçantes e Farelo de Aveia. Ideal para sobremesas mais balanceadas!",
       ],
       [
-        "Pequeno — Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
         "40,00",
-        "Bolo de churros pequeno com cobertura de mousse de doce de leite.",
+        "Delicioso bolo de massa leve, macia, acanelada e cremosidade no ponto certo!",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
         "55,00",
-        "Bolo de churros médio com cobertura de mousse de doce de leite.",
+        "Delicioso bolo de massa leve, macia, acanelada e cremosidade no ponto certo!",
+        "",
+        "médio",
       ],
       [
-        "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
         "70,00",
-        "Bolo de churros grande com cobertura de mousse de doce de leite.",
+        "Delicioso bolo de massa leve, macia, acanelada e cremosidade no ponto certo!",
+        "",
+        "grande",
       ],
       [
-        "Pequeno — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+        "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
         "45,00",
-        "Bolo de nozes pequeno com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
+        "Equilíbrio sofisticado entre crocância, cremosidade e maciez com doçura equilibrada, um pedido certo para apreciadores da diversidade de texturas.",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+        "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
         "70,00",
-        "Bolo de nozes médio com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
+        "Equilíbrio sofisticado entre crocância, cremosidade e maciez com doçura equilibrada, um pedido certo para apreciadores da diversidade de texturas.",
+        "",
+        "médio",
       ],
       [
-        "Grande — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
+        "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)",
         "85,00",
-        "Bolo de nozes grande com cobertura à escolha: mousse de doce de leite ou mousse de nozes.",
+        "Equilíbrio sofisticado entre crocância, cremosidade e maciez com doçura equilibrada, um pedido certo para apreciadores da diversidade de texturas.",
+        "",
+        "grande",
       ],
       [
         "Café",
@@ -399,19 +411,14 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     "Versões mini dos Cookies em frasco personalizado.",
     Product.fabricOption([
       [
-        "Baunilha com gotas de chocolate",
+        "Baunilha com Gotas de Chocolate",
         "",
-        "O aroma doce e convidativo da baunilha combinado com o acento marcante de gotas de chocolate ao leite em um doce inconfundível!",
+        "Massa de baunilha com gotas de chocolate ao leite, leve e aromática.",
       ],
       [
         "Chocolatudo",
         "",
-        "Dose dupla de chocolate preto meio-amargo, na massa e no recheio, para os amantes da intensidade!",
-      ],
-      [
-        "Red Velvet com gotas de chocolate branco",
-        "",
-        "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
+        "Dose dupla de chocolate meio-amargo na massa e no recheio, intenso e cremoso.",
       ],
     ]),
     undefined,
@@ -425,19 +432,14 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
     "Versões mini dos Cookies em saquinho.",
     Product.fabricOption([
       [
-        "Baunilha com gotas de chocolate",
+        "Baunilha com Gotas de Chocolate",
         "",
-        "O aroma doce e convidativo da baunilha combinado com o acento marcante de gotas de chocolate ao leite em um doce inconfundível!",
+        "Massa de baunilha com gotas de chocolate ao leite, leve e aromática.",
       ],
       [
         "Chocolatudo",
         "",
-        "Dose dupla de chocolate preto meio-amargo, na massa e no recheio, para os amantes da intensidade!",
-      ],
-      [
-        "Red Velvet com gotas de chocolate branco",
-        "",
-        "O sabor marcante do Red Velvet em combinação com o acento de intensidade do chocolate branco, para um sabor equilibrado e doçura na medida.",
+        "Dose dupla de chocolate meio-amargo na massa e no recheio, intenso e cremoso.",
       ],
     ]),
     "Quantidade mínima 2 saquinhos",
@@ -504,7 +506,7 @@ export function priceRange(seed: ProductSeed, config?: MenuConfig): string {
   const genericValues: number[] = [];
 
   for (const option of seed[4]) {
-    const { flavor, size } = splitSize(option.opName);
+    const { flavor, size } = optionSize(option.opName, option.size);
     const fallback = parse(option.price);
     const override = getPriceOverride(config, seed[0], option.opName, flavor);
 
@@ -626,7 +628,7 @@ export function buildMenuProducts(
       const name = product[0] as string;
       const override = getProductOverride(config, name);
       const options = (product[4] as ProductOption[]).map(option => {
-        const { flavor, size } = splitSize(option.opName);
+        const { flavor, size } = optionSize(option.opName, option.size);
         const priceOverride = getPriceOverride(
           config,
           name,
@@ -643,7 +645,9 @@ export function buildMenuProducts(
           option.opName,
           nextPrice,
           option.desc,
-          option.id
+          option.id,
+          undefined,
+          option.size
         );
       });
       return new Product(

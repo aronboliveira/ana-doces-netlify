@@ -34,7 +34,9 @@ validation in `src/config/menuConfig.ts`.
       "priceOverrides": {
         "Frutas Vermelhas": "50,00",
         "Pêssego": { "pequeno": "46,00", "médio": "48,00", "grande": "52,00" },
-        "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite": "80,00"
+        "Bolo de Churros com Cobertura de Mousse de Doce de Leite": {
+          "grande": "80,00"
+        }
       }
     }
   }
@@ -74,13 +76,17 @@ snapshot and publish a new version.
 ### Price overrides
 
 The object is keyed by the **option label** shown in the dialog, or by its
-**flavor** (the part after the size prefix). The label wins when both match.
+**flavor** (the part after a legacy size prefix, when present). The label wins
+when both match. Most labels now have no size prefix — the radio communicates
+the size — so flavor and label are usually the same key.
 
 - `"Banana": "55,00"` — flat price applied to every size of that option. The
   dialog and the card both show the flat value (no `+5%/+10%` derivation).
 - `"Pêssego": { "pequeno": "46,00", "médio": "48,00", "grande": "52,00" }` —
   absolute per-size prices. A missing size falls back to the bundled table.
-- `"Grande — Bolo de Churros …": "80,00"` — changes only that explicit size row.
+- `"Bolo de Churros …": { "grande": "80,00" }` — changes only that size of an
+  unprefixed option. Prefixed rows still accept the old
+  `"Grande — Bolo de Ferrero Rocher®": "300,00"` form.
 
 Price values are plain amounts: `"50,00"`, `"50.00"` or `"R$ 50,00"` are all
 accepted and canonicalized. Negative, non-numeric or excessively long values

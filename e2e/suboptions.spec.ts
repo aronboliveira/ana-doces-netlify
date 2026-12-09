@@ -99,6 +99,35 @@ test("PATCH-2 cakes are size options of Bolos caseiros e afetivos", async ({
     }
   }
 
+  const churros = page
+    .locator('dialog .opLi[data-option-name="Bolo de Churros com Cobertura de Mousse de Doce de Leite"]:visible')
+    .first();
+  await expect(churros.locator(".opSpanName")).toHaveText(
+    "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+  );
+  await expect(churros.locator(".opSpanDesc")).toContainText(
+    "Delicioso bolo de massa leve",
+  );
+  const nozes = page
+    .locator('dialog .opLi[data-option-name="Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)"]:visible')
+    .first();
+  await expect(nozes.locator(".opSpanDesc")).toContainText(
+    "Equilíbrio sofisticado",
+  );
+
   await expect(page.locator("dialog input[type=radio]:checked")).toHaveCount(1);
   expect(fallbackErrors).toEqual([]);
+});
+
+test("mini cookies expose only the two PATCH-4 options", async ({ page }) => {
+  await page
+    .locator("menu li")
+    .filter({ hasText: /mini cookies \(frasco personalizado\)/i })
+    .first()
+    .click();
+
+  const names = page.locator("dialog .opLi .opSpanName");
+  await expect(names).toHaveCount(2);
+  await expect(names.nth(0)).toHaveText("Baunilha com Gotas de Chocolate");
+  await expect(names.nth(1)).toHaveText("Chocolatudo");
 });

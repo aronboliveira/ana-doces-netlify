@@ -60,6 +60,7 @@ export interface ProductOptionsProps {
   desc: string;
   _id: string | number;
   __id?: string | number;
+  size?: string;
   root?: Root | nullishEl;
 }
 

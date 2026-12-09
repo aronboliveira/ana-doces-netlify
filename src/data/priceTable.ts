@@ -1,6 +1,6 @@
 import { ANA_DOCES_CATALOG } from "./productCatalog";
 import type { ProductCatalog } from "../declarations/interfaces";
-import { parsePrice, splitSize, type SizeKey } from "../productOptions/sizePrices";
+import { optionSize, parsePrice, type SizeKey } from "../productOptions/sizePrices";
 import { getPriceOverride, type MenuConfig } from "../config/menuConfig";
 import { caseiroSizePrices } from "./cakeSizePrices";
 
@@ -24,12 +24,6 @@ const format = (value: number): PriceLeaf =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-
-const SIZE_PREFIX: Record<SizeKey, RegExp> = {
-  pequeno: /^pequeno\s*[—-]\s*/i,
-  médio: /^m(é|e)dio\s*[—-]\s*/i,
-  grande: /^grande\s*[—-]\s*/i,
-};
 
 /** Products whose options are toggled by Pequeno/Médio/Grande radios. */
 const hasGenericSizes = (product: string): boolean =>
@@ -67,10 +61,7 @@ function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, Price
       const rawName = option.opName;
       const value = parsePrice(option.price);
       if (!rawName || !Number.isFinite(value)) continue;
-      const size = (Object.keys(SIZE_PREFIX) as SizeKey[]).find(key =>
-        SIZE_PREFIX[key].test(rawName)
-      );
-      const name = (size ? rawName.replace(SIZE_PREFIX[size], "") : rawName).trim();
+      const { flavor: name, size } = optionSize(rawName, option.size);
       if (size) {
         if (!node[name] || typeof node[name] === "string") node[name] = {};
         (node[name] as Record<string, PriceLeaf>)[size] = format(value);
@@ -130,13 +121,15 @@ export function priceFor(
 /** Largest reachable price for a product at a given size, after overrides. */
 export function maxPriceFor(
   productName: string,
-  options: ReadonlyArray<{ opName: string; price: string } | undefined>,
+  options: ReadonlyArray<
+    { opName: string; price: string; size?: string } | undefined
+  >,
   size: SizeKey,
   config?: MenuConfig
 ): number {
   const values = (options ?? []).flatMap(option => {
     if (!option) return [];
-    const { flavor } = splitSize(option.opName);
+    const { flavor } = optionSize(option.opName, option.size);
     const price = priceFor(productName, flavor, size, config, option.opName);
     return price ? [parsePrice(price)] : [];
   });

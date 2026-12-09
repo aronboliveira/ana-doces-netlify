@@ -1,6 +1,7 @@
 import {
   applySizeFilter,
   normalizeSize,
+  optionSize,
   splitSize,
 } from "src/productOptions/sizePrices";
 
@@ -23,6 +24,21 @@ describe("size helpers", () => {
     });
   });
 
+  test("prefers declared size metadata over a legacy name prefix", () => {
+    expect(optionSize("Bolo de Churros", "médio")).toEqual({
+      flavor: "Bolo de Churros",
+      size: "médio",
+    });
+    expect(optionSize("Grande — Bolo X", "pequeno")).toEqual({
+      flavor: "Bolo X",
+      size: "pequeno",
+    });
+    expect(optionSize("Bolo genérico")).toEqual({
+      flavor: "Bolo genérico",
+      size: undefined,
+    });
+  });
+
   test("filters rows to the active size, keeping generic ones", () => {
     const dialog = document.createElement("dialog");
     dialog.innerHTML = `
@@ -35,6 +51,21 @@ describe("size helpers", () => {
     applySizeFilter(dialog, "grande");
     const rows = Array.from(dialog.querySelectorAll<HTMLElement>(".opLi"));
     expect(rows.map(row => row.hidden)).toEqual([true, false, false]);
+    document.body.removeChild(dialog);
+  });
+
+  test("filters unprefixed rows using data-size", () => {
+    const dialog = document.createElement("dialog");
+    dialog.innerHTML = `
+      <nav class="menuOpMenu">
+        <li class="opLi" data-size="pequeno"><strong class="opSpanName">Bolo de Churros</strong></li>
+        <li class="opLi" data-size="médio"><strong class="opSpanName">Bolo de Churros</strong></li>
+        <li class="opLi" data-size="grande"><strong class="opSpanName">Bolo de Churros</strong></li>
+      </nav>`;
+    document.body.appendChild(dialog);
+    applySizeFilter(dialog, "médio");
+    const rows = Array.from(dialog.querySelectorAll<HTMLElement>(".opLi"));
+    expect(rows.map(row => row.hidden)).toEqual([true, false, true]);
     document.body.removeChild(dialog);
   });
 });

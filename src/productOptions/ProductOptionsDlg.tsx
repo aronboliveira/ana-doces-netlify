@@ -225,6 +225,7 @@ export default function ProductOptionsDlg({
                             desc={option.desc}
                             price={option.price}
                             _id={option.id}
+                            size={option.size}
                             root={fallbackDialog}
                           />
                         }
@@ -240,6 +241,7 @@ export default function ProductOptionsDlg({
                       desc={option.desc}
                       _id={option.id}
                       __id={option.__id}
+                      size={option.size}
                       root={fallbackDialog}
                     />
                   </ErrorBoundary>
@@ -260,6 +262,7 @@ export default function ProductOptionsDlg({
                             desc={option.desc}
                             price={option.price}
                             _id={option.id}
+                            size={option.size}
                             root={fallbackDialog}
                           />
                         }
@@ -274,6 +277,7 @@ export default function ProductOptionsDlg({
                       desc={option.desc}
                       _id={option.id}
                       __id={option.__id}
+                      size={option.size}
                       root={fallbackDialog}
                     />
                   </ErrorBoundary>

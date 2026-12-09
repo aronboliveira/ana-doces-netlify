@@ -114,33 +114,60 @@ describe("live product catalog", () => {
     const caseiro = products.find((p) =>
       /^Bolos caseiros e afetivos$/i.test(p._name),
     );
-    const priceOf = (name: string) =>
+    const churros = "Bolo de Churros com Cobertura de Mousse de Doce de Leite";
+    const nozes =
+      "Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)";
+    const priceOf = (name: string, size: string) =>
       caseiro?.options
-        .find((o) => o.opName === name)
+        .find((o) => o.opName === name && o.size === size)
         ?.price.replace(/\u00a0/g, " ");
+    expect(caseiro?.options.some((o) => /^(pequeno|médio|grande) —/i.test(o.opName))).toBe(false);
     for (const [size, price] of [
-      ["Pequeno", "R$ 40,00"],
-      ["Médio", "R$ 55,00"],
-      ["Grande", "R$ 70,00"],
+      ["pequeno", "R$ 40,00"],
+      ["médio", "R$ 55,00"],
+      ["grande", "R$ 70,00"],
     ] as const)
-      expect(
-        priceOf(
-          `${size} — Bolo de Churros com Cobertura de Mousse de Doce de Leite`,
-        ),
-      ).toBe(price);
+      expect(priceOf(churros, size)).toBe(price);
     for (const [size, price] of [
-      ["Pequeno", "R$ 45,00"],
-      ["Médio", "R$ 70,00"],
-      ["Grande", "R$ 85,00"],
+      ["pequeno", "R$ 45,00"],
+      ["médio", "R$ 70,00"],
+      ["grande", "R$ 85,00"],
     ] as const)
-      expect(
-        priceOf(
-          `${size} — Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)`,
-        ),
-      ).toBe(price);
+      expect(priceOf(nozes, size)).toBe(price);
 
     // Explicit size prices must not be uplifted by the generic Grande factor.
     expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("35,00 – 88,00");
+  });
+
+  test("applies the PATCH-4 descriptions and mini cookie option list", () => {
+    const caseiro = products.find((p) =>
+      /^Bolos caseiros e afetivos$/i.test(p._name),
+    );
+    for (const option of caseiro?.options ?? []) {
+      if (/Bolo de Churros com Cobertura/i.test(option.opName))
+        expect(option.desc).toBe(
+          "Delicioso bolo de massa leve, macia, acanelada e cremosidade no ponto certo!",
+        );
+      if (/Bolo de Nozes com cobertura/i.test(option.opName))
+        expect(option.desc).toMatch(/^Equilíbrio sofisticado entre crocância/);
+      expect(option.desc).not.toMatch(/bolo de (churros|nozes) (pequeno|médio|grande)/i);
+    }
+
+    for (const pattern of [
+      /^Mini Cookies \(Frasco Personalizado\)$/i,
+      /^Mini Cookies \(Saquinho\)$/i,
+    ]) {
+      const mini = find(pattern);
+      expect(mini?.options.map((o) => o.opName)).toEqual([
+        "Baunilha com Gotas de Chocolate",
+        "Chocolatudo",
+      ]);
+    }
+    expect(
+      DEPRECATED_SUBOPTIONS.some((o) =>
+        /Red Velvet com gotas de chocolate branco/i.test(o[0]),
+      ),
+    ).toBe(true);
   });
 
   test("applies the requested cake price increases and size variants", () => {
@@ -282,8 +309,9 @@ describe("admin config overlay", () => {
       },
       "Bolos caseiros e afetivos": {
         priceOverrides: {
-          "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite":
-            "80,00",
+          "Bolo de Churros com Cobertura de Mousse de Doce de Leite": {
+            grande: "80,00",
+          },
           Banana: { grande: "60,00" },
           "Red Velvet": { grande: "95,00" },
         },
@@ -330,13 +358,14 @@ describe("admin config overlay", () => {
 
   test("overrides explicit size rows and generic size records", () => {
     const caseiro = pick(/^bolos caseiros e afetivos$/i);
-    const priceOf = (name: string) =>
+    const priceOf = (name: string, size?: string) =>
       caseiro?.options
-        .find(o => o.opName === name)
+        .find(o => o.opName === name && (size === undefined || o.size === size))
         ?.price.replace(/\u00a0/g, " ");
     expect(
       priceOf(
-        "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite"
+        "Bolo de Churros com Cobertura de Mousse de Doce de Leite",
+        "grande"
       )
     ).toBe("R$ 80,00");
     // Generic option: the initial row shows the bundled base, and the card

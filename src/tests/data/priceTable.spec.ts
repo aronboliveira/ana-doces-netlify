@@ -138,8 +138,9 @@ describe("admin price overlays", () => {
       "Bolos caseiros e afetivos": {
         priceOverrides: {
           Banana: { grande: "60,00" },
-          "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite":
-            "80,00",
+          "Bolo de Churros com Cobertura de Mousse de Doce de Leite": {
+            grande: "80,00",
+          },
         },
       },
     },
@@ -174,19 +175,15 @@ describe("admin price overlays", () => {
     ).toBe("45,00");
   });
 
-  test("the full option label takes precedence over the flavor", () => {
+  test("a size record keyed by the plain label applies to that size", () => {
     const flavor = "Bolo de Churros com Cobertura de Mousse de Doce de Leite";
+    // The visible name has no size prefix, so label and flavor are the same
+    // key; only the requested size changes.
+    expect(
+      priceFor("Bolos caseiros e afetivos", flavor, "pequeno", config)
+    ).toBe("40,00");
     expect(
       priceFor("Bolos caseiros e afetivos", flavor, "grande", config)
-    ).toBe("70,00");
-    expect(
-      priceFor(
-        "Bolos caseiros e afetivos",
-        flavor,
-        "grande",
-        config,
-        `Grande — ${flavor}`
-      )
     ).toBe("80,00");
   });
 
@@ -197,7 +194,7 @@ describe("admin price overlays", () => {
         <li class="opLi"
           data-product-name="Bolos caseiros e afetivos"
           data-option-name="Bolo de Churros com Cobertura de Mousse de Doce de Leite"
-          data-option-label="Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite">
+          data-option-label="Bolo de Churros com Cobertura de Mousse de Doce de Leite">
           <span class="opSpanPrice">old</span>
         </li>
       </nav>`;

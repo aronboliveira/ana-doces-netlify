@@ -2,6 +2,7 @@ import { capitalizeFirstLetter } from "../handlersCmn";
 import { ProductOptionsProps } from "./interfaces";
 import { looseNum } from "./types";
 import { ASSET_PATHS } from "../config/assetPaths";
+import type { SizeKey } from "../productOptions/sizePrices";
 
 export class Product {
   readonly #id: looseNum;
@@ -46,7 +47,8 @@ export class Product {
           opcao[1],
           opcao[2],
           opcao[3],
-          `${(i + 1).toString().padStart(3, "0")}`
+          `${(i + 1).toString().padStart(3, "0")}`,
+          opcao[4] as SizeKey | undefined
         );
       })
       .sort((a, b) => a.opName.localeCompare(b.opName));
@@ -63,7 +65,10 @@ export class ProductOption
     public price: string = "Preço não fornecido",
     public desc: string = "Descrição não fornecida",
     public _id: looseNum = "noGivenId",
-    public __id: looseNum = "noGivenCompositeId"
+    public __id: looseNum = "noGivenCompositeId",
+    /** Variant size kept as metadata, so the visible name needs no
+     * `Pequeno — …` prefix. */
+    public size?: SizeKey
   ) {
     this.opName = capitalizeFirstLetter(opName) || "Nome invalidado";
     this.price =

@@ -26,7 +26,7 @@ import {
 } from "../handlersCmn";
 import { ErrorBoundary } from "react-error-boundary";
 import GenericErrorComponent from "../errors/GenericErrorComponent";
-import { splitSize } from "./sizePrices";
+import { optionSize } from "./sizePrices";
 
 const ProductOptionGrid = memo(function ProductOptionGrid({
   productName,
@@ -35,6 +35,7 @@ const ProductOptionGrid = memo(function ProductOptionGrid({
   desc,
   _id,
   __id,
+  size,
   root,
 }: ProductOptionsProps): JSX.Element {
   const opNameHifen = opName.replaceAll(" ", "-").replaceAll(",", "-");
@@ -531,7 +532,8 @@ const ProductOptionGrid = memo(function ProductOptionGrid({
       data-title={`unfilled`}
       data-product-name={productName}
       data-option-label={opName}
-      data-option-name={splitSize(opName).flavor}
+      data-option-name={optionSize(opName, size).flavor}
+      data-size={size}
     >
       <ErrorBoundary
         FallbackComponent={() => (
