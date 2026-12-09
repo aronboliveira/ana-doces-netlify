@@ -24,6 +24,10 @@
   ],
   "author": "Aron Barbosa de Oliveira",
   "license": "GPL-3.0",
+  "engines": {
+    "node": "^26.15.0",
+    "npm": ">=11.21.3"
+  },
   "dependencies": {
     "@babel/core": "^7.29.16",
     "@babel/preset-env": "^7.29.14",

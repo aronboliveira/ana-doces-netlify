@@ -3,7 +3,11 @@
 # any Playwright-driven QA give identical results regardless of host machine.
 # Not used by Netlify (it builds dist/ directly from source) — this is purely
 # for local/CI parity.
-FROM node:22-bookworm
+# Tracks the Node 26 LTS line; the exact runtime (26.15.0) is pinned in .nvmrc.
+# Switch to `node:26.15.0-bookworm` once the official image for that patch is
+# published on Docker Hub (26.15.0 was released on 2026-12-09 and the tagged
+# image is not available yet).
+FROM node:26-bookworm
 
 WORKDIR /app
 

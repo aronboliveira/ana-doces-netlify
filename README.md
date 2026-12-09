@@ -73,7 +73,11 @@ src/
 
 ### Bootstrap / Primeira execução
 
-Requer **Node 22** (versão usada pelo Netlify e pela imagem Docker). Na raiz do projeto:
+Requer **Node 26.15.0 (LTS)** (versão fixada em `.nvmrc` e usada pelo Netlify, pela CI e pela imagem Docker). Na raiz do projeto:
+
+```bash
+nvm use              # opcional: instala/seleciona o Node 26.15.0 via .nvmrc
+```
 
 ```bash
 npm ci               # ou npm install, se ainda não houver package-lock.json
@@ -129,7 +133,7 @@ em `index.tsx` usa `getRoot`/`registerRoot`; componentes usam os hooks tipados e
 `src/config/reduxHooks.ts`. Como o app monta vários roots React separados,
 `AppProvider` e `ProductsProvider` envolvem a si próprios com `<Provider>`.
 
-Alternativa reproduzível via Docker (Node 22 + Chromium do Playwright já instalados):
+Alternativa reproduzível via Docker (Node 26 LTS + Chromium do Playwright já instalados):
 
 ```bash
 docker compose up -d

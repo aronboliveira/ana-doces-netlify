@@ -14,7 +14,7 @@
 | Test    | Jest 30 (babel-jest com Babel 7), @testing-library/react 16, @testing-library/user-event 14 |
 | State   | Redux Toolkit + react-redux (`systemConfig`, `app`, `roots` slices)                         |
 | Lint    | ESLint 9 (flat config), typescript-eslint 8                                                 |
-| Node    | 22 (`.nvmrc`, Netlify, Docker, CI)                                                          |
+| Node    | 26.15.0 LTS (`.nvmrc`, Netlify, Docker, CI, `package.json` engines)                          |
 | Deploy  | Netlify (`dist/` output)                                                                    |
 | License | GNU/GPL v3                                                                                  |
 | Author  | Aron Barbosa de Oliveira                                                                    |
@@ -268,6 +268,7 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
 - **DEC-2026-NEW-PRICES audit (2026-12-06)**: live values match the documented increments and size variants; `Grande — Brigadeiro com Morango` was added at `R$ 90,00` to complete the doc. The frozen v1 record in `.deprecated/originalCatalog.ts` remains unchanged.
 - **PATCH-2 cakes (2026-12-08)**: added `Bolo de Nozes com cobertura (Mousse de Doce de Leite ou Mousse de Nozes)` (45/70/85) and `Bolo de Churros com Cobertura de Mousse de Doce de Leite` (40/55/70) from `.tmp/DEC-2026-NEW-PRICES-PATCH-2.md` as **options of `Bolos caseiros e afetivos`** (YAML nests them under `bolo_caseiro_afetivo`), using explicit `Pequeno — …`/`Médio — …`/`Grande — …` rows like the Ferrero flavor. `priceRange()` no longer uplifts explicit size rows, so the parent card stays `40,00 – 88,00` and mirrors the dialog. The brief standalone-product modeling was archived in `.deprecated/deprecatedProducts.ts`. Covered by unit assertions and a Playwright test in `e2e/suboptions.spec.ts`.
 - **PATCH-3 prices (2026-12-09)**: applied `.tmp/DEC-2026-NEW-PRICES-PATCH-3.md`. Cake flavors now use absolute per-size prices from `src/data/cakeSizePrices.ts`, a single map read by both `priceRange()` and `PRICE_TABLE`, so the card and dialog cannot drift (e.g. Banana 35/45/55, Café 50/65/80, Maçã Fit 50/60/70). `Limão Fit` was retired to `DEPRECATED_SUBOPTIONS`, and coverage notes were appended to Cenoura, Chocolate, Coco and Formigueiro. Mini prices: cookies jar `39,90`; brownies jar `42,00` and bag `28,00`; geleias card `35,00 – 40,00`. The patch's first `chocolate` block quoted Cenoura's exact description in its NOTE (a key typo), so it was applied to Cenoura; the second `chocolate` block updated Chocolate. Partial admin size records now fall back to these bundled values instead of dropping the unsupplied sizes from the card.
+- **Node 26 LTS (2026-12-09)**: runtime moved from 22 to **26.15.0 'Lithium'** (security release). `.nvmrc` pins the exact version, `netlify.toml` sets `NODE_VERSION = "26.15.0"`, CI reads it via `node-version-file: .nvmrc` (single source of truth), and `package.json` declares `engines.node = "^26.15.0"` / `engines.npm = ">=11.21.3"`. The Dockerfile uses `node:26-bookworm` because the `26.15.0-bookworm` tag is not on Docker Hub yet — switch to the pinned tag once published. `@types/node` was already on 26.x. Gates re-run on Node 26.15.0.
 - **Original catalog (2026-12-06)**: `.deprecated/originalCatalog.ts` preserves the v1 catalog values as a frozen record (Brownie Simples 8,00, Brownie Recheado 12,00, Bolo Caseiro 35,00–80,00, etc.), without overwriting current intentional adjustments. `originalPriceOf(name)` is available for comparisons.
 - **Static vs derived prices (2026-12-07)**: prices explicitly listed in `.tmp/DEC-2026-NEW-PRICES.md` stay fixed; every other option in a size-radio product follows +0%/+5%/+10%. `priceRange()` and `PRICE_TABLE` use the same rule, so main-menu cards mirror dialog prices (verified 71 toggles + 10 cards, 0 mismatches).
 - **Default size increments (2026-12-07)**: `+0%/+5%/+10%` (pequeno/médio/grande) is the default; entries marked "same absolute increment as pequeno" in `.tmp/DEC-2026-NEW-PRICES.md` (e.g. Brigadeiro com Morango `90,00 → 94,50 → 99,00`) follow it, while explicitly priced exceptions keep their documented fixed values. Verified via Playwright: 71 checks across all radios, 0 mismatches.
@@ -286,7 +287,7 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
 
 ## CI/CD
 
-- **GitHub Actions**: `.github/workflows/ci.yml` — runs audit, lint, test, build on push to `main` and PRs. Node 22.
+- **GitHub Actions**: `.github/workflows/ci.yml` — runs audit, lint, test, build on push to `main` and PRs. Node comes from `.nvmrc` (`node-version-file`), currently 26.15.0 LTS.
 - **Netlify**: Auto-deploys on push to `main` via Netlify's own integration (`netlify.toml` configured).
 - **Pipeline gates**: All four jobs (audit, lint, test, build) must pass before merge. The audit job runs `npm audit --audit-level=moderate` immediately after `npm ci`.
 
