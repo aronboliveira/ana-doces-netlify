@@ -2,6 +2,12 @@ import { Product, ProductOption } from "../declarations/classes";
 import type { ProductCatalog, ProductSeed } from "../declarations/interfaces";
 import { ASSET_PATHS } from "../config/assetPaths";
 import { splitSize } from "../productOptions/sizePrices";
+import {
+  getPriceOverride,
+  getProductOverride,
+  resolveImageOverride,
+  type MenuConfig,
+} from "../config/menuConfig";
 
 /** Static menu catalog, formerly an inline array literal in AnaDocesApp. */
 export const ANA_DOCES_CATALOG: ProductCatalog = [
@@ -464,11 +470,19 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
 ];
 
+/** Generic options follow the state-driven size modifier (+5%/+10%). Used both
+ * by the bundled card range and by per-size override derivation. */
+const SIZE_FACTOR = { pequeno: 1, "médio": 1.05, grande: 1.1 } as const;
+
 /** Card price mirrored from the option prices shown in the dialog.
  * Options without their own price inherit the seed's floor, exactly as the
  * dialog does, so both views agree. Called inside the useMemo that builds the
- * menu, so the calculation is memoized at render time. */
-export function priceRange(seed: ProductSeed): string {
+ * menu, so the calculation is memoized at render time.
+ *
+ * Admin overrides are applied as an overlay: a string override is an absolute
+ * price, and a size record supplies absolute per-size prices. Bundled entries
+ * keep the historical `+0%/+5%/+10%` behaviour only when no override exists. */
+export function priceRange(seed: ProductSeed, config?: MenuConfig): string {
   const format = (value: number) =>
     value.toLocaleString("pt-BR", {
       minimumFractionDigits: 2,
@@ -479,38 +493,83 @@ export function priceRange(seed: ProductSeed): string {
     return match ? Number.parseFloat(match[0].replace(",", ".")) : NaN;
   };
 
-  const fallback = parse(seed[1]);
-  const values = seed[4]
-    .map(option => parse(option.price))
-    .map(value => (Number.isFinite(value) ? value : fallback))
-    .filter(Number.isFinite);
-  if (!values.length) return seed[1];
-
-  const min = Math.min(...values);
-  // Generic options follow the state-driven size modifier (Grande adds 10%),
-  // but options with explicit Pequeno/Médio/Grande rows already carry their
-  // final price — uplifting those would overstate the card.
   const hasSizeRadios = /caseiro|afetiv|festiv/i.test(seed[0]);
   const multiplier = seed[8] ?? (hasSizeRadios ? 1.1 : 1);
-  const explicitPrices = seed[4]
-    .filter(option => splitSize(option.opName).size)
-    .map(option => parse(option.price))
-    .filter(Number.isFinite);
-  const genericPrices = seed[4]
-    .filter(option => !splitSize(option.opName).size)
-    .map(option => parse(option.price))
-    .map(value => (Number.isFinite(value) ? value : fallback))
-    .filter(Number.isFinite);
+
+  // Products without options have no option key to override: `price` is the
+  // only way to change their card (and synthetic dialog row) price.
+  const flatPrice = getProductOverride(config, seed[0])?.price;
+  if (seed[4].length === 0 && flatPrice !== undefined) return flatPrice;
+
+  // Explicit size rows and override values are final prices; only generic
+  // bundled options receive the multiplier.
+  const absoluteValues: number[] = [];
+  const explicitValues: number[] = [];
+  const genericValues: number[] = [];
+
+  for (const option of seed[4]) {
+    const { flavor, size } = splitSize(option.opName);
+    const fallback = parse(option.price);
+    const override = getPriceOverride(config, seed[0], option.opName, flavor);
+
+    if (override !== undefined) {
+      if (typeof override === "string") {
+        const value = parse(override);
+        if (Number.isFinite(value)) absoluteValues.push(value);
+        continue;
+      }
+      if (size) {
+        const value = parse(override[size] ?? "");
+        absoluteValues.push(Number.isFinite(value) ? value : fallback);
+        continue;
+      }
+      // Generic option with a size record: Pequeno is the derivation base;
+      // sizes supplied explicitly are always taken as-is.
+      const base = parse(override.pequeno ?? "");
+      for (const key of ["pequeno", "médio", "grande"] as const) {
+        const supplied = override[key];
+        const value =
+          supplied !== undefined
+            ? parse(supplied)
+            : Number.isFinite(base)
+              ? base * SIZE_FACTOR[key]
+              : NaN;
+        if (Number.isFinite(value)) absoluteValues.push(value);
+      }
+      continue;
+    }
+
+    if (!Number.isFinite(fallback)) {
+      if (!size) {
+        const seedFallback = parse(seed[1]);
+        if (Number.isFinite(seedFallback)) genericValues.push(seedFallback);
+      }
+      continue;
+    }
+    if (size) explicitValues.push(fallback);
+    else genericValues.push(fallback);
+  }
+
+  const everything = [...explicitValues, ...genericValues, ...absoluteValues];
+  if (!everything.length) return seed[1];
+
+  const min = Math.min(...everything);
   const max = Math.max(
-    0,
-    ...explicitPrices,
-    ...genericPrices.map(value => value * multiplier),
+    ...explicitValues,
+    ...absoluteValues,
+    ...genericValues.map(value => value * multiplier)
   );
   return min === max ? format(min) : `${format(min)} – ${format(max)}`;
 }
 
-/** Sorts, applies ® to known brands, then constructs Product instances. */
-export function buildMenuProducts(seed: ProductCatalog): Product[] {
+/** Sorts, applies ® to known brands, then constructs Product instances.
+ * `config` is the admin overlay: it can mask a product, swap its image, change
+ * the card range and replace individual option prices. The bundled catalog and
+ * the frozen price table are never mutated. */
+export function buildMenuProducts(
+  seed: ProductCatalog,
+  config?: MenuConfig
+): Product[] {
   return [...seed]
     .sort((a, b) => {
       try {
@@ -557,16 +616,41 @@ export function buildMenuProducts(seed: ProductCatalog): Product[] {
       });
     })
     .map((product, i) => {
+      const name = product[0] as string;
+      const override = getProductOverride(config, name);
+      const options = (product[4] as ProductOption[]).map(option => {
+        const { flavor, size } = splitSize(option.opName);
+        const priceOverride = getPriceOverride(
+          config,
+          name,
+          option.opName,
+          flavor
+        );
+        if (priceOverride === undefined) return option;
+        const nextPrice =
+          typeof priceOverride === "string"
+            ? priceOverride
+            : priceOverride[size ?? "pequeno"];
+        if (!nextPrice || nextPrice === option.price) return option;
+        return new ProductOption(
+          option.opName,
+          nextPrice,
+          option.desc,
+          option.id
+        );
+      });
       return new Product(
-        product[0] as string,
-        priceRange(product as unknown as ProductSeed),
-        product[2] as string,
+        name,
+        priceRange(product as unknown as ProductSeed, config),
+        resolveImageOverride(override?.imageOverride) ??
+          (product[2] as string),
         product[3] as string,
-        product[4] as ProductOption[],
+        options,
         `${(i + 1).toString().padStart(2, "0")}`,
         (product[5] as string | undefined) ?? "",
-        false,
+        override?.unavailable === true,
         (product[7] as string | undefined) ?? "",
+        override?.unavailableText ?? ""
       );
     });
 }

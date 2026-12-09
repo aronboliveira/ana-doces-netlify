@@ -7,18 +7,36 @@ import { enableMapSet } from "immer";
 import type { Root } from "react-dom/client";
 import type { looseNum } from "../declarations/types";
 import { maintenanceModeEnabled } from "./maintenance";
+import {
+  EMPTY_MENU_CONFIG,
+  type MenuConfig,
+  type MenuConfigStatus,
+} from "./menuConfig";
 
 // The roots registry holds React Root instances (not plain data).
 enableMapSet();
 
-/** Global system configuration. The runtime value (and the default state) come
- * from `maintenance_mode=0|1` in the root .env, injected by Vite at build time. */
+/** Global system configuration. `maintenanceMode` defaults to
+ * `maintenance_mode=0|1` from the root .env (injected by Vite); `menuConfig`
+ * starts empty so the bundled catalog renders immediately, then is filled from
+ * the sender app's snapshot (or stays empty on any failure). */
 const systemConfigSlice = createSlice({
   name: "systemConfig",
-  initialState: { maintenanceMode: maintenanceModeEnabled },
+  initialState: {
+    maintenanceMode: maintenanceModeEnabled,
+    menuConfig: EMPTY_MENU_CONFIG as MenuConfig,
+    menuConfigStatus: "idle" as MenuConfigStatus,
+  },
   reducers: {
     setMaintenanceMode(state, action: PayloadAction<boolean>) {
       state.maintenanceMode = action.payload;
+    },
+    setMenuConfig(
+      state,
+      action: PayloadAction<{ config: MenuConfig; status: MenuConfigStatus }>
+    ) {
+      state.menuConfig = action.payload.config;
+      state.menuConfigStatus = action.payload.status;
     },
   },
 });
@@ -57,6 +75,9 @@ const appSlice = createSlice({
       if (action.payload.value > current)
         state.productMaxPrices[action.payload.id] = action.payload.value;
     },
+    resetProductMaxPrices(state) {
+      state.productMaxPrices = {};
+    },
   },
 });
 
@@ -74,8 +95,13 @@ const rootsSlice = createSlice({
   },
 });
 
-export const { setMaintenanceMode } = systemConfigSlice.actions;
-export const { setMainItems, setPathInfo, setProductMaxPrice } = appSlice.actions;
+export const { setMaintenanceMode, setMenuConfig } = systemConfigSlice.actions;
+export const {
+  setMainItems,
+  setPathInfo,
+  setProductMaxPrice,
+  resetProductMaxPrices,
+} = appSlice.actions;
 export const { setRoot, deleteRoot } = rootsSlice.actions;
 export const systemConfigReducer = systemConfigSlice.reducer;
 

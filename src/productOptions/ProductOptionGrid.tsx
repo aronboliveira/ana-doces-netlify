@@ -530,6 +530,7 @@ const ProductOptionGrid = memo(function ProductOptionGrid({
       ref={mainRef}
       data-title={`unfilled`}
       data-product-name={productName}
+      data-option-label={opName}
       data-option-name={splitSize(opName).flavor}
     >
       <ErrorBoundary

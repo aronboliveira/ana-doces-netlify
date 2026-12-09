@@ -1,6 +1,7 @@
 import { ANA_DOCES_CATALOG } from "./productCatalog";
 import type { ProductCatalog } from "../declarations/interfaces";
 import { parsePrice, splitSize, type SizeKey } from "../productOptions/sizePrices";
+import { getPriceOverride, type MenuConfig } from "../config/menuConfig";
 
 export type PriceLeaf = string;
 export interface PriceNode {
@@ -92,13 +93,28 @@ function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, Price
  * product → option → size → price. Frozen once at module load. */
 export const PRICE_TABLE = buildPriceTable(ANA_DOCES_CATALOG);
 
-/** Reads a price using attributes placed on the option row in the DOM. */
+/** Reads a price using attributes placed on the option row in the DOM.
+ * Admin overrides take precedence over the frozen table; a size record that
+ * omits the requested size falls back to the bundled table value. */
 export function priceFor(
   productName: string | undefined,
   optionName: string | undefined,
-  size?: SizeKey
+  size?: SizeKey,
+  config?: MenuConfig,
+  optionLabel?: string
 ): PriceLeaf | undefined {
   if (!productName || !optionName) return undefined;
+  const override = getPriceOverride(
+    config,
+    productName,
+    optionLabel ?? optionName,
+    optionName
+  );
+  if (override !== undefined) {
+    if (typeof override === "string") return override;
+    const scoped = size ? override[size] : undefined;
+    if (scoped !== undefined) return scoped;
+  }
   const node = PRICE_TABLE[productName]?.[optionName];
   if (node === undefined) return undefined;
   if (typeof node === "string") return node;
@@ -106,16 +122,17 @@ export function priceFor(
   return typeof selected === "string" ? selected : undefined;
 }
 
-/** Largest reachable price for a product at a given size. */
+/** Largest reachable price for a product at a given size, after overrides. */
 export function maxPriceFor(
   productName: string,
   options: ReadonlyArray<{ opName: string; price: string } | undefined>,
-  size: SizeKey
+  size: SizeKey,
+  config?: MenuConfig
 ): number {
   const values = (options ?? []).flatMap(option => {
     if (!option) return [];
     const { flavor } = splitSize(option.opName);
-    const price = priceFor(productName, flavor, size);
+    const price = priceFor(productName, flavor, size, config, option.opName);
     return price ? [parsePrice(price)] : [];
   });
   return Math.max(0, ...values);
@@ -124,11 +141,18 @@ export function maxPriceFor(
 /** Applies the active size price to every option row, reading its data attrs. */
 export function applyTablePrices(
   dialog: HTMLElement | null | undefined,
-  size: SizeKey
+  size: SizeKey,
+  config?: MenuConfig
 ): void {
   if (!dialog) return;
   dialog.querySelectorAll<HTMLElement>(".menuOpMenu .opLi").forEach(row => {
-    const price = priceFor(row.dataset.productName, row.dataset.optionName, size);
+    const price = priceFor(
+      row.dataset.productName,
+      row.dataset.optionName,
+      size,
+      config,
+      row.dataset.optionLabel
+    );
     const priceEl = row.querySelector<HTMLElement>(".opSpanPrice");
     if (price && priceEl) priceEl.innerText = `R$ ${price}`;
   });

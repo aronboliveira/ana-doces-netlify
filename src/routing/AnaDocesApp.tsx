@@ -14,10 +14,18 @@ import { AppContext } from "./AppProvider";
 import { voidishAppContext } from "../declarations/types";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { adjustIdentifiers } from "../handlersCmn";
-import { basePath } from "../index";
+import { Provider } from "react-redux";
+import {
+  resetProductMaxPrices,
+  setMenuConfig,
+  store,
+} from "../config/store";
+import { basePath } from "../config/basePath";
+import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
+import { EMPTY_MENU_CONFIG, fetchMenuConfig } from "../config/menuConfig";
 const AnadocesappFallback = () => <ErrorMessageComponent message="Erro carregando a página" />;
 
-export default function AnaDocesApp(): JSX.Element {
+function AnaDocesAppContent(): JSX.Element {
   const navigate = useNavigate(),
     [searchParams, setSearchParams] = useSearchParams(),
     [rooted, setRooted] = useState<boolean>(false),
@@ -26,8 +34,34 @@ export default function AnaDocesApp(): JSX.Element {
     [finished, setFinish] = useState<boolean>(false),
     context = useContext<voidishAppContext>(AppContext);
   if (!context) throw new Error(`No valid context found.`);
-  const { rootsState, setRoot, deleteRoot } = context,
-    products = useMemo(() => buildMenuProducts(ANA_DOCES_CATALOG), []);
+  const dispatch = useAppDispatch(),
+    menuConfig = useAppSelector(state => state.systemConfig.menuConfig),
+    products = useMemo(
+      () => buildMenuProducts(ANA_DOCES_CATALOG, menuConfig),
+      [menuConfig]
+    );
+  const { rootsState, setRoot, deleteRoot } = context;
+  // Fetch the sender app's snapshot once. Any failure leaves the bundled
+  // catalog in place, so the menu never depends on the network being up.
+  useEffect(() => {
+    let active = true;
+    dispatch(setMenuConfig({ config: EMPTY_MENU_CONFIG, status: "loading" }));
+    void fetchMenuConfig().then(config => {
+      if (!active) return;
+      // A new snapshot can lower prices; drop maxima derived from the old one
+      // before the product list is rebuilt.
+      dispatch(resetProductMaxPrices());
+      dispatch(
+        setMenuConfig({
+          config: config ?? EMPTY_MENU_CONFIG,
+          status: config ? "ready" : "fallback",
+        })
+      );
+    });
+    return () => {
+      active = false;
+    };
+  }, [dispatch]);
   useEffect(() => {
     const mainEl =
       document.getElementById("mainRoot") ??
@@ -324,7 +358,7 @@ export default function AnaDocesApp(): JSX.Element {
       );
     }
     setFinish(true);
-  }, [mounted]);
+  }, [mounted, products]);
   useEffect(() => {
     if (!finished) return;
     adjustIdentifiers();
@@ -384,5 +418,16 @@ export default function AnaDocesApp(): JSX.Element {
         />
       </div>
     </ErrorBoundary>
+  );
+}
+
+/** Self-wires the Redux store (like `ProductsProvider`) so the component can
+ * read the menu snapshot even when rendered without an outer `<Provider>`
+ * (tests, or a future independent mount). */
+export default function AnaDocesApp(): JSX.Element {
+  return (
+    <Provider store={store}>
+      <AnaDocesAppContent />
+    </Provider>
   );
 }

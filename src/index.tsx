@@ -16,7 +16,7 @@ import "./styles/fonts.scss";
 import "./styles/styleFix.scss";
 
 // Static config only; mutable app state lives in the Redux store.
-export const basePath = location.pathname;
+export { basePath } from "./config/basePath";
 
 function mountMain(): void {
   const mainEl = document.querySelector("main");

@@ -10,7 +10,7 @@ import {
   capitalizeFirstLetter,
   syncAriaStates,
 } from "../handlersCmn";
-import { basePath } from "../index";
+import { basePath } from "../config/basePath";
 const AccordionitemFallback = () => <ErrorMessageComponent message="Erro carregando item do acordeão" />;
 
 function AccordionItem({

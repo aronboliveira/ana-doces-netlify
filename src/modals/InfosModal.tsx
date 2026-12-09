@@ -12,7 +12,7 @@ import {
   syncAriaStates,
 } from "../handlersCmn";
 import { htmlElementNotFound } from "../handlersErrors";
-import { basePath } from "../index";
+import { basePath } from "../config/basePath";
 import AuthorCard from "../interactives/AuthorCard";
 import AccordionItem from "../interactives/AccordionItem";
 import DeliveryOption from "../interactives/DeliveryOption";

@@ -8,6 +8,8 @@ import {
   DEPRECATED_SUBOPTIONS,
 } from "../../../.deprecated/deprecatedProducts";
 import { ASSET_PATHS } from "src/config/assetPaths";
+import { parseMenuConfig } from "src/config/menuConfig";
+import { priceFor } from "src/data/priceTable";
 
 const products = buildMenuProducts(ANA_DOCES_CATALOG);
 const find = (name: RegExp) => products.find((p) => name.test(p._name));
@@ -226,5 +228,98 @@ describe("live product catalog", () => {
         ),
       ).toBe(true);
     }
+  });
+});
+
+describe("admin config overlay", () => {
+  const config = parseMenuConfig({
+    version: 1,
+    products: {
+      "Cookie Recheado": {
+        unavailable: true,
+        unavailableText: "Sob encomenda",
+        imageOverride: "brownie_generic.webp",
+      },
+      "Geleias artesanais (Frutas da época)": {
+        priceOverrides: {
+          "Frutas Vermelhas": "50,00",
+          Pêssego: { pequeno: "46,00", médio: "48,00", grande: "52,00" },
+        },
+      },
+      "Bolos caseiros e afetivos": {
+        priceOverrides: {
+          "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite":
+            "80,00",
+          "Red Velvet": { grande: "95,00" },
+        },
+      },
+      "Mini Brownies (Frasco Personalizado)": { price: "30,00" },
+    },
+  })!;
+  const overridden = buildMenuProducts(ANA_DOCES_CATALOG, config);
+  const pick = (name: RegExp) =>
+    overridden.find(product => name.test(product._name));
+
+  test("masks a product and keeps its custom text", () => {
+    const cookie = pick(/^Cookie Recheado$/i);
+    expect(cookie?.unavailable).toBe(true);
+    expect(cookie?.unavailableText).toBe("Sob encomenda");
+    // Products without an override stay available.
+    expect(pick(/^Brownie Recheado$/i)?.unavailable).toBe(false);
+  });
+
+  test("swaps the image through the /img/ root", () => {
+    expect(pick(/^Cookie Recheado$/i)?.imgSrc).toBe(
+      ASSET_PATHS.img.products.brownieRecheado
+    );
+  });
+
+  test("sets a flat price for products without options", () => {
+    expect(pick(/^Mini Brownies \(Frasco Personalizado\)$/i)?.price).toBe(
+      "30,00"
+    );
+  });
+
+  test("applies option overrides to both dialog rows and the card range", () => {
+    const geleias = pick(/^geleias artesanais/i);
+    const option = (name: string) =>
+      geleias?.options.find(o => o.opName === name)?.price.replace(
+        /\u00a0/g,
+        " "
+      );
+    expect(option("Frutas Vermelhas")).toBe("R$ 50,00");
+    expect(option("Pêssego")).toBe("R$ 46,00");
+    // Maracujá keeps its bundled 35 and Pêssego's Grande reaches 52.
+    expect(geleias?.price).toBe("35,00 – 52,00");
+  });
+
+  test("overrides explicit size rows and generic size records", () => {
+    const caseiro = pick(/^bolos caseiros e afetivos$/i);
+    const priceOf = (name: string) =>
+      caseiro?.options
+        .find(o => o.opName === name)
+        ?.price.replace(/\u00a0/g, " ");
+    expect(
+      priceOf(
+        "Grande — Bolo de Churros com Cobertura de Mousse de Doce de Leite"
+      )
+    ).toBe("R$ 80,00");
+    // Generic option: the initial row shows the bundled base, and the card
+    // picks up the absolute Grande override.
+    expect(priceOf("Red Velvet")).toBe("R$ 80,00");
+    expect(caseiro?.price).toBe("40,00 – 95,00");
+  });
+
+  test("never mutates the bundled catalog or the frozen price table", () => {
+    expect(priceFor("Geleias artesanais (Frutas da época)", "Frutas Vermelhas"))
+      .toBe("35,00");
+    expect(find(/^Cookie Recheado$/i)?.imgSrc).toBe(
+      ASSET_PATHS.img.products.cookieRecheado
+    );
+    expect(
+      priceRange(
+        ANA_DOCES_CATALOG.find(seed => /^Bolos caseiros/i.test(seed[0]))!
+      )
+    ).toBe("40,00 – 88,00");
   });
 });

@@ -124,4 +124,18 @@ describe("ProductGrid Component", () => {
     const image = screen.getByRole("img", { name: /imagem_test product/i });
     expect(image).toHaveAttribute("data-unavailable", "true");
   });
+
+  test("uses the admin-provided availability text", () => {
+    render(
+      <ProductGrid
+        {...defaultProps}
+        unavailable
+        unavailableText="Sob encomenda"
+      />
+    );
+    expect(screen.getByText("Sob encomenda")).toBeInTheDocument();
+    expect(
+      screen.queryByText("Indisponível no momento")
+    ).not.toBeInTheDocument();
+  });
 });

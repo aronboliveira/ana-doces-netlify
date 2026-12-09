@@ -18,7 +18,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { Provider } from "react-redux";
 import { nullishMenu } from "../declarations/types";
 import SearchBar from "../interactives/SearchBar";
-import { basePath } from "../index";
+import { basePath } from "../config/basePath";
 import { ASSET_PATHS } from "../config/assetPaths";
 import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { setMainItems, store } from "../config/store";
@@ -148,6 +148,7 @@ function ProductsProviderContent({
             priceMax={productMaxPrices[product.id.toString().replaceAll(/\s/g, "-")]}
             footnote={product.footnote}
             unavailable={product.unavailable}
+            unavailableText={product.unavailableText}
             imagePosition={product.imagePosition}
             options={product.options}
             subOptions={

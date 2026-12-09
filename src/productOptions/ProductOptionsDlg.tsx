@@ -1,8 +1,13 @@
 import { ProductOptionsDlgProps } from "../declarations/interfaces";
 import { useRef, useEffect, useMemo } from "react";
-import { useAppDispatch } from "../config/reduxHooks";
+import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { setProductMaxPrice } from "../config/store";
-import { applySizeFilter, normalizeSize, type SizeKey } from "./sizePrices";
+import {
+  applySizeFilter,
+  normalizeSize,
+  SIZES,
+  type SizeKey,
+} from "./sizePrices";
 import {
   applyTablePrices,
   maxPriceFor,
@@ -76,6 +81,7 @@ export default function ProductOptionsDlg({
     >;
   }
   const dispatch = useAppDispatch();
+  const menuConfig = useAppSelector(state => state.systemConfig.menuConfig);
   const optionsRef = useRef<nullishDlg>(null);
   const sizeFromUrl = (): SizeKey | undefined => {
     const marker = location.href.indexOf("&Op-");
@@ -91,11 +97,25 @@ export default function ProductOptionsDlg({
     if (!productId) return;
     const parsePrice = (raw: string) =>
       Number.parseFloat(raw.replace(/[^\d,]/g, "").replace(",", "."));
-    const derived = (options ?? []).flatMap(option => {
-      const value = parsePrice(option?.price ?? "");
-      return Number.isFinite(value) ? [value, value * 1.1] : [];
-    });
-    const derivedMax = Math.max(0, ...derived);
+    // Exact largest reachable price across every size, taking admin overrides
+    // into account. Falls back to the option rows when the product isn't in
+    // the price table (standalone/test renders).
+    const tableMax = productName
+      ? Math.max(
+          0,
+          ...SIZES.map(size =>
+            maxPriceFor(productName, options, size, menuConfig)
+          )
+        )
+      : 0;
+    const optionMax = Math.max(
+      0,
+      ...(options ?? []).flatMap(option => {
+        const value = parsePrice(option?.price ?? "");
+        return Number.isFinite(value) ? [value] : [];
+      })
+    );
+    const derivedMax = Math.max(tableMax, optionMax);
     if (derivedMax > 0)
       dispatch(setProductMaxPrice({ id: productId, value: derivedMax }));
 
@@ -113,7 +133,7 @@ export default function ProductOptionsDlg({
       if (size) {
         activeSizeRef.current = size;
         applySizeFilter(dialog, size);
-        applyTablePrices(dialog, size);
+        applyTablePrices(dialog, size, menuConfig);
         dialog.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(
           radio => {
             radio.checked = radio === ev.target;
@@ -121,7 +141,7 @@ export default function ProductOptionsDlg({
           }
         );
         const reached = productName
-          ? maxPriceFor(productName, options, size)
+          ? maxPriceFor(productName, options, size, menuConfig)
           : 0;
         if (reached > 0)
           dispatch(setProductMaxPrice({ id: productId, value: reached }));
@@ -137,7 +157,7 @@ export default function ProductOptionsDlg({
     };
     dialog.addEventListener("change", handleChange);
     return () => dialog.removeEventListener("change", handleChange);
-  }, [productId, productName, options, dispatch]);
+  }, [productId, productName, options, dispatch, menuConfig]);
 
   const menuRef = useRef<nullishMenu>(null);
   useEffect(() => {
@@ -316,7 +336,7 @@ export default function ProductOptionsDlg({
         const dialog = optionsRef.current;
         if (dialog) {
           applySizeFilter(dialog, activeSizeRef.current);
-          applyTablePrices(dialog, activeSizeRef.current);
+          applyTablePrices(dialog, activeSizeRef.current, menuConfig);
         }
       }, 600);
     } else
@@ -325,7 +345,7 @@ export default function ProductOptionsDlg({
         `Reference for Options Menu related to ${optionsRef.current?.id ?? "ERROR"}`,
         ["HTMLElement"]
       );
-  }, [menuRef, options, root, setOptions, shouldShowOptions, subOptions]);
+  }, [menuRef, options, root, setOptions, shouldShowOptions, subOptions, menuConfig]);
   useEffect(() => {
     const handleKeyPress = (press: KeyboardEvent) => {
       if (press.key === "Escape") {
@@ -550,7 +570,7 @@ export default function ProductOptionsDlg({
                   radio.setAttribute("aria-checked", String(radio.checked))
                 );
               applySizeFilter(optionsRef.current, size);
-              applyTablePrices(optionsRef.current, size);
+              applyTablePrices(optionsRef.current, size, menuConfig);
             }
           }, 300);
         }

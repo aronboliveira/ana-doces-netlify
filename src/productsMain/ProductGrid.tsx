@@ -142,7 +142,7 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
       >
         {isUnavailable && (
           <small className={styles.product__unavailable} role="status">
-            Indisponível no momento
+            {props.unavailableText?.trim() || "Indisponível no momento"}
           </small>
         )}
         <div className={`divProductInfo ${styles['product__info']}`}>

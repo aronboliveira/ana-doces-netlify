@@ -214,6 +214,36 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **Reduced motion**: Respect `prefers-reduced-motion`.
 - **ARIA patterns**: accordion (`aria-expanded`, `aria-controls`), modal (`role=dialog`, `aria-modal=true`), nav landmarks.
 
+## Menu Config Overlays (admin receiver)
+
+The public menu accepts an editorial snapshot from a future separate admin app.
+The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code is
+`src/config/menuConfig.ts`.
+
+- **One fetch, immutable overlay**: `fetchMenuConfig()` runs once from
+  `AnaDocesApp`, times out via `AbortController`, and resolves `null` on any
+  failure. `null` leaves the bundled `ANA_DOCES_CATALOG` untouched.
+- **Endpoint is env-driven**: `menu_config_url` / `menu_config_timeout_ms` in the
+  root `.env`, injected by `vite.config.mts` (same bare `process.env` pattern as
+  `maintenance_mode`). Default `/api/menu-config`, 3000 ms.
+- **Schema v1**: `{ version: 1, products: { <key>: { unavailable,
+  unavailableText, price, imageOverride, priceOverrides } } }`. `version !== 1`
+  is rejected; malformed entries are skipped. `price` is a flat card price for
+  option-less products; option prices use `priceOverrides`.
+- **Product keys** are normalized (`menuProductKey`): accents, `®`, case and
+  punctuation are ignored. Option price overrides match the full option label
+  first, then the flavor. A string override is flat across sizes; a
+  `{ pequeno, médio, grande }` record is absolute per size.
+- **Overlay, never mutation**: `buildMenuProducts(catalog, config)`,
+  `priceFor(..., config)`, `maxPriceFor(..., config)` and
+  `applyTablePrices(..., config)` read the overlay. `PRICE_TABLE` /
+  `ASSET_PATHS` stay frozen.
+- **State**: `systemConfig.menuConfig` + `menuConfigStatus`; `ProductGrid`
+  already renders the availability badge (`unavailableText` overrides the
+  default text) and the dimmed image.
+- **Images**: `imageOverride` is a filename-only under `/img/`
+  (`webp/png/jpg/avif`), with no directories, traversal or external URLs.
+
 ## SEO
 
 - Lighthouse target: **90+**
@@ -250,6 +280,7 @@ Use for touch-target sizing adjustments for elderly users on mobile.
 - **WebP assets (2026-12-08)**: all 34 raster images in `public/img/` were converted with ImageMagick `convert` to `.webp`; originals live in gitignored `.tmp/deprecated_images/`. `ASSET_PATHS` and `index.html` point to `.webp`. Cookie Recheado now uses the supplied `regular-cookie.webp` with `imagePosition: "-12px 0"` (rendered as `object-position`); the former `cookie_generic.webp` was retired to `.tmp/deprecated_images/`.
 - **Mini partition (2026-12-02)**: `Mini Cookies`/`Mini Brownies` now come in `(Frasco Personalizado)` and `(Saquinho)` variants (4 products) using `cookie-bag.webp`, `cookie-jar.webp`, `brownie-bag.webp`, `brownie-jar.webp`; the two former mini products were deprecated, not deleted.
 - **Catalog polish (2026-11-30)**: `ProductSeed` has an optional `sortKey` so the brownie tray sits with the other brownies; a second delivery/production tip row sits under the logo; each `ProductGrid` keeps a local `isUnavailable` state (synced from the optional prop) that shows a top-right "Indisponível no momento" badge and dims its image — inert until a future source of truth drives it.
+- **Menu config receiver (2026-12-09)**: added the v1 editorial snapshot contract (`src/config/menuConfig.ts`), the `systemConfig.menuConfig` slot, and render-time overlays for availability/text, image swaps, option prices and card ranges. `fetchMenuConfig()` runs once with a 3s `AbortController` timeout; any failure/invalid payload leaves the bundled catalog in place. Endpoint is `menu_config_url` (`/api/menu-config` default). Unit coverage: 292 tests across 49 suites.
 - **CI/CD**: GitHub Actions workflow + push rule added. Ready for pipeline test.
 
 ## CI/CD

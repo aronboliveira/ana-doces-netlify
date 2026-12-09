@@ -14,7 +14,8 @@ export class Product {
     public id: looseNum = "noGivenId",
     public footnote: string = "",
     public unavailable: boolean = false,
-    public imagePosition: string = ""
+    public imagePosition: string = "",
+    public unavailableText: string = ""
   ) {
     [price, id].forEach((prop) => {
       if (typeof prop === "number") {

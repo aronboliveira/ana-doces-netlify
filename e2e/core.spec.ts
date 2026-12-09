@@ -36,3 +36,48 @@ test("opens and closes the options dialog", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.locator("dialog")).toHaveCount(0);
 });
+
+test("applies the admin snapshot overlay", async ({ page }) => {
+  await page.route("**/api/menu-config", route =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        version: 1,
+        products: {
+          "Cookie Recheado": {
+            unavailable: true,
+            unavailableText: "Sob encomenda",
+            imageOverride: "brownie_generic.webp",
+          },
+          "Geleias artesanais (Frutas da época)": {
+            priceOverrides: {
+              "Frutas Vermelhas": "50,00",
+              "Pêssego": { pequeno: "46,00", médio: "48,00", grande: "52,00" },
+            },
+          },
+        },
+      }),
+    })
+  );
+
+  await page.goto("/");
+
+  const cookie = page
+    .locator("menu li", { hasText: "Cookie Recheado" })
+    .first();
+  await expect(cookie).toContainText("Sob encomenda");
+  await expect(cookie.locator("img")).toHaveAttribute(
+    "src",
+    /brownie_generic\.webp/
+  );
+
+  const geleias = page
+    .locator("menu li", { hasText: "Geleias artesanais" })
+    .first();
+  await expect(geleias).toContainText("52,00");
+
+  await geleias.click();
+  const peach = page.locator("dialog .opLi", { hasText: "Pêssego" }).first();
+  await expect(peach).toContainText("46,00");
+});

@@ -72,6 +72,7 @@ export interface ProductGridProps {
   detail?: string;
   footnote?: string;
   unavailable?: boolean;
+  unavailableText?: string;
   imagePosition?: string;
   priceMax?: number;
   subOptions: Array<string[]>;
