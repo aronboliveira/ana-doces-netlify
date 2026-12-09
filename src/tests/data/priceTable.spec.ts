@@ -16,10 +16,10 @@ describe("frozen nested price table", () => {
     expect(priceFor("Cookie Recheado", "Ferrero Rocher®")).toBe("15,00");
     expect(
       priceFor("Geleias artesanais (Frutas da época)", "Frutas Vermelhas")
-    ).toBe("35,00");
+    ).toBe("40,00");
     expect(
       priceFor("Geleias artesanais (Frutas da época)", "Pêssego")
-    ).toBe("45,00");
+    ).toBe("35,00");
     expect(
       priceFor(
         "Bolos festivos",
@@ -53,13 +53,39 @@ describe("frozen nested price table", () => {
     ).toBe("99,00");
     expect(
       priceFor("Bolos caseiros e afetivos", "Banana", "pequeno")
-    ).toBe("50,00");
+    ).toBe("35,00");
     expect(
       priceFor("Bolos caseiros e afetivos", "Banana", "médio")
-    ).toBe("52,50");
+    ).toBe("45,00");
     expect(
       priceFor("Bolos caseiros e afetivos", "Banana", "grande")
     ).toBe("55,00");
+  });
+
+  test("uses the PATCH-3 absolute cake prices", () => {
+    const product = "Bolos caseiros e afetivos";
+    const expected: Record<string, [string, string, string]> = {
+      "Banana Fit": ["45,00", "55,00", "65,00"],
+      Café: ["50,00", "65,00", "80,00"],
+      Cenoura: ["45,00", "55,00", "65,00"],
+      Chocolate: ["45,00", "55,00", "65,00"],
+      "Chocolate Fit": ["50,00", "60,00", "70,00"],
+      Coco: ["45,00", "55,00", "70,00"],
+      Formigueiro: ["40,00", "50,00", "60,00"],
+      Laranja: ["40,00", "45,00", "50,00"],
+      Limão: ["40,00", "45,00", "50,00"],
+      "Maçã Fit": ["50,00", "60,00", "70,00"],
+    };
+    for (const [flavor, prices] of Object.entries(expected)) {
+      expect(priceFor(product, flavor, "pequeno")).toBe(prices[0]);
+      expect(priceFor(product, flavor, "médio")).toBe(prices[1]);
+      expect(priceFor(product, flavor, "grande")).toBe(prices[2]);
+    }
+    // Flavors without a PATCH-3 record keep the default derivation.
+    expect(priceFor(product, "Red Velvet", "grande")).toBe("88,00");
+    // Limão Fit was removed from the live options.
+    expect(priceFor(product, "Limão Fit", "pequeno")).toBeUndefined();
+    expect(priceFor(product, "Limão", "pequeno")).toBe("40,00");
   });
 
   test("nests the PATCH-2 cakes under Bolos caseiros e afetivos", () => {
@@ -145,7 +171,7 @@ describe("admin price overlays", () => {
     // The record only supplies Grande; other sizes keep the bundled value.
     expect(
       priceFor("Bolos caseiros e afetivos", "Banana", "médio", config)
-    ).toBe("52,50");
+    ).toBe("45,00");
   });
 
   test("the full option label takes precedence over the flavor", () => {

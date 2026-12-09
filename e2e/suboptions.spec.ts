@@ -15,12 +15,12 @@ test("radio toggles change option prices and keep one selection", async ({
     .click();
 
   const banana = page.locator('dialog [data-option-name="Banana"] .opSpanPrice');
-  await expect(banana).toContainText("50,00");
+  await expect(banana).toContainText("35,00");
 
   for (const [size, price] of [
-    ["médio", "52,50"],
+    ["médio", "45,00"],
     ["grande", "55,00"],
-    ["pequeno", "50,00"],
+    ["pequeno", "35,00"],
   ]) {
     await page.locator(`dialog input[type=radio][value="${size}"]`).click();
     await expect(banana).toContainText(price);
@@ -42,7 +42,7 @@ test("adding and removing an option updates the order total", async ({
     .click();
 
   await page.locator('dialog [aria-label="Adicionar"]').first().click();
-  await expect(total).toHaveText(/R\$\s*25,00/);
+  await expect(total).toHaveText(/R\$\s*28,00/);
   await expect(page.locator("#tbodyOrders")).toContainText(/mini brownies/i);
 
   await page.locator('dialog [aria-label="Remover"]').first().click();

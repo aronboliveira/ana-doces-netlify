@@ -1,7 +1,8 @@
 import { Product, ProductOption } from "../declarations/classes";
 import type { ProductCatalog, ProductSeed } from "../declarations/interfaces";
 import { ASSET_PATHS } from "../config/assetPaths";
-import { splitSize } from "../productOptions/sizePrices";
+import { SIZES, splitSize } from "../productOptions/sizePrices";
+import { caseiroSizePrices } from "./cakeSizePrices";
 import {
   getPriceOverride,
   getProductOverride,
@@ -150,29 +151,29 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
 
   [
     "Geleias artesanais (Frutas da época)",
-    "35,00 – 45,00",
+    "35,00 – 40,00",
     ASSET_PATHS.img.products.geleiaMorango,
     "Geleias caseiras feitas com frutas frescas, selecionadas cuidadosamente para complementar massas e outros doces!",
     Product.fabricOption([
       [
         "Frutas Vermelhas",
-        "35,00",
+        "40,00",
         "Um clássico conquistador! A combinação de frutas vermelhas é garantia de doçura equilibrada e paladar requintado.",
       ],
       [
         "Maracujá",
-        "35,00",
+        "40,00",
         "O sabor intenso e suavemente ácido do Maracujá em uma geleia perfeita para acompanhar massas doces e pães.",
       ],
 
       [
         "Morango",
-        "40,00",
+        "35,00",
         "Feita com frutos frescos e doces, a geleia de morango é um clássico e garantia de satisfação!",
       ],
       [
         "Pêssego",
-        "45,00",
+        "35,00",
         "Delicado e ao mesmo tempo intenso com acento equilibrado, a geleia de pêssego é perfeita para todas as sobremesas!",
       ],
     ]),
@@ -180,13 +181,13 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
 
   [
     "Bolos caseiros e afetivos",
-    "35,00 – 80,00",
+    "35,00 – 88,00",
     ASSET_PATHS.img.products.boloCaseiro,
     "Diversos sabores com um toque especial de doce caseiro. Autênticos e convidativos para todas as horas.",
     Product.fabricOption([
       [
         "Banana",
-        "50,00",
+        "35,00",
         "Úmido e perfumado, perfeito para acompanhar um café da tarde! Feita com massa integral.",
       ],
       [
@@ -231,14 +232,14 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       [
         "Cenoura",
-        "40,00",
-        "Clássico, macio e saboroso, com a sensação de receita de família!",
+        "45,00",
+        "Clássico, macio e saboroso, com a sensação de receita de família! Feito com cobertura de ganache de chocolate",
       ],
 
       [
         "Chocolate",
-        "40,00",
-        "Rico, indulgente e sempre certeiro! Uma verdadeira tentação para qualquer hora.",
+        "45,00",
+        "Rico, indulgente e sempre certeiro! Uma verdadeira tentação para qualquer hora. Feito com cobertura de Ganache de chocolate",
       ],
       [
         "Chocolate Fit",
@@ -248,12 +249,12 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       [
         "Coco",
         "45",
-        "Leve, fofo e com toques de fibra vegetal, é a dose perfeita de doçura tropical.",
+        "Leve, fofo e com toques de fibra vegetal, é a dose perfeita de doçura tropical. Cobertura feita com flocos de coco.",
       ],
       [
         "Formigueiro",
         "40",
-        "Equilibrando suavidade com toques de intensidade do chocolate meio-amargo, sempre uma boa opção!",
+        "Equilibrando suavidade com toques de intensidade do chocolate meio-amargo, sempre uma boa opção! Cobertura de Ganache de chocolate e granulado",
       ],
       [
         "Laranja",
@@ -262,13 +263,8 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       ["Limão", "40", "Ácido e doce na medida certa, um deleite provocante!"],
       [
-        "Limão Fit",
-        "45",
-        "Versão utilizando Adoçantes no lugar de Açúcar, para refeições mais equilibradas.",
-      ],
-      [
         "Maçã Fit",
-        "60,00",
+        "50,00",
         "Versão com Farelo de Aveia e substituindo Adoçantes no lugar de Açúcar",
       ],
       [
@@ -398,7 +394,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
 
   [
     "Mini Cookies (Frasco Personalizado)",
-    "25,00",
+    "39,90",
     ASSET_PATHS.img.products.miniCookieJar,
     "Versões mini dos Cookies em frasco personalizado.",
     Product.fabricOption([
@@ -450,7 +446,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
   [
     "Mini Brownies (Frasco Personalizado)",
-    "25,00",
+    "42,00",
     ASSET_PATHS.img.products.miniBrownieJar,
     "Mini brownies gourmet sem recheio em frasco personalizado.",
     Product.fabricOption([]),
@@ -460,7 +456,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
   [
     "Mini Brownies (Saquinho)",
-    "25,00",
+    "28,00",
     ASSET_PATHS.img.products.miniBrownieBag,
     "Mini brownies gourmet sem recheio em saquinho.",
     Product.fabricOption([]),
@@ -523,31 +519,42 @@ export function priceRange(seed: ProductSeed, config?: MenuConfig): string {
         absoluteValues.push(Number.isFinite(value) ? value : fallback);
         continue;
       }
-      // Generic option with a size record: Pequeno is the derivation base;
-      // sizes supplied explicitly are always taken as-is.
-      const base = parse(override.pequeno ?? "");
-      for (const key of ["pequeno", "médio", "grande"] as const) {
+      // Generic option with a size record: sizes supplied by the admin are
+      // absolute; missing sizes fall back to the bundled table (fixed record
+      // or the default +5%/+10% derivation), exactly like `priceFor`.
+      const fixedPrices = caseiroSizePrices(seed[0], flavor);
+      for (const key of SIZES) {
         const supplied = override[key];
-        const value =
-          supplied !== undefined
-            ? parse(supplied)
-            : Number.isFinite(base)
-              ? base * SIZE_FACTOR[key]
-              : NaN;
+        const bundled = fixedPrices
+          ? parse(fixedPrices[key])
+          : Number.isFinite(fallback)
+            ? fallback * (hasSizeRadios ? SIZE_FACTOR[key] : 1)
+            : NaN;
+        const value = supplied !== undefined ? parse(supplied) : bundled;
         if (Number.isFinite(value)) absoluteValues.push(value);
       }
       continue;
     }
 
-    if (!Number.isFinite(fallback)) {
-      if (!size) {
-        const seedFallback = parse(seed[1]);
-        if (Number.isFinite(seedFallback)) genericValues.push(seedFallback);
+    if (size) {
+      if (Number.isFinite(fallback)) explicitValues.push(fallback);
+      continue;
+    }
+    // PATCH-3 cake flavors carry absolute per-size prices instead of the
+    // default +5%/+10% derivation.
+    const fixed = caseiroSizePrices(seed[0], flavor);
+    if (fixed) {
+      for (const key of SIZES) {
+        const value = parse(fixed[key]);
+        if (Number.isFinite(value)) absoluteValues.push(value);
       }
       continue;
     }
-    if (size) explicitValues.push(fallback);
-    else genericValues.push(fallback);
+    if (Number.isFinite(fallback)) genericValues.push(fallback);
+    else {
+      const seedFallback = parse(seed[1]);
+      if (Number.isFinite(seedFallback)) genericValues.push(seedFallback);
+    }
   }
 
   const everything = [...explicitValues, ...genericValues, ...absoluteValues];

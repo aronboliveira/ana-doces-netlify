@@ -2,6 +2,7 @@ import { ANA_DOCES_CATALOG } from "./productCatalog";
 import type { ProductCatalog } from "../declarations/interfaces";
 import { parsePrice, splitSize, type SizeKey } from "../productOptions/sizePrices";
 import { getPriceOverride, type MenuConfig } from "../config/menuConfig";
+import { caseiroSizePrices } from "./cakeSizePrices";
 
 export type PriceLeaf = string;
 export interface PriceNode {
@@ -74,13 +75,17 @@ function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, Price
         if (!node[name] || typeof node[name] === "string") node[name] = {};
         (node[name] as Record<string, PriceLeaf>)[size] = format(value);
       } else if (hasGenericSizes(product)) {
-        // Generic options have no explicit size rows: derive each level from
-        // the base price, keeping Grande at the accepted +10%.
-        node[name] = {
-          pequeno: format(value),
-          médio: format(value * 1.05),
-          grande: format(value * 1.1),
-        };
+        // PATCH-3 flavors carry absolute per-size prices; the rest have no
+        // explicit size rows and derive each level from the base price,
+        // keeping Grande at the accepted +10%.
+        const fixed = caseiroSizePrices(product, name);
+        node[name] = fixed
+          ? { ...fixed }
+          : {
+              pequeno: format(value),
+              médio: format(value * 1.05),
+              grande: format(value * 1.1),
+            };
       } else node[name] = format(value);
     }
     table[product] = node;

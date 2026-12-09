@@ -396,5 +396,10 @@ export const DEPRECATED_SUBOPTIONS: ReadonlyArray<readonly string[]> = [
     "",
     "Versão substituindo o Açúcar por Adoçantes e Manteiga por Óleos vegetais.",
   ],
+  [
+    "Limão Fit",
+    "45",
+    "Versão utilizando Adoçantes no lugar de Açúcar, para refeições mais equilibradas.",
+  ],
   ["Morango", "", "Suculento e doce, uma celebração de frescor e suavidade."],
 ];
