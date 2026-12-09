@@ -37,6 +37,48 @@ test("opens and closes the options dialog", async ({ page }) => {
   await expect(page.locator("dialog")).toHaveCount(0);
 });
 
+test("opening the options dialog keeps the current scroll position", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const before = await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = "auto";
+    const items = [...document.querySelectorAll("li.divProduct")] as HTMLElement[];
+    const target = items[6] ?? items[items.length - 1];
+    window.scrollTo(
+      0,
+      target.getBoundingClientRect().top + window.scrollY - 120
+    );
+    await new Promise(resolve => setTimeout(resolve, 100));
+    return window.scrollY;
+  });
+  expect(before).toBeGreaterThan(200);
+
+  // Dispatch the click in-page: Playwright's locator.click() would itself
+  // scroll the target into view and mask a jump caused by the dialog.
+  await page.evaluate(() => {
+    const items = [...document.querySelectorAll("li.divProduct")] as HTMLElement[];
+    (items[6] ?? items[items.length - 1]).click();
+  });
+  const dialog = page.locator("dialog");
+  await expect(dialog).toBeVisible();
+
+  const after = await page.evaluate(() => {
+    const dlg = document.querySelector("dialog[open]")!;
+    const rect = dlg.getBoundingClientRect();
+    return {
+      scrollY: window.scrollY,
+      position: getComputedStyle(dlg).position,
+      top: rect.top,
+      viewport: window.innerHeight,
+    };
+  });
+  expect(after.scrollY).toBe(before);
+  expect(after.position).toBe("fixed");
+  expect(after.top).toBeGreaterThanOrEqual(0);
+  expect(after.top).toBeLessThan(after.viewport);
+});
+
 test("applies the admin snapshot overlay", async ({ page }) => {
   await page.route("**/api/menu-config", route =>
     route.fulfill({

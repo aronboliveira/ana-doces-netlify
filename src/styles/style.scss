@@ -279,7 +279,7 @@ menu {
 }
 
 dialog {
-  position: absolute;
+  position: fixed;
   border: white;
   width: 4vw;
   height: 2vh;
@@ -1010,6 +1010,16 @@ table.table {
     margin-bottom: 0;
     margin-left: calc(1% + 2vw);
   }
+}
+
+// A modal <dialog> must stay viewport-fixed: with `position: relative` (the
+// generic .modal-content rule) the top layer falls back to `absolute`, so
+// showModal()/focus() scrolls the page to the dialog's flow position near the
+// top of the document. `dialog.modal-content` outranks that generic rule.
+dialog.modal-content {
+  position: fixed;
+  inset-block: 0;
+  margin-block: auto;
 }
 
 .modal-content-stk2 {
