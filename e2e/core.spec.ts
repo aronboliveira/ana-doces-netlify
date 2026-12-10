@@ -44,7 +44,8 @@ test("opening the options dialog keeps the current scroll position", async ({
   // The menu mounts asynchronously after the load event; wait for real cards
   // before measuring scroll, otherwise the NodeList is still empty.
   await expect(page.locator("li.divProduct").nth(6)).toBeVisible();
-  const before = await page.evaluate(async () => {
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => {
     document.documentElement.style.scrollBehavior = "auto";
     const items = [...document.querySelectorAll("li.divProduct")] as HTMLElement[];
     const target = items[6] ?? items[items.length - 1];
@@ -52,9 +53,11 @@ test("opening the options dialog keeps the current scroll position", async ({
       0,
       target.getBoundingClientRect().top + window.scrollY - 120
     );
-    await new Promise(resolve => setTimeout(resolve, 100));
-    return window.scrollY;
   });
+  // Scrolling wakes lazy images and the menu-config fetch may still resolve;
+  // both shift layout, so let the page go idle before taking the reference.
+  await page.waitForLoadState("networkidle");
+  const before = await page.evaluate(() => window.scrollY);
   expect(before).toBeGreaterThan(200);
 
   // Dispatch the click in-page: Playwright's locator.click() would itself
