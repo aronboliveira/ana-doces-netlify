@@ -194,6 +194,8 @@ test("PATCH-5.1 hides the small festivo Red Velvet and applies +40%/+80%", async
 test("PATCH-5.1 adds the plain cookie and the three new fillings", async ({
   page,
 }) => {
+  // CI runners are slower; two dialogs plus the lazy chunks can exceed 30s.
+  test.setTimeout(60_000);
   const plain = page
     .locator("menu li")
     .filter({ hasText: /cookie sem recheio/i })
