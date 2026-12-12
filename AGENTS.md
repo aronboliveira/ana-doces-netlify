@@ -25,7 +25,9 @@
 npm run dev      # Vite dev server (localhost:5173)
 npm run build    # tsc --noEmit && vite build
 npm test         # Jest (no watch by default)
-npm run test:e2e # Playwright core-flow tests (starts its own Vite server)
+npm run test:e2e # Playwright core-flow tests (starts its own Vite server, port 5174)
+                 # E2E_PORT=5175 npm run test:e2e if another app owns 5174;
+                 # --bypass-lock is already passed so your dev server can stay up.
 npm run lint     # ESLint flat config
 npm audit --audit-level=moderate  # Dependency vulnerability gate (0 expected)
 ```
@@ -48,7 +50,7 @@ src/
 ├── hooks/            # useMaintenanceMode (custom hooks)
 ├── config/           # Redux store, typed hooks, maintenance_mode, assetPaths
 ├── data/             # Typed live catalog + price ranges
-├── .deprecated/      # Archived original/retired catalogs (reference only)
+├── .deprecated/      # LOCAL-ONLY archive (gitignored) — never import it from src/ or tests
 ├── handlersCmn.tsx   # Shared handlers (~3k lines, caution: automock-unfriendly)
 ├── styles/
 │   ├── abstracts/    # _variables, _mixins, _functions, _placeholders
@@ -272,6 +274,7 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
 - **TEXT PATCH-4 (2026-12-09)**: applied `.tmp/DEC-2026-NEW-TEXT-PATCH-4.md`. The six Churros/Nozes cake rows in `Bolos caseiros e afetivos` no longer carry `Pequeno/Médio/Grande — ` prefixes: the size now lives in `ProductOption.size` metadata, is emitted as `data-size` on the dialog row, and `optionSize()` resolves it before the legacy name prefix. `applySizeFilter()`, `PRICE_TABLE`, `priceRange()` and the overlay helpers all read that metadata, so radio filtering, exact prices and card ranges still work with plain labels. Both cakes got their new descriptive text, and each mini-cookie product now has only `Baunilha com Gotas de Chocolate` and `Chocolatudo` (the Red Velvet option was archived in `DEPRECATED_SUBOPTIONS`).
 - **Modal scroll fix (2026-12-09)**: a top-layer `<dialog>` whose winning `position` is anything but `fixed` computes to `absolute`, so `showModal()`/`focus()` scrolled the page to the dialog's flow position near the top. `dialog.modal-content` in `src/styles/style.scss` now sets `position: fixed; inset-block: 0; margin-block: auto` (outranking the generic `.modal-content { position: relative }`), and the bare `dialog` rule no longer uses `absolute` — the modal opens centered in the current viewport without moving the scroll. Covered by a Playwright regression test in `e2e/core.spec.ts`.
 - **PRICES/TEXT PATCH-5.2 (2026-12-11)**: the options dialog's close button is now a compact 2.25rem X pinned 0.25rem from the dialog's top-right corner, recolored with `$gold-light` (the lighter palette token used by other vector icons) instead of Bootstrap's black glyph. Deep links were completely broken: the dialog wrote hand-made aliases (`bolo-caseiro` for `Bolos caseiros e afetivos`) that didn't match the `<li>` slugs, and `ProductsProvider`'s 1s dispatcher read the stale `mainItems` from its `[]` closure. `src/config/menuParams.ts` now owns the two minimal keys (`?&<slug>&Op-<variation>`), derives every slug from the real `<li>` id via `menuItemSlug()`, parses with `URLSearchParams`, and clears only those keys; `applySubOptParam` matches radio values literally instead of with a regex; `AnaDocesApp` no longer clears a pending deep link; the dispatcher reads live Redux state and skips when a dialog is already open. Covered by new helper unit tests and two Playwright tests (`e2e/core.spec.ts`).
+- **Archive decoupling + a11y (2026-12-11)**: `chore: clear .deprecated` untracked the archive but left two suites importing it (`productCatalog.spec.ts`, `originalCatalog.spec.ts`) — fine locally where the files lingered, fatal on a fresh CI clone. The specs no longer reference `.deprecated/` (retired items are asserted absent from the live menu) and `originalCatalog.spec.ts` was removed with its subject. Also bumped the PATCH-5.2 close X from 2.25rem (36px) to **2.75rem (44px)** to respect the minimum touch target; the glyph still renders at 1rem.
 - **CI action runtimes (2026-12-10)**: bumped `actions/checkout` and `actions/setup-node` to **v5** and `actions/upload-artifact` to **v6** — all declare `node24`, which clears the "Node.js 20 is deprecated" annotations GitHub was emitting on every job. Note that `upload-artifact@v5` still runs on node20, so v6 is the minimum useful bump there. This runtime is only the actions' own plumbing; the project keeps building on Node 26.15.0 from `.nvmrc`.
 - **Pre-deploy hardening (2026-12-09)**: added a Playwright regression test proving the same unprefixed cake flavor ordered in two sizes creates two order rows with the correct sum (ids come from `relLi.id` + the size radio text, so duplicate labels don't collide), a unit test for unknown `data-size` metadata falling back to generic rows, and a fifth CI job (`e2e`) that installs Chromium and runs the Playwright suite on every push/PR.
 - **Node 26 LTS (2026-12-09)**: runtime moved from 22 to **26.15.0 'Lithium'** (security release). `.nvmrc` pins the exact version, `netlify.toml` sets `NODE_VERSION = "26.15.0"`, CI reads it via `node-version-file: .nvmrc` (single source of truth), and `package.json` declares `engines.node = "^26.15.0"` / `engines.npm = ">=11.21.3"`. The Dockerfile uses `node:26-bookworm` because the `26.15.0-bookworm` tag is not on Docker Hub yet — switch to the pinned tag once published. `@types/node` was already on 26.x. Gates re-run on Node 26.15.0.
@@ -311,7 +314,8 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
 - **Stylesheets**: Every `*.scss`/`*.css` must live under `src/styles/` (globals, abstracts and CSS Modules alike). Enforced by `src/tests/styles/layout.spec.ts`.
 - **Client copy**: All user-visible text (spinners, error fallbacks, `aria-label`s, alerts) must be pt-BR. English is acceptable only in developer-facing `console.*` diagnostics.
 - **Asset paths**: Never hardcode `/img/...` in TS/TSX — use the recursively frozen `ASSET_PATHS` record from `src/config/assetPaths.ts` (or `imgPath(name)` for dynamic names, memoized in components). Static `index.html` meta tags are the only unavoidable literals.
-- **Scratch areas**: `.tmp/` and `utils/.llms/` are gitignored — local dev artifacts only.
+- **Scratch areas**: `.tmp/`, `utils/.llms/` and `.deprecated/` are gitignored — local dev artifacts only. Since 2026-12-11 the retired/original catalog archive is **not tracked** (history preserves it), so no file under `src/` or `src/tests/` may import from `.deprecated/`: a fresh CI clone would fail to resolve the module. Retired products/options are asserted as *absent from the live catalog*, not as present in the archive.
+- **Touch targets**: keep interactive controls at ≥44×44px (2.75rem), including icon-only buttons such as the dialog close X — size the hit area, shrink the glyph with `background-size`.
 - **No secrets**: Never print or commit secrets. None exist in this repo currently.
 - **ESLint**: Flat config at `eslint.config.js`. Rules: `no-restricted-globals: off`, `react-hooks/exhaustive-deps: off`, `react/react-in-jsx-scope: off`, `react/prop-types: off`.
 
