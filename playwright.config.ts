@@ -1,16 +1,23 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Override with E2E_PORT when another local app already owns the default
+// (5173 is the dev server; 5174 may also host a different project).
+const port = Number(process.env.E2E_PORT ?? 5174);
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./e2e",
   timeout: 30_000,
   use: {
-    baseURL: "http://127.0.0.1:5174",
+    baseURL,
     ...devices["Desktop Chrome"],
   },
   webServer: {
-    command: "npm run dev -- --host 127.0.0.1 --port 5174 --strictPort",
-    url: "http://127.0.0.1:5174",
-    // Never reuse port 5173: another app may already be serving there.
+    // --bypass-lock: Vite 8 refuses a second dev process for this project
+    // while your interactive dev server is running; the e2e one is ephemeral.
+    command: `npm run dev -- --host 127.0.0.1 --port ${port} --strictPort --bypass-lock`,
+    url: baseURL,
+    // Never reuse an existing server: it may belong to another app.
     reuseExistingServer: false,
     timeout: 60_000,
   },
