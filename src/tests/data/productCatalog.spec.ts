@@ -168,6 +168,7 @@ describe("live product catalog", () => {
     const plain = find(/^Cookie sem recheio$/i);
     expect(plain?.price).toBe("12,00");
     expect(plain?.imgSrc).toBe(ASSET_PATHS.img.products.cookieSemRecheio);
+    expect(plain?.imagePosition).toBe("-12px 0");
     expect(plain?.options.map((o) => o.opName)).toEqual(["Brown Butter"]);
 
     const recheado = find(/^Cookie Recheado$/i);

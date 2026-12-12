@@ -175,6 +175,9 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Saboroso, leve e macio cookie com massa mesclada com manteiga tostada e coberto com chips de chocolate.",
       ],
     ]),
+    undefined,
+    undefined,
+    "-12px 0",
   ],
 
   [
