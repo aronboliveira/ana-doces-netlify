@@ -2,7 +2,7 @@ import { ANA_DOCES_CATALOG } from "./productCatalog";
 import type { ProductCatalog } from "../declarations/interfaces";
 import { optionSize, parsePrice, type SizeKey } from "../productOptions/sizePrices";
 import { getPriceOverride, type MenuConfig } from "../config/menuConfig";
-import { caseiroSizePrices } from "./cakeSizePrices";
+import { fixedCakeSizePrices } from "./cakeSizePrices";
 
 export type PriceLeaf = string;
 export interface PriceNode {
@@ -29,29 +29,6 @@ const format = (value: number): PriceLeaf =>
 const hasGenericSizes = (product: string): boolean =>
   /caseiro|afetiv|festiv/i.test(product);
 
-/** Flavors marked "same absolute increment as pequeno" in
- * `.tmp/DEC-2026-NEW-PRICES.md` follow the default size rule instead of a
- * fixed exception price. */
-const DEFAULT_INCREMENT_FLAVORS = new Set(["Brigadeiro com Morango"]);
-
-function applyDefaultIncrements(
-  table: Record<string, Record<string, PriceLeaf | Record<string, PriceLeaf>>>
-): void {
-  for (const node of Object.values(table)) {
-    for (const [flavor, value] of Object.entries(node)) {
-      if (!DEFAULT_INCREMENT_FLAVORS.has(flavor)) continue;
-      if (typeof value === "string") continue;
-      const base = Math.min(...Object.values(value).map(parsePrice));
-      if (!Number.isFinite(base)) continue;
-      node[flavor] = {
-        pequeno: format(base),
-        médio: format(base * 1.05),
-        grande: format(base * 1.1),
-      };
-    }
-  }
-}
-
 function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, PriceNode>> {
   const table: Record<string, Record<string, PriceLeaf | Record<string, PriceLeaf>>> = {};
   for (const seed of catalog) {
@@ -63,25 +40,29 @@ function buildPriceTable(catalog: ProductCatalog): Readonly<Record<string, Price
       if (!rawName || !Number.isFinite(value)) continue;
       const { flavor: name, size } = optionSize(rawName, option.size);
       if (size) {
+        const fixed = fixedCakeSizePrices(product, name);
+        // A fixed record with a missing size is intentional (the small Red
+        // Velvet festivo cake isn't sold): no price is published for it.
+        const price = fixed ? fixed[size] : format(value);
+        if (!price) continue;
         if (!node[name] || typeof node[name] === "string") node[name] = {};
-        (node[name] as Record<string, PriceLeaf>)[size] = format(value);
+        (node[name] as Record<string, PriceLeaf>)[size] = price;
       } else if (hasGenericSizes(product)) {
-        // PATCH-3 flavors carry absolute per-size prices; the rest have no
-        // explicit size rows and derive each level from the base price,
-        // keeping Grande at the accepted +10%.
-        const fixed = caseiroSizePrices(product, name);
+        // Fixed flavors carry absolute per-size prices; the rest have no
+        // explicit size rows and derive each level from the base price with
+        // the PATCH-5.1 defaults: +40% for médio, +80% for grande.
+        const fixed = fixedCakeSizePrices(product, name);
         node[name] = fixed
           ? { ...fixed }
           : {
               pequeno: format(value),
-              médio: format(value * 1.05),
-              grande: format(value * 1.1),
+              "médio": format(value * 1.4),
+              grande: format(value * 1.8),
             };
       } else node[name] = format(value);
     }
     table[product] = node;
   }
-  applyDefaultIncrements(table);
   return deepFreeze(table);
 }
 

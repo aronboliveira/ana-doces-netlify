@@ -155,6 +155,69 @@ test("the same cake flavor in two sizes creates separate order rows", async ({
   await expect(page.locator("#tbodyOrders")).toContainText(/grande/i);
 });
 
+test("PATCH-5.1 hides the small festivo Red Velvet and applies +40%/+80%", async ({
+  page,
+}) => {
+  await page
+    .locator("menu li")
+    .filter({ hasText: /bolos festivos/i })
+    .first()
+    .click();
+
+  const velvetLabel = "Red Velvet com Mousse de Chocolate Branco e Morango";
+  const small = page.locator(
+    `dialog .opLi[data-option-name="${velvetLabel}"][data-size="pequeno"]`,
+  );
+  const medium = page.locator(
+    `dialog .opLi[data-option-name="${velvetLabel}"][data-size="médio"]:visible`,
+  );
+  await expect(small).toBeHidden();
+  await expect(small.locator('button[aria-label="Adicionar"]')).toBeDisabled();
+
+  await page.locator('dialog input[type=radio][value="médio"]').click();
+  await expect(medium).toBeVisible();
+  await expect(medium.locator(".opSpanPrice")).toHaveText("R$ 100,00");
+  await expect(medium.locator('button[aria-label="Adicionar"]')).toBeEnabled();
+
+  const granulado = page.locator(
+    'dialog .opLi[data-option-name="Brigadeiro Granulado"]:visible .opSpanPrice',
+  );
+  await expect(granulado).toHaveText("R$ 168,00");
+  await page.locator('dialog input[type=radio][value="grande"]').click();
+  await expect(granulado).toHaveText("R$ 216,00");
+
+  await page.locator('dialog input[type=radio][value="pequeno"]').click();
+  await expect(granulado).toHaveText("R$ 120,00");
+  await expect(small).toBeHidden();
+});
+
+test("PATCH-5.1 adds the plain cookie and the three new fillings", async ({
+  page,
+}) => {
+  const plain = page
+    .locator("menu li")
+    .filter({ hasText: /cookie sem recheio/i })
+    .first();
+  await expect(plain).toContainText("12,00");
+  await plain.click();
+  const plainNames = page.locator("dialog .opLi .opSpanName");
+  await expect(plainNames).toHaveCount(1);
+  await expect(plainNames.first()).toHaveText("Brown Butter");
+  await page.keyboard.press("Escape");
+
+  await page
+    .locator("menu li")
+    .filter({ hasText: /cookie recheado/i })
+    .first()
+    .click();
+  for (const name of ["Dubai", "Limão Siciliano", "Churros"]) {
+    const row = page.locator(
+      `dialog .opLi[data-option-name="${name}"] .opSpanPrice`,
+    );
+    await expect(row).toHaveText("R$ 14,00");
+  }
+});
+
 test("mini cookies expose only the two PATCH-4 options", async ({ page }) => {
   await page
     .locator("menu li")

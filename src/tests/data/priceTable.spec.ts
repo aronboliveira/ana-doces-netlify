@@ -29,28 +29,30 @@ describe("frozen nested price table", () => {
     ).toBe("250,00");
     expect(
       priceFor("Bolos festivos", "Branco com Chantili e Morango", "pequeno")
-    ).toBe("280,00");
+    ).toBe("100,00");
     expect(
       priceFor("Bolos festivos", "Branco com Chantili e Morango", "médio")
-    ).toBe("294,00");
+    ).toBe("140,00");
     expect(
       priceFor("Bolos festivos", "Branco com Chantili e Morango", "grande")
-    ).toBe("308,00");
+    ).toBe("180,00");
+    // Generic festivo flavors follow the new +40%/+80% defaults.
     expect(
       priceFor("Bolos festivos", "Brigadeiro Granulado", "médio")
-    ).toBe("126,00");
+    ).toBe("168,00");
     expect(priceFor("Bolos festivos", "Ouro Branco®", "grande")).toBe(
-      "132,00"
+      "216,00"
     );
     expect(
       priceFor("Bolos festivos", "Brigadeiro com Morango", "pequeno")
-    ).toBe("90,00");
+    ).toBe("110,00");
     expect(
       priceFor("Bolos festivos", "Brigadeiro com Morango", "médio")
-    ).toBe("94,50");
+    ).toBe("150,00");
     expect(
       priceFor("Bolos festivos", "Brigadeiro com Morango", "grande")
-    ).toBe("99,00");
+    ).toBe("190,00");
+    expect(priceFor("Cookie sem recheio", "Brown Butter")).toBe("12,00");
     expect(
       priceFor("Bolos caseiros e afetivos", "Banana", "pequeno")
     ).toBe("35,00");
@@ -81,8 +83,10 @@ describe("frozen nested price table", () => {
       expect(priceFor(product, flavor, "médio")).toBe(prices[1]);
       expect(priceFor(product, flavor, "grande")).toBe(prices[2]);
     }
-    // Flavors without a PATCH-3 record keep the default derivation.
-    expect(priceFor(product, "Red Velvet", "grande")).toBe("88,00");
+    // PATCH-5.1 gives Red Velvet its own fixed record.
+    expect(priceFor(product, "Red Velvet", "pequeno")).toBe("60,00");
+    expect(priceFor(product, "Red Velvet", "médio")).toBe("70,00");
+    expect(priceFor(product, "Red Velvet", "grande")).toBe("80,00");
     // Limão Fit was removed from the live options.
     expect(priceFor(product, "Limão Fit", "pequeno")).toBeUndefined();
     expect(priceFor(product, "Limão", "pequeno")).toBe("40,00");
@@ -101,6 +105,29 @@ describe("frozen nested price table", () => {
     expect(priceFor(parent, churros, "médio")).toBe("55,00");
     expect(priceFor(parent, churros, "grande")).toBe("70,00");
     expect(priceFor(nozes, "grande")).toBeUndefined();
+  });
+
+  test("uses the PATCH-5.1 festivo prices and unprefixed labels", () => {
+    const festa = "Bolos festivos";
+    for (const [flavor, prices] of [
+      ["Chocolate com Brigadeiro e Kit Kat®", ["150,00", "200,00", "250,00"]],
+      ["Ferrero Rocher®", ["150,00", "200,00", "250,00"]],
+      [
+        "Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        ["160,00", "210,00", "260,00"],
+      ],
+    ] as const)
+      for (const [size, price] of [
+        ["pequeno", prices[0]],
+        ["médio", prices[1]],
+        ["grande", prices[2]],
+      ] as const)
+        expect(priceFor(festa, flavor, size)).toBe(price);
+
+    const velvet = "Red Velvet com Mousse de Chocolate Branco e Morango";
+    expect(priceFor(festa, velvet, "pequeno")).toBeUndefined();
+    expect(priceFor(festa, velvet, "médio")).toBe("100,00");
+    expect(priceFor(festa, velvet, "grande")).toBe("140,00");
   });
 
   test("applies prices from DOM attributes", () => {

@@ -1,5 +1,5 @@
 import { ProductOptionsDlgProps } from "../declarations/interfaces";
-import { useRef, useEffect, useMemo } from "react";
+import { useReducer, useRef, useEffect, useMemo } from "react";
 import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { setProductMaxPrice } from "../config/store";
 import {
@@ -55,6 +55,47 @@ const ProductOptionsDlgFallback = () => (
   <ErrorMessageComponent message="Erro carregando janela modal!" />
 );
 
+/** PATCH-5.1: the small Red Velvet cake is not sold, so its row is hidden and
+ * its add/remove buttons are disabled while "pequeno" is selected. */
+const UNSOLD_SMALL_CAKE = "Red Velvet com Mousse de Chocolate Branco e Morango";
+const FESTIVOS_PRODUCT = "Bolos festivos";
+
+interface VariationState {
+  readonly size: SizeKey;
+  readonly hiddenLabels: ReadonlyArray<string>;
+  readonly disabledLabels: ReadonlyArray<string>;
+}
+type VariationAction = {
+  type: "select";
+  size: SizeKey;
+  productName?: string;
+};
+
+function variationReducer(
+  _state: VariationState,
+  action: VariationAction
+): VariationState {
+  const unsold =
+    action.productName === FESTIVOS_PRODUCT && action.size === "pequeno";
+  const labels = unsold ? [UNSOLD_SMALL_CAKE] : [];
+  return { size: action.size, hiddenLabels: labels, disabledLabels: labels };
+}
+
+/** Applies the reducer's decision to the options already mounted in the
+ * separate menu root, where React props don't reach after the initial render. */
+function applyVariationState(dialog: HTMLElement, state: VariationState): void {
+  dialog.querySelectorAll<HTMLElement>(".menuOpMenu .opLi").forEach(row => {
+    const label = row.dataset.optionLabel ?? "";
+    const hidden = state.hiddenLabels.includes(label);
+    if (hidden) row.hidden = true;
+    const disabled = hidden || state.disabledLabels.includes(label);
+    row.querySelectorAll<HTMLButtonElement>("button").forEach(button => {
+      button.disabled = disabled;
+      button.setAttribute("aria-disabled", String(disabled));
+    });
+  });
+}
+
 export default function ProductOptionsDlg({
   shouldShowOptions = true,
   options = [],
@@ -91,8 +132,29 @@ export default function ProductOptionsDlg({
   const sizeFromUrl = (): SizeKey | undefined =>
     normalizeSize(readMenuParams().variation ?? "");
   const activeSizeRef = useRef<SizeKey>(sizeFromUrl() ?? "pequeno");
-  // Largest reachable price: every option price plus its Grande (+10%)
-  // variation, persisted once so the main-menu card shows the true maximum.
+  const [variation, dispatchVariation] = useReducer(
+    variationReducer,
+    activeSizeRef.current,
+    size =>
+      variationReducer(
+        { size, hiddenLabels: [], disabledLabels: [] },
+        { type: "select", size, productName }
+      )
+  );
+  const variationRef = useRef(variation);
+  variationRef.current = variation;
+  const selectVariation = (size: SizeKey): void => {
+    const action: VariationAction = { type: "select", size, productName };
+    const next = variationReducer(variationRef.current, action);
+    variationRef.current = next;
+    dispatchVariation(action);
+    if (optionsRef.current) applyVariationState(optionsRef.current, next);
+  };
+  useEffect(() => {
+    if (optionsRef.current) applyVariationState(optionsRef.current, variation);
+  }, [variation]);
+  // Largest reachable price across every size, persisted once so the main
+  // menu card shows the true maximum.
   useEffect(() => {
     if (!productId) return;
     const parsePrice = (raw: string) =>
@@ -134,6 +196,7 @@ export default function ProductOptionsDlg({
         activeSizeRef.current = size;
         applySizeFilter(dialog, size);
         applyTablePrices(dialog, size, menuConfig);
+        selectVariation(size);
         dialog.querySelectorAll<HTMLInputElement>('input[type="radio"]').forEach(
           radio => {
             radio.checked = radio === ev.target;
@@ -341,6 +404,7 @@ export default function ProductOptionsDlg({
         if (dialog) {
           applySizeFilter(dialog, activeSizeRef.current);
           applyTablePrices(dialog, activeSizeRef.current, menuConfig);
+          applyVariationState(dialog, variationRef.current);
         }
       }, 600);
     } else
@@ -535,6 +599,7 @@ export default function ProductOptionsDlg({
                 );
               applySizeFilter(optionsRef.current, size);
               applyTablePrices(optionsRef.current, size, menuConfig);
+              selectVariation(size);
             }
           }, 300);
         }

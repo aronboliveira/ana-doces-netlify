@@ -88,6 +88,11 @@ the size — so flavor and label are usually the same key.
   unprefixed option. Prefixed rows still accept the old
   `"Grande — Bolo de Ferrero Rocher®": "300,00"` form.
 
+A flavor with an intentionally unsold size (the small festivo Red Velvet) has
+no price for that size and its row is hidden with disabled buttons while the
+corresponding radio is selected, so sending an override for that size won't
+make it appear.
+
 Price values are plain amounts: `"50,00"`, `"50.00"` or `"R$ 50,00"` are all
 accepted and canonicalized. Negative, non-numeric or excessively long values
 are rejected.

@@ -26,7 +26,7 @@ describe("live product catalog", () => {
   test("derives card ranges from fully priced sub-items", () => {
     expect(find(/cookie recheado/i)?.price).toBe("14,00 – 15,00");
     expect(find(/tabuleiro de brownie/i)?.price).toBe("95,00 – 120,00");
-    expect(find(/Bolos festivos/i)?.price).toBe("90,00 – 308,00");
+    expect(find(/Bolos festivos/i)?.price).toBe("100,00 – 260,00");
     expect(priceRange(ANA_DOCES_CATALOG[0])).toBe("95,00 – 120,00");
   });
 
@@ -96,7 +96,7 @@ describe("live product catalog", () => {
   });
 
   test("card max includes the Grande size modifier", () => {
-    expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("35,00 – 88,00");
+    expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("35,00 – 85,00");
   });
 
   test("keeps the PATCH-2 cakes as options inside Bolos caseiros e afetivos", () => {
@@ -130,7 +130,7 @@ describe("live product catalog", () => {
       expect(priceOf(nozes, size)).toBe(price);
 
     // Explicit size prices must not be uplifted by the generic Grande factor.
-    expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("35,00 – 88,00");
+    expect(find(/^Bolos caseiros e afetivos$/i)?.price).toBe("35,00 – 85,00");
   });
 
   test("applies the PATCH-4 descriptions and mini cookie option list", () => {
@@ -164,6 +164,31 @@ describe("live product catalog", () => {
     ).toBe(false);
   });
 
+  test("adds the PATCH-5.1 cookies and festivo size metadata", () => {
+    const plain = find(/^Cookie sem recheio$/i);
+    expect(plain?.price).toBe("12,00");
+    expect(plain?.imgSrc).toBe(ASSET_PATHS.img.products.cookieSemRecheio);
+    expect(plain?.options.map((o) => o.opName)).toEqual(["Brown Butter"]);
+
+    const recheado = find(/^Cookie Recheado$/i);
+    for (const name of ["Dubai", "Limão Siciliano", "Churros"])
+      expect(
+        recheado?.options.find((o) => o.opName === name)?.price.replace(/\u00a0/g, " "),
+      ).toBe("R$ 14,00");
+
+    const festa = find(/^Bolos festivos$/i);
+    const velvet = festa?.options.find(
+      (o) =>
+        o.opName === "Red Velvet com Mousse de Chocolate Branco e Morango" &&
+        o.size === "pequeno",
+    );
+    expect(velvet).toBeDefined();
+    expect(festa?.options.some((o) => /Cream Cheese/i.test(o.opName))).toBe(false);
+    expect(
+      festa?.options.some((o) => /^(pequeno|médio|grande) —/i.test(o.opName)),
+    ).toBe(false);
+  });
+
   test("applies the requested cake price increases and size variants", () => {
     const caseiro = products.find((p) =>
       /^Bolos caseiros e afetivos$/i.test(p._name),
@@ -184,27 +209,29 @@ describe("live product catalog", () => {
       ["Laranja", "R$ 40,00"],
       ["Limão", "R$ 40,00"],
       ["Maçã Fit", "R$ 50,00"],
-      ["Red Velvet", "R$ 80,00"],
+      ["Red Velvet", "R$ 60,00"],
     ] as const)
       expect(priceOf(flavor)).toBe(price);
     expect(priceOf("Limão Fit")).toBeUndefined();
 
     const festa = products.find((p) => /^Bolos festivos$/i.test(p._name));
-    const festaPrice = (name: string) =>
+    const festaPrice = (name: string, size?: string) =>
       festa?.options
-        .find((o) => o.opName === name)
+        .find((o) => o.opName === name && (size === undefined || o.size === size))
         ?.price.replace(/\u00a0/g, " ");
-    expect(festaPrice("Pequeno — Chocolate com Brigadeiro e Kit Kat®")).toBe(
-      "R$ 150,00",
-    );
+    expect(
+      festaPrice("Chocolate com Brigadeiro e Kit Kat®", "pequeno"),
+    ).toBe("R$ 150,00");
     expect(
       festaPrice(
-        "Médio — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "médio",
       ),
     ).toBe("R$ 210,00");
     expect(
       festaPrice(
-        "Grande — Red Velvet com Mousse de Chocolate Branco e Morango",
+        "Red Velvet com Mousse de Chocolate Branco e Morango",
+        "grande",
       ),
     ).toBe("R$ 140,00");
   });
@@ -234,12 +261,12 @@ describe("live product catalog", () => {
     expect(ferrero).toBeUndefined();
     const festa = products.find((p) => /^Bolos festivos$/i.test(p._name));
     for (const [size, price] of [
-      ["Pequeno", "R$ 150,00"],
-      ["Médio", "R$ 200,00"],
-      ["Grande", "R$ 250,00"],
+      ["pequeno", "R$ 150,00"],
+      ["médio", "R$ 200,00"],
+      ["grande", "R$ 250,00"],
     ] as const) {
       const option = festa?.options.find(
-        (o) => o.opName === `${size} — Bolo de Ferrero Rocher®`,
+        (o) => o.opName === "Ferrero Rocher®" && o.size === size,
       );
       expect(option).toBeDefined();
       expect(option?.price.replace(/\u00a0/g, " ")).toBe(price);
@@ -353,9 +380,9 @@ describe("admin config overlay", () => {
         "grande"
       )
     ).toBe("R$ 80,00");
-    // Generic option: the initial row shows the bundled base, and the card
+    // Fixed option: the initial row shows its Pequeno price, and the card
     // picks up the absolute Grande override.
-    expect(priceOf("Red Velvet")).toBe("R$ 80,00");
+    expect(priceOf("Red Velvet")).toBe("R$ 60,00");
     // A partial size record only replaces the supplied size; the card still
     // counts the bundled Pequeno/Médio values.
     expect(priceOf("Banana")).toBe("R$ 35,00");
@@ -372,6 +399,6 @@ describe("admin config overlay", () => {
       priceRange(
         ANA_DOCES_CATALOG.find(seed => /^Bolos caseiros/i.test(seed[0]))!
       )
-    ).toBe("35,00 – 88,00");
+    ).toBe("35,00 – 85,00");
   });
 });

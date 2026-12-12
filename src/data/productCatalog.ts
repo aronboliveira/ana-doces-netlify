@@ -2,7 +2,7 @@ import { Product, ProductOption } from "../declarations/classes";
 import type { ProductCatalog, ProductSeed } from "../declarations/interfaces";
 import { ASSET_PATHS } from "../config/assetPaths";
 import { optionSize, SIZES } from "../productOptions/sizePrices";
-import { caseiroSizePrices } from "./cakeSizePrices";
+import { fixedCakeSizePrices } from "./cakeSizePrices";
 import {
   getPriceOverride,
   getProductOverride,
@@ -143,10 +143,38 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "14,00",
         "Massa de Red Velvet com recheio de chocolate branco, proporcionando suavidade e doçura.",
       ],
+      [
+        "Dubai",
+        "14,00",
+        "Massa de chocolate saborosa, recheada com ganache de pistache e coberta com chips de chocolate.",
+      ],
+      [
+        "Limão Siciliano",
+        "14,00",
+        "Recheio delicioso de chocolate branco nobre combinada com toque de raspas de limão siciliano na massa e cobertura de chips de chocolate branco.",
+      ],
+      [
+        "Churros",
+        "14,00",
+        "Massa preparada com o sabor marcante da canela, cremoso e intenso recheio de doce de leite e finalizada com cobertura de chips de chocolate branco!",
+      ],
     ]),
     undefined,
     undefined,
     "-12px 0",
+  ],
+  [
+    "Cookie sem recheio",
+    "12,00",
+    ASSET_PATHS.img.products.cookieSemRecheio,
+    "Cookie sem recheio feito com manteiga tostada e chips de chocolate.",
+    Product.fabricOption([
+      [
+        "Brown Butter",
+        "12,00",
+        "Saboroso, leve e macio cookie com massa mesclada com manteiga tostada e coberto com chips de chocolate.",
+      ],
+    ]),
   ],
 
   [
@@ -181,7 +209,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
 
   [
     "Bolos caseiros e afetivos",
-    "35,00 – 88,00",
+    "35,00 – 85,00",
     ASSET_PATHS.img.products.boloCaseiro,
     "Diversos sabores com um toque especial de doce caseiro. Autênticos e convidativos para todas as horas.",
     Product.fabricOption([
@@ -286,7 +314,7 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
       ],
       [
         "Red Velvet",
-        "80,00",
+        "60,00",
         "Festivo, chamativo e saboroso, perfeito para momentos especiais!",
       ],
     ]),
@@ -297,30 +325,36 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
   [
     "Bolos festivos",
-    "120,00 – 280,00",
+    "100,00 – 260,00",
     ASSET_PATHS.img.products.boloFesta,
     "Caprichados com estilo e muitos detalhes especiais, são perfeitos para celebrações!",
     Product.fabricOption([
       [
         "Branco com Chantili e Morango",
-        "280,00",
+        "100,00",
         "Suave e cremoso! Uma sobremesa elegante, refrescante e saborosa.",
       ],
 
       [
-        "Pequeno — Brigadeiro com Morango",
-        "90,00",
+        "Brigadeiro com Morango",
+        "110,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Brigadeiro com Morango",
-        "90,00",
+        "Brigadeiro com Morango",
+        "150,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
+        "",
+        "médio",
       ],
       [
-        "Grande — Brigadeiro com Morango",
-        "90,00",
+        "Brigadeiro com Morango",
+        "190,00",
         "Delicioso brigadeiro combinado com morangos frescos. Um equilíbrio perfeito de doçura e frescor. Sempre ideal!",
+        "",
+        "grande",
       ],
 
       [
@@ -329,35 +363,47 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Brigadeiro tradicional com cobertura crocante de granulados de chocolate. Uma escolha clássica e deliciosa!",
       ],
       [
-        "Pequeno — Chocolate com Brigadeiro e Kit Kat®",
+        "Chocolate com Brigadeiro e Kit Kat®",
         "150,00",
         "Combinação irresistível de cremosidade e crocância. Satisfação garantida para os amantes do chocolate!",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Chocolate com Brigadeiro e Kit Kat®",
+        "Chocolate com Brigadeiro e Kit Kat®",
         "200,00",
         "Combinação irresistível de cremosidade e crocância. Satisfação garantida para os amantes do chocolate!",
+        "",
+        "médio",
       ],
       [
-        "Grande — Chocolate com Brigadeiro e Kit Kat®",
+        "Chocolate com Brigadeiro e Kit Kat®",
         "250,00",
         "Combinação irresistível de cremosidade e crocância. Satisfação garantida para os amantes do chocolate!",
+        "",
+        "grande",
       ],
 
       [
-        "Pequeno — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
         "160,00",
         "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
         "210,00",
         "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
+        "",
+        "médio",
       ],
       [
-        "Grande — Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
+        "Chocolate com Doce de Leite, Kit Kat® e Kinder Bueno®",
         "260,00",
         "Explosão de sabores acentuados combinando a dose certa de recheio cremoso e crocância!",
+        "",
+        "grande",
       ],
 
       [
@@ -371,35 +417,47 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
         "Uma mistura conquistadora de crocância com a harmonia perfeita entre os chocolates branco e ao leite",
       ],
       [
-        "Red Velvet com Mousse de Cream Cheese e Morango",
+        "Red Velvet com Mousse de Chocolate Branco e Morango",
         "120,00",
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Red Velvet com Mousse de Chocolate Branco e Morango",
+        "Red Velvet com Mousse de Chocolate Branco e Morango",
         "100,00",
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
+        "",
+        "médio",
       ],
       [
-        "Grande — Red Velvet com Mousse de Chocolate Branco e Morango",
+        "Red Velvet com Mousse de Chocolate Branco e Morango",
         "140,00",
         "Elegante, charmoso e sutil. Ideal para quem busca uma sobremesa com sabor equilibrado e marcante!",
+        "",
+        "grande",
       ],
 
       [
-        "Pequeno — Bolo de Ferrero Rocher®",
+        "Ferrero Rocher®",
         "150,00",
         "Bolo pequeno de Ferrero Rocher®.",
+        "",
+        "pequeno",
       ],
       [
-        "Médio — Bolo de Ferrero Rocher®",
+        "Ferrero Rocher®",
         "200,00",
         "Bolo médio de Ferrero Rocher®.",
+        "",
+        "médio",
       ],
       [
-        "Grande — Bolo de Ferrero Rocher®",
+        "Ferrero Rocher®",
         "250,00",
         "Bolo grande de Ferrero Rocher®.",
+        "",
+        "grande",
       ],
     ]),
   ],
@@ -468,9 +526,9 @@ export const ANA_DOCES_CATALOG: ProductCatalog = [
   ],
 ];
 
-/** Generic options follow the state-driven size modifier (+5%/+10%). Used both
+/** Generic options follow the PATCH-5.1 size modifier (+40%/+80%). Used both
  * by the bundled card range and by per-size override derivation. */
-const SIZE_FACTOR = { pequeno: 1, "médio": 1.05, grande: 1.1 } as const;
+const SIZE_FACTOR = { pequeno: 1, "médio": 1.4, grande: 1.8 } as const;
 
 /** Card price mirrored from the option prices shown in the dialog.
  * Options without their own price inherit the seed's floor, exactly as the
@@ -523,12 +581,12 @@ export function priceRange(seed: ProductSeed, config?: MenuConfig): string {
       }
       // Generic option with a size record: sizes supplied by the admin are
       // absolute; missing sizes fall back to the bundled table (fixed record
-      // or the default +5%/+10% derivation), exactly like `priceFor`.
-      const fixedPrices = caseiroSizePrices(seed[0], flavor);
+      // or the default +40%/+80% derivation), exactly like `priceFor`.
+      const fixedPrices = fixedCakeSizePrices(seed[0], flavor);
       for (const key of SIZES) {
         const supplied = override[key];
         const bundled = fixedPrices
-          ? parse(fixedPrices[key])
+          ? parse(fixedPrices[key] ?? "")
           : Number.isFinite(fallback)
             ? fallback * (hasSizeRadios ? SIZE_FACTOR[key] : 1)
             : NaN;
@@ -539,15 +597,18 @@ export function priceRange(seed: ProductSeed, config?: MenuConfig): string {
     }
 
     if (size) {
+      // A fixed record may intentionally omit a size (unsold small cake).
+      const fixedPrices = fixedCakeSizePrices(seed[0], flavor);
+      if (fixedPrices && fixedPrices[size] === undefined) continue;
       if (Number.isFinite(fallback)) explicitValues.push(fallback);
       continue;
     }
-    // PATCH-3 cake flavors carry absolute per-size prices instead of the
-    // default +5%/+10% derivation.
-    const fixed = caseiroSizePrices(seed[0], flavor);
+    // Fixed cake flavors carry absolute per-size prices instead of the
+    // default +40%/+80% derivation.
+    const fixed = fixedCakeSizePrices(seed[0], flavor);
     if (fixed) {
       for (const key of SIZES) {
-        const value = parse(fixed[key]);
+        const value = parse(fixed[key] ?? "");
         if (Number.isFinite(value)) absoluteValues.push(value);
       }
       continue;
