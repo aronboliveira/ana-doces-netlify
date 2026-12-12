@@ -203,7 +203,8 @@ test("PATCH-5.1 adds the plain cookie and the three new fillings", async ({
   const plainNames = page.locator("dialog .opLi .opSpanName");
   await expect(plainNames).toHaveCount(1);
   await expect(plainNames.first()).toHaveText("Brown Butter");
-  await page.keyboard.press("Escape");
+  await page.locator("dialog button.btn-close").click();
+  await expect(page.locator("dialog")).toHaveCount(0);
 
   await page
     .locator("menu li")
