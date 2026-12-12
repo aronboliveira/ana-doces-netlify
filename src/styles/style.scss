@@ -1,5 +1,6 @@
 @use "abstracts/variables" as *;
 @use "abstracts/mixins" as *;
+@use "sass:string" as sassString;
 
 @keyframes dropIn {
   0% {
@@ -831,8 +832,22 @@ table.table {
     }
 
     .btn-close {
-      padding-right: 10%;
-      justify-self: end;
+      // Bootstrap's X is pure black and its padding pushes the glyph away
+      // from the corner. Use the lighter palette token used by the other
+      // vector icons and pin a compact button to the dialog's top-right.
+      $close-icon: sassString.slice("#{$gold-light}", 2);
+      position: absolute;
+      top: 0.25rem;
+      right: 0.25rem;
+      padding: 0.35rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      opacity: 0.9;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23#{$close-icon}'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+      background-size: 1rem;
+      background-position: center;
+      background-repeat: no-repeat;
+      filter: drop-shadow(1px 1px 1px rgba($chocolate-mid, 0.55));
     }
 
     .menuOpH {

@@ -18,10 +18,14 @@ import { useEffect, useMemo, useRef } from "react";
 import { Provider } from "react-redux";
 import { nullishMenu } from "../declarations/types";
 import SearchBar from "../interactives/SearchBar";
-import { basePath } from "../config/basePath";
 import { ASSET_PATHS } from "../config/assetPaths";
 import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { setMainItems, store } from "../config/store";
+import {
+  clearMenuUrl,
+  menuItemSlug,
+  readMenuParams,
+} from "../config/menuParams";
 
 function ProductsProviderContent({
   root,
@@ -32,7 +36,6 @@ function ProductsProviderContent({
 }: ProductsProviderProps): JSX.Element {
   const menuRef = useRef<nullishMenu>(null);
   const dispatch = useAppDispatch();
-  const mainItems = useAppSelector(state => state.app.mainItems);
   const productMaxPrices = useAppSelector(state => state.app.productMaxPrices);
   const subOptionsGroup = useMemo(
     () =>
@@ -232,67 +235,53 @@ function ProductsProviderContent({
       }, 5000);
     }
     setTimeout(() => {
-      const availableProductRefs = mainItems.map(
-        item => item[0] as string
-      );
-      if (
-        availableProductRefs.some(item =>
-          new RegExp(item, "gi").test(location.href)
-        )
-      ) {
-        try {
-          const mainMenu = document.querySelector("menu");
-          if (!(mainMenu instanceof HTMLMenuElement))
-            throw htmlElementNotFound(
-              mainMenu,
-              `validation of Main Menu Query during path read`,
-              ["HTMLMenuElement"]
-            );
-          const items = mainMenu.querySelectorAll("li");
-          if (items.length === 0)
-            throw numberError(
-              items.length,
-              `validation of List Items length in Main Menu`
-            );
-          const matchedItem = Array.from(items).find(item => {
-            const locRefRegex = !/&Op-/g.test(location.href)
-              ? new RegExp(location.href.slice(location.href.indexOf("?&") + 2))
-              : new RegExp(
-                  location.href.slice(
-                    location.href.indexOf("?&") + 2,
-                    location.href.indexOf("&Op-")
-                  )
-                );
-            const normalizedItemId = `${item.id
-              .slice(0, item.id.indexOf("__"))
-              .replaceAll("®", "")
-              .replace("div-", "")
-              .replace("-—-conjunto", "")
-              .toLowerCase()}`;
-            return locRefRegex.test(normalizedItemId) ? item : undefined;
-          });
-          if (!(matchedItem instanceof HTMLLIElement)) {
-            !location.href.endsWith("/") &&
-              console.warn(`No matched item for pathname`);
-            history.pushState({}, "", basePath);
-            return;
-          }
-          matchedItem.scrollIntoView();
-          const normalizedMatchItemId = `${matchedItem.id
-            .slice(0, matchedItem.id.indexOf("__"))
-            .replaceAll("®", "")
-            .replace("div-", "")
-            .replace("-—-conjunto", "")
-            .toLowerCase()}`;
-          if (new RegExp(normalizedMatchItemId, "g").test(location.href))
-            matchedItem.click();
-        } catch (e) {
-          console.error(
-            `Error executing procedure for modal pathing:\n${
-              (e as Error).message
-            }`
+      // A dialog opened by the user before this settle delay already wrote
+      // its product param; clicking the item again would close it.
+      if (document.querySelector("dialog[open]")) return;
+      // This effect runs once, so `mainItems` from the first render is still
+      // empty. Read the live registry from the store instead of that closure.
+      const knownSlugs = store
+        .getState()
+        .app.mainItems.map(item => String(item[0]));
+      const { product } = readMenuParams();
+      if (!product) return;
+      if (!knownSlugs.includes(product)) {
+        console.warn(`No matched item for pathname`);
+        history.pushState({}, "", clearMenuUrl());
+        return;
+      }
+      try {
+        const mainMenu = document.querySelector("menu");
+        if (!(mainMenu instanceof HTMLMenuElement))
+          throw htmlElementNotFound(
+            mainMenu,
+            `validation of Main Menu Query during path read`,
+            ["HTMLMenuElement"]
           );
+        const items = mainMenu.querySelectorAll("li");
+        if (items.length === 0)
+          throw numberError(
+            items.length,
+            `validation of List Items length in Main Menu`
+          );
+        const matchedItem = Array.from(items).find(
+          item => menuItemSlug(item.id) === product
+        );
+        if (!(matchedItem instanceof HTMLLIElement)) {
+          console.warn(`No matched item for pathname`);
+          history.pushState({}, "", clearMenuUrl());
+          return;
         }
+        matchedItem.scrollIntoView();
+        // Reuses ProductGrid's own handler; the dialog then reads the
+        // variation param itself when it mounts.
+        matchedItem.click();
+      } catch (e) {
+        console.error(
+          `Error executing procedure for modal pathing:\n${
+            (e as Error).message
+          }`
+        );
       }
     }, 1000);
   }, []);

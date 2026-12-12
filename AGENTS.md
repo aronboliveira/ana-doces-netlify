@@ -106,17 +106,18 @@ matches the URL and **calls `.click()` on it**, reusing `ProductGrid`'s own `onC
 handler (and therefore the Compound Pattern above) instead of duplicating render logic
 for a "deep-linked" product:
 
-- URL format: `?&<slug>` selects a product (e.g. `?&brownie-simples__01`); an optional
-  `&Op-<suboption>` suffix is carved out of the match window so sub-option deep links
-  don't get swallowed into the product-slug regex.
-- The `<li>` id (`div-<name>__<id>`) is normalized (strip `div-`/`®`/`-—-conjunto`,
-  lowercase) and compared against the URL slice via `RegExp.test`.
+- URL format: `?&<slug>` selects a product (e.g. `?&brownie-recheado`); an optional
+  `&Op-<variation>` key selects the picked size/sub-option. Both keys are parsed and
+  written by `src/config/menuParams.ts`.
+- Product slugs are derived from the real `<li>` id (`div-<name>__<id>`) with
+  `menuItemSlug()` (strip `div-`/`®`/`-—-conjunto`, lowercase). The dialog writes the
+  same slug when it opens, so a written URL always resolves on the next load.
 - When a match is found: `matchedItem.scrollIntoView()`, then `matchedItem.click()` —
   this is the _only_ code path that opens a query-param-driven modal; there's no
   separate "render this product's dialog because the URL says so" branch anywhere else.
-- No match (and the URL isn't just `/`): logs a warning and resets the URL to `basePath`
-  via `history.pushState`, so a stale/invalid slug doesn't leave the page stuck on a dead
-  link.
+  The dispatcher skips if a dialog is already open, so it can't toggle one shut.
+- No match: logs a warning and removes only the menu keys via `clearMenuUrl()`, so a
+  stale/invalid slug doesn't leave the page stuck on a dead link.
 
 #### Mount detection
 
@@ -124,10 +125,10 @@ Because `renderProducts` is async-ish from the DOM's perspective (React renders,
 browser paints, then refs settle), `ProductsProvider`'s query-param dispatch effect can't
 just run on mount — the `<menu>`'s `<li>`s may not exist yet. It uses two guards:
 
-1. `mainItems.listMainItems` (from `src/index.tsx`) is populated by querying
-   `document.querySelector("menu")` and mapping every `<li>` to a normalized id — this is
-   also the id→index map `SearchBar` and other consumers rely on, so it doubles as the
-   "menu is populated" signal.
+1. `app.mainItems` in Redux is populated by querying `document.querySelector("menu")`
+   and mapping every `<li>` to a normalized id. The dispatcher reads it with
+   `store.getState()` inside the timeout — the effect's `[]` closure would otherwise
+   see the first render's empty array.
 2. A flat `setTimeout(..., 1000)` settle delay before attempting the click-dispatch match,
    giving the product list time to finish mounting after the initial render pass.
 
@@ -270,6 +271,7 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
 - **PATCH-3 prices (2026-12-09)**: applied `.tmp/DEC-2026-NEW-PRICES-PATCH-3.md`. Cake flavors now use absolute per-size prices from `src/data/cakeSizePrices.ts`, a single map read by both `priceRange()` and `PRICE_TABLE`, so the card and dialog cannot drift (e.g. Banana 35/45/55, Café 50/65/80, Maçã Fit 50/60/70). `Limão Fit` was retired to `DEPRECATED_SUBOPTIONS`, and coverage notes were appended to Cenoura, Chocolate, Coco and Formigueiro. Mini prices: cookies jar `39,90`; brownies jar `42,00` and bag `28,00`; geleias card `35,00 – 40,00`. The patch's first `chocolate` block quoted Cenoura's exact description in its NOTE (a key typo), so it was applied to Cenoura; the second `chocolate` block updated Chocolate. Partial admin size records now fall back to these bundled values instead of dropping the unsupplied sizes from the card.
 - **TEXT PATCH-4 (2026-12-09)**: applied `.tmp/DEC-2026-NEW-TEXT-PATCH-4.md`. The six Churros/Nozes cake rows in `Bolos caseiros e afetivos` no longer carry `Pequeno/Médio/Grande — ` prefixes: the size now lives in `ProductOption.size` metadata, is emitted as `data-size` on the dialog row, and `optionSize()` resolves it before the legacy name prefix. `applySizeFilter()`, `PRICE_TABLE`, `priceRange()` and the overlay helpers all read that metadata, so radio filtering, exact prices and card ranges still work with plain labels. Both cakes got their new descriptive text, and each mini-cookie product now has only `Baunilha com Gotas de Chocolate` and `Chocolatudo` (the Red Velvet option was archived in `DEPRECATED_SUBOPTIONS`).
 - **Modal scroll fix (2026-12-09)**: a top-layer `<dialog>` whose winning `position` is anything but `fixed` computes to `absolute`, so `showModal()`/`focus()` scrolled the page to the dialog's flow position near the top. `dialog.modal-content` in `src/styles/style.scss` now sets `position: fixed; inset-block: 0; margin-block: auto` (outranking the generic `.modal-content { position: relative }`), and the bare `dialog` rule no longer uses `absolute` — the modal opens centered in the current viewport without moving the scroll. Covered by a Playwright regression test in `e2e/core.spec.ts`.
+- **PRICES/TEXT PATCH-5.2 (2026-12-11)**: the options dialog's close button is now a compact 2.25rem X pinned 0.25rem from the dialog's top-right corner, recolored with `$gold-light` (the lighter palette token used by other vector icons) instead of Bootstrap's black glyph. Deep links were completely broken: the dialog wrote hand-made aliases (`bolo-caseiro` for `Bolos caseiros e afetivos`) that didn't match the `<li>` slugs, and `ProductsProvider`'s 1s dispatcher read the stale `mainItems` from its `[]` closure. `src/config/menuParams.ts` now owns the two minimal keys (`?&<slug>&Op-<variation>`), derives every slug from the real `<li>` id via `menuItemSlug()`, parses with `URLSearchParams`, and clears only those keys; `applySubOptParam` matches radio values literally instead of with a regex; `AnaDocesApp` no longer clears a pending deep link; the dispatcher reads live Redux state and skips when a dialog is already open. Covered by new helper unit tests and two Playwright tests (`e2e/core.spec.ts`).
 - **CI action runtimes (2026-12-10)**: bumped `actions/checkout` and `actions/setup-node` to **v5** and `actions/upload-artifact` to **v6** — all declare `node24`, which clears the "Node.js 20 is deprecated" annotations GitHub was emitting on every job. Note that `upload-artifact@v5` still runs on node20, so v6 is the minimum useful bump there. This runtime is only the actions' own plumbing; the project keeps building on Node 26.15.0 from `.nvmrc`.
 - **Pre-deploy hardening (2026-12-09)**: added a Playwright regression test proving the same unprefixed cake flavor ordered in two sizes creates two order rows with the correct sum (ids come from `relLi.id` + the size radio text, so duplicate labels don't collide), a unit test for unknown `data-size` metadata falling back to generic rows, and a fifth CI job (`e2e`) that installs Chromium and runs the Playwright suite on every push/PR.
 - **Node 26 LTS (2026-12-09)**: runtime moved from 22 to **26.15.0 'Lithium'** (security release). `.nvmrc` pins the exact version, `netlify.toml` sets `NODE_VERSION = "26.15.0"`, CI reads it via `node-version-file: .nvmrc` (single source of truth), and `package.json` declares `engines.node = "^26.15.0"` / `engines.npm = ">=11.21.3"`. The Dockerfile uses `node:26-bookworm` because the `26.15.0-bookworm` tag is not on Docker Hub yet — switch to the pinned tag once published. `@types/node` was already on 26.x. Gates re-run on Node 26.15.0.

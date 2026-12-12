@@ -23,6 +23,7 @@ import {
 import { basePath } from "../config/basePath";
 import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { EMPTY_MENU_CONFIG, fetchMenuConfig } from "../config/menuConfig";
+import { readMenuParams } from "../config/menuParams";
 const AnadocesappFallback = () => <ErrorMessageComponent message="Erro carregando a página" />;
 
 function AnaDocesAppContent(): JSX.Element {
@@ -383,6 +384,9 @@ function AnaDocesAppContent(): JSX.Element {
       }
     };
     setInterval(() => {
+      // A product param means a deep link is pending or its dialog is open;
+      // ProductsProvider / clearURLAfterModal own the URL in that case.
+      if (readMenuParams().product) return;
       if (
         !document.querySelector("dialog") ||
         (document.querySelector(".searchBarInp") instanceof HTMLInputElement &&
@@ -401,6 +405,7 @@ function AnaDocesAppContent(): JSX.Element {
         }
     }, 2000);
     setTimeout(() => {
+      if (readMenuParams().product) return;
       if (!document.querySelector("dialog"))
         history.pushState({}, "", basePath);
     }, 3000);

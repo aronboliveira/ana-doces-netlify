@@ -22,6 +22,7 @@ import {
 } from "./declarations/types";
 import { ErrorBoundary } from "react-error-boundary";
 import OrderRemove from "./tableComponents/OrderRemove";
+import { clearMenuUrl, readMenuParams } from "./config/menuParams";
 
 export const orderedProducts: Record<string, OrderProps> = {};
 export const formatPrice = (priceEl: nullishHTMLEl) => {
@@ -2303,15 +2304,13 @@ export function applySubOptParam(optRef: voidishHTMLEl): void {
               `validation of Radio instance and type`,
               ['<input type="radio">'],
             );
-          if (/&Op-/g.test(location.href)) {
-            const subOpParam = decodeURIComponent(
-              location.href
-                .slice(location.href.indexOf("&Op-"))
-                .replace("&Op-", "")
-                .replace("Op-", "")
-                .replaceAll("_", ""),
-            );
-            if (new RegExp(subOpParam, "gi").test(radio.value)) {
+          const variation = readMenuParams().variation;
+          if (variation) {
+            // Compare normalized labels literally: values such as
+            // "Bolo de Nozes (Mousse...)" break a RegExp built from the URL.
+            const target = normalizeSpacing(variation).toLowerCase();
+            const candidate = normalizeSpacing(radio.value).toLowerCase();
+            if (candidate === target) {
               for (const otherRadio of arr)
                 if (
                   otherRadio instanceof HTMLInputElement &&
@@ -2492,25 +2491,7 @@ export function clearURLAfterModal(idf: string): void {
     return;
   }
   setTimeout(() => {
-    const activeQuery = /\?q=/g.test(location.href)
-      ? `${location.href.slice(
-          location.href.indexOf("?q="),
-          location.href.indexOf("?&"),
-        )}`
-      : "";
-    let index = location.href.slice(
-      /\?&/g.exec(location.href)?.index || 0,
-    ).length;
-    const prevhRef = location.href;
-    if (/\?&/g.test(location.href)) {
-      history.pushState({}, "", `${location.href.slice(0, -index)}`);
-      if (/\?q=/g.test(prevhRef) && !/\?q=/.test(location.href))
-        history.pushState(
-          {},
-          "",
-          `${location.href.slice(0, -index)}${activeQuery}`,
-        );
-    }
+    history.pushState({}, "", clearMenuUrl());
   }, 500);
 }
 

@@ -85,6 +85,40 @@ test("opening the options dialog keeps the current scroll position", async ({
   expect(after.top).toBeLessThan(after.viewport);
 });
 
+test("a deep link reopens the product and its variation", async ({ page }) => {
+  await page.goto("/?&bolos-caseiros-e-afetivos&Op-M%C3%A9dio");
+
+  const dialog = page.locator("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("h2")).toContainText("Bolos caseiros e afetivos");
+  await expect(dialog.locator('input[type="radio"][value="médio"]')).toBeChecked();
+  await expect(page).toHaveURL(/bolos-caseiros-e-afetivos/);
+});
+
+test("the dialog close icon is gold and sits at the top-right edge", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.locator("menu li", { hasText: "Brownie recheado" }).first().click();
+  const dialog = page.locator("dialog");
+  await expect(dialog).toBeVisible();
+
+  const geometry = await page.evaluate(() => {
+    const dlg = document.querySelector("dialog[open]")!;
+    const close = dlg.querySelector(".btn-close")!;
+    const d = dlg.getBoundingClientRect();
+    const c = close.getBoundingClientRect();
+    return {
+      icon: getComputedStyle(close).backgroundImage,
+      fromTop: c.top - d.top,
+      fromRight: d.right - c.right,
+    };
+  });
+  expect(geometry.icon).toContain("%23d4a852");
+  expect(geometry.fromTop).toBeLessThan(20);
+  expect(geometry.fromRight).toBeLessThan(20);
+});
+
 test("applies the admin snapshot overlay", async ({ page }) => {
   await page.route("**/api/menu-config", route =>
     route.fulfill({

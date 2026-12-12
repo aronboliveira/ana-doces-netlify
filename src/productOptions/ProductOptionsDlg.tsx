@@ -45,6 +45,11 @@ import Spinner from "../callers/Spinner";
 import { useParams } from "react-router-dom";
 import SearchBar from "../interactives/SearchBar";
 import styles from "../styles/ProductOptionsDlg.module.scss";
+import {
+  menuItemSlug,
+  menuUrl,
+  readMenuParams,
+} from "../config/menuParams";
 
 const ProductOptionsDlgFallback = () => (
   <ErrorMessageComponent message="Erro carregando janela modal!" />
@@ -83,13 +88,8 @@ export default function ProductOptionsDlg({
   const dispatch = useAppDispatch();
   const menuConfig = useAppSelector(state => state.systemConfig.menuConfig);
   const optionsRef = useRef<nullishDlg>(null);
-  const sizeFromUrl = (): SizeKey | undefined => {
-    const marker = location.href.indexOf("&Op-");
-    if (marker < 0) return undefined;
-    return normalizeSize(
-      decodeURIComponent(location.href.slice(marker + 4).split("&")[0])
-    );
-  };
+  const sizeFromUrl = (): SizeKey | undefined =>
+    normalizeSize(readMenuParams().variation ?? "");
   const activeSizeRef = useRef<SizeKey>(sizeFromUrl() ?? "pequeno");
   // Largest reachable price: every option price plus its Grande (+10%)
   // variation, persisted once so the main-menu card shows the true maximum.
@@ -507,60 +507,20 @@ export default function ProductOptionsDlg({
           optionsRef.current,
           `validation of Options Reference`
         );
-      //definition of pushed history state
+      // The URL slug comes from the real product id, so the same link can be
+      // reloaded to reopen this dialog (see ProductsProvider's dispatcher).
       if (optionsRef.current.id !== "") {
-        let optionTextRef = "brownie-simples";
-        if (/bolo/gi.test(optionsRef.current.id)) {
-          if (/caseiro/gi.test(optionsRef.current.id))
-            optionTextRef = "bolo-caseiro";
-          else if (/(festa|festivo|festivos|afetivo|afetivos)/gi.test(optionsRef.current.id))
-            optionTextRef = "bolo-de-festa";
-          else if (/pote/gi.test(optionsRef.current.id))
-            optionTextRef = "bolo-de-pote";
-        } else if (/brownie/gi.test(optionsRef.current.id)) {
-          if (/recheado/gi.test(optionsRef.current.id))
-            optionTextRef = "brownie-recheado";
-          if (/mini/gi.test(optionsRef.current.id))
-            optionTextRef = "mini-brownie-recheado";
-        } else if (/cookie/gi.test(optionsRef.current.id)) {
-          if (/recheado/gi.test(optionsRef.current.id))
-            optionTextRef = "cookie-recheado";
-          if (/mini/gi.test(optionsRef.current.id))
-            optionTextRef = "mini-cookie";
-        } else if (/geleia/gi.test(optionsRef.current.id))
-          optionTextRef = "geleia-artesanal";
-        else if (/palha/gi.test(optionsRef.current.id))
-          optionTextRef = "palha-gourmet";
-        else if (/copo/gi.test(optionsRef.current.id))
-          optionTextRef = "copo-da-felicidade";
-        else if (
-          /pave/gi.test(optionsRef.current.id) &&
-          /pote/gi.test(optionsRef.current.id)
-        )
-          optionTextRef = "pave-de-pote";
-        if (
-          /taça/gi.test(optionsRef.current.id) ||
-          /taca/gi.test(optionsRef.current.id)
-        )
-          optionTextRef = "taça-recheada";
-        if (/torta/gi.test(optionsRef.current.id))
-          optionTextRef = "torta-gelada";
-        if (/travessa/gi.test(optionsRef.current.id))
-          optionTextRef = "travessa-recheada";
-        const activeQuery = /\?q=/g.test(location.href)
-          ? `${location.href.slice(location.href.indexOf("?q="))}`
-          : "";
-        // Preserve any pre-existing &Op-<suboption> suffix (e.g. from a
-        // deep link) instead of overwriting it with the bare product slug.
-        const activeOpSuffix = /&Op-/g.test(location.href)
-          ? location.href.slice(location.href.indexOf("&Op-"))
-          : "";
-        history.pushState(
-          {},
-          "",
-          `${activeQuery}?&${optionTextRef}${activeOpSuffix}`
+        // The dialog id is derived from its sibling <li> id; `productId` is
+        // only the numeric id used by the order/card price maps.
+        const id = optionsRef.current.id;
+        const slug = menuItemSlug(
+          id && !id.startsWith("unfilled")
+            ? id
+            : `div-${String(productName).replaceAll(/\s/g, "-")}__${productId ?? ""}`
         );
-        if (activeOpSuffix) {
+        const variation = readMenuParams().variation;
+        history.pushState({}, "", menuUrl(slug, variation));
+        if (variation) {
           setTimeout(() => {
             optionsRef.current
               ?.querySelectorAll<HTMLElement>(".opSubGroup")
