@@ -3,6 +3,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import Spinner from "../callers/Spinner";
 import { useRef } from "react";
 import { nullishDiv, nullishNav } from "src/declarations/types";
+import TouchHint from "../interactives/TouchHint";
 
 export default function Home(): JSX.Element {
   const productsRef = useRef<nullishNav>(null),
@@ -10,6 +11,7 @@ export default function Home(): JSX.Element {
     copyBtnsRef = useRef<nullishDiv>(null);
   return (
     <ErrorBoundary FallbackComponent={() => <></>}>
+      <TouchHint />
       <div className="flNoWC" id="mainFirstDiv">
         <section className="sectMain" id="sectCardapio">
           <h1 id="headerLogo">

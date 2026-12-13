@@ -66,6 +66,28 @@ describe("ProductGrid Component", () => {
     expect(await screen.findByText("ProductOptionsDlg")).toBeInTheDocument();
   });
 
+  test("a quick right-to-left swipe opens options on mobile", async () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = jest
+      .fn()
+      .mockReturnValue({ matches: true }) as typeof window.matchMedia;
+    try {
+      render(<ProductGrid {...defaultProps} />);
+      const listItem = screen.getByRole("button", { name: /Test Product/i });
+      const touch = (x: number) => ({
+        identifier: 1,
+        target: listItem,
+        clientX: x,
+        clientY: 20,
+      });
+      fireEvent.touchStart(listItem, { touches: [touch(300)] });
+      fireEvent.touchEnd(listItem, { changedTouches: [touch(250)] });
+      expect(await screen.findByText("ProductOptionsDlg")).toBeInTheDocument();
+    } finally {
+      window.matchMedia = originalMatchMedia;
+    }
+  });
+
   test("hides component when price is invalid", () => {
     const props = { ...defaultProps, price: "Preço não fornecido" };
     render(<ProductGrid {...props} />);

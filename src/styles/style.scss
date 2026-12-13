@@ -1322,7 +1322,7 @@ button.opBtn {
 
     .tip {
       max-width: 95%;
-      font-size: 0.7rem;
+      font-size: var(--tips-font);
       word-wrap: break-word;
       opacity: 0.5;
     }

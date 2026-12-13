@@ -1,5 +1,15 @@
 import { ProductGridProps } from "../declarations/interfaces";
-import { Suspense, lazy, memo, useState, useRef, useEffect, useMemo, useCallback } from "react";
+import {
+  Suspense,
+  lazy,
+  memo,
+  useState,
+  useRef,
+  useEffect,
+  useMemo,
+  useCallback,
+  type TouchEvent as ReactTouchEvent,
+} from "react";
 import styles from "../styles/ProductGrid.module.scss";
 import {
   elementNotFound,
@@ -52,11 +62,52 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
     });
     return min ? `R$ ${min} – ${max}` : `R$ ${max}`;
   }, [props.price, props.priceMax]);
+  const swipeStart = useRef<{ x: number; y: number; at: number } | null>(null);
+  // A touch flick also synthesizes a click; swallow that one so the dialog
+  // opened by the swipe isn't toggled straight back shut.
+  const swipedRef = useRef(false);
   const handleClick = useCallback((id: string) => {
+    if (swipedRef.current) {
+      swipedRef.current = false;
+      return;
+    }
     // Compare ids directly: product names contain parentheses, em dashes and
     // accents that a RegExp would misparse, leaving dialogs unopenable.
     if (refLi.current && refLi.current.id === id) setOptions(prev => !prev);
   }, []);
+  const isMobileView = () =>
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(max-width: 600px)").matches;
+  const onTouchStart = (event: ReactTouchEvent<HTMLLIElement>) => {
+    swipeStart.current = null;
+    if (!isMobileView()) return;
+    const touch = event.touches[0];
+    if (touch)
+      swipeStart.current = {
+        x: touch.clientX,
+        y: touch.clientY,
+        at: Date.now(),
+      };
+  };
+  const onTouchEnd = (event: ReactTouchEvent<HTMLLIElement>) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start || !isMobileView()) return;
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    const elapsed = Date.now() - start.at;
+    // Quick and mostly horizontal, right to left: same result as a tap.
+    if (dx <= -48 && Math.abs(dy) <= 60 && elapsed <= 500) {
+      swipedRef.current = true;
+      setOptions(true);
+      setTimeout(() => {
+        swipedRef.current = false;
+      }, 500);
+    }
+  };
   // console.log(props.subOptions ?? "none");
   useEffect(() => {
     setTimeout(() => {
@@ -132,6 +183,8 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
           event.stopPropagation();
           handleClick(productId);
         }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

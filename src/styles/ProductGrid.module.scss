@@ -2,6 +2,9 @@
 
 .product {                    // block: <li> wrapper
   position: relative;
+  // Let vertical scrolling pass through, but keep horizontal flicks for the
+  // swipe-to-open handler on mobile.
+  touch-action: pan-y;
 }
 
 .product__unavailable {

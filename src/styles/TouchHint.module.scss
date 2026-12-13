@@ -1,0 +1,62 @@
+@use 'abstracts/variables' as *;
+
+.touch-hint {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: #{$z-header + 1};
+  max-width: min(18rem, 78vw);
+  padding: 0.65rem 0.9rem;
+  border: 1px solid $gold-light;
+  border-radius: $radius-lg;
+  // Yellowish to brown (dark gold-like), with the lighter cream font.
+  background: linear-gradient(135deg, $gold-light 0%, $chocolate-mid 100%);
+  color: $cream;
+  font-family: $font-body;
+  // Same proportion as `.tips`: --tips-font is defined in _variables.scss.
+  font-size: calc(var(--tips-font) * 1.25);
+  line-height: 1.35;
+  box-shadow: $shadow-elevated;
+  cursor: pointer;
+  transform-origin: bottom left;
+  animation: balloon-grow 0.45s ease-out both;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -0.45rem;
+    left: 1.2rem;
+    border-width: 0.5rem 0.5rem 0;
+    border-style: solid;
+    border-color: $chocolate-mid transparent transparent transparent;
+  }
+
+  &--shrink {
+    animation: balloon-shrink 0.3s ease-in both;
+    pointer-events: none;
+  }
+}
+
+// The transform scales the balloon and its font together, so the growth
+// keeps the same proportion as the text.
+@keyframes balloon-grow {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes balloon-shrink {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}

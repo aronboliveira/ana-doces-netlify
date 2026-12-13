@@ -119,6 +119,15 @@ test("the dialog close icon is gold and sits at the top-right edge", async ({
   expect(geometry.fromRight).toBeLessThan(20);
 });
 
+test("the header span has no nudge outside the small-mobile media", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const span = page.locator("a.skip-to-content ~ span").first();
+  await expect(span).toHaveCount(1);
+  await expect(span).toHaveCSS("transform", "none");
+});
+
 test("applies the admin snapshot overlay", async ({ page }) => {
   await page.route("**/api/menu-config", route =>
     route.fulfill({

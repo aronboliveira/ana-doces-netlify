@@ -1,4 +1,5 @@
 @use 'abstracts/variables' as *;
+@use 'abstracts/mixins' as *;
 
 .header {}                    // block (not used yet, reserved)
 
@@ -28,3 +29,11 @@
 }
 
 .header__author-btn {}        // .biBtn "Sobre & Autores" button
+
+// Only the small-mobile viewport nudges the <span> sibling of the skip link
+// down; outside this media query the header stays untouched.
+@include bp($bp-mobile-sm) {
+  .header__instagram {
+    transform: translateY(27.5%);
+  }
+}
