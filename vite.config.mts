@@ -7,6 +7,13 @@ export default defineConfig(({ mode }) => {
   // loadEnv with an empty prefix reads it; `define` injects the literal into
   // client code so no VITE_ prefix or import.meta usage is needed (Jest-safe).
   const env = loadEnv(mode, process.cwd(), "");
+  // Netlify exposes CONTEXT at build time. The process.env fallback also makes
+  // explicit production-context builds work outside Netlify without changing
+  // the default local/preview behavior.
+  const telemetryEnabled =
+    mode === "production" &&
+    (process.env.CONTEXT ?? env.CONTEXT) === "production" &&
+    env.telemetry_enabled === "1";
   return {
     plugins: [react()],
     define: {
@@ -20,6 +27,9 @@ export default defineConfig(({ mode }) => {
       ),
       "process.env.menu_config_timeout_ms": JSON.stringify(
         env.menu_config_timeout_ms?.trim() || "3000"
+      ),
+      "process.env.telemetry_enabled": JSON.stringify(
+        telemetryEnabled ? "1" : "0"
       ),
     },
     resolve: {
