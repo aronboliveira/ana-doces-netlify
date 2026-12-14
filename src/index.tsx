@@ -4,6 +4,7 @@ import AppProvider from "./routing/AppProvider";
 import Header from "./interactives/Header";
 import { watchLabels } from "./handlersCmn";
 import { Provider } from "react-redux";
+import { initializeTelemetry } from "./telemetry/client";
 import {
   INDEX_ROOT_KEYS,
   getRoot,
@@ -82,3 +83,4 @@ setTimeout(addFooterNote, 1000);
 setTimeout(addFooterNote, 2500);
 mountHeader();
 watchLabels();
+initializeTelemetry();

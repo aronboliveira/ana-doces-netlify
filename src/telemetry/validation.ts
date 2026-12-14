@@ -19,12 +19,12 @@ const DAY_MS = 86_400_000;
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
-const isUuid = (value: unknown): value is string =>
+export const isTelemetryUuid = (value: unknown): value is string =>
   typeof value === "string" && UUID_V4.test(value);
 const isProductId = (value: unknown): value is string =>
   typeof value === "string" && TELEMETRY_PRODUCT_ID_SET.has(value);
 
-function parseEvent(input: unknown): TelemetryEvent | null {
+export function parseTelemetryEvent(input: unknown): TelemetryEvent | null {
   if (!isObject(input) || typeof input.type !== "string") return null;
   if (input.type === "session_started") return { type: "session_started" };
 
@@ -97,8 +97,8 @@ export function parseTelemetryBatch(input: unknown): TelemetryBatch | null {
   if (
     !isObject(input) ||
     input.schemaVersion !== 1 ||
-    !isUuid(input.batchId) ||
-    !isUuid(input.sessionId) ||
+    !isTelemetryUuid(input.batchId) ||
+    !isTelemetryUuid(input.sessionId) ||
     typeof input.day !== "string" ||
     !Number.isFinite(parseTelemetryUtcDay(input.day)) ||
     !Array.isArray(input.events) ||
@@ -108,7 +108,7 @@ export function parseTelemetryBatch(input: unknown): TelemetryBatch | null {
     return null;
   const events: TelemetryEvent[] = [];
   for (const candidate of input.events as unknown[]) {
-    const event = parseEvent(candidate);
+    const event = parseTelemetryEvent(candidate);
     if (!event) return null;
     events.push(event);
   }
