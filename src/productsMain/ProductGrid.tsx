@@ -22,6 +22,8 @@ import { ErrorBoundary } from "react-error-boundary";
 import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 const ProductOptionsDlg = lazy(() => import("../productOptions/ProductOptionsDlg"));
 import { syncAriaStates } from "../handlersCmn";
+import { trackProductActivation } from "../telemetry/actions";
+import type { TelemetryInput } from "../telemetry/contract";
 
 const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Element {
   const [shouldShowOptions, setOptions] = useState(false);
@@ -66,15 +68,27 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
   // A touch flick also synthesizes a click; swallow that one so the dialog
   // opened by the swipe isn't toggled straight back shut.
   const swipedRef = useRef(false);
-  const handleClick = useCallback((id: string) => {
-    if (swipedRef.current) {
-      swipedRef.current = false;
-      return;
-    }
-    // Compare ids directly: product names contain parentheses, em dashes and
-    // accents that a RegExp would misparse, leaving dialogs unopenable.
-    if (refLi.current && refLi.current.id === id) setOptions(prev => !prev);
-  }, []);
+  const trackActivation = useCallback(
+    (inputMethod: TelemetryInput) => {
+      trackProductActivation(props.name, inputMethod);
+    },
+    [props.name]
+  );
+  const handleClick = useCallback(
+    (id: string, inputMethod: TelemetryInput = "pointer") => {
+      if (swipedRef.current) {
+        swipedRef.current = false;
+        return;
+      }
+      // Compare ids directly: product names contain parentheses, em dashes and
+      // accents that a RegExp would misparse, leaving dialogs unopenable.
+      if (refLi.current && refLi.current.id === id) {
+        if (!shouldShowOptions) trackActivation(inputMethod);
+        setOptions(prev => !prev);
+      }
+    },
+    [shouldShowOptions, trackActivation]
+  );
   const isMobileView = () =>
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
@@ -102,6 +116,7 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
     // Quick and mostly horizontal, right to left: same result as a tap.
     if (dx <= -48 && Math.abs(dy) <= 60 && elapsed <= 500) {
       swipedRef.current = true;
+      if (!shouldShowOptions) trackActivation("swipe");
       setOptions(true);
       setTimeout(() => {
         swipedRef.current = false;
@@ -181,14 +196,14 @@ const ProductGrid = memo(function ProductGrid(props: ProductGridProps): JSX.Elem
         tabIndex={0}
         onClick={event => {
           event.stopPropagation();
-          handleClick(productId);
+          handleClick(productId, event.detail === 0 ? "other" : "pointer");
         }}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            handleClick(productId);
+            handleClick(productId, "keyboard");
           }
         }}
         title={`Clique aqui para abrir o menu de opções para ${props.name}`}

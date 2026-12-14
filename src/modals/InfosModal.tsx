@@ -20,11 +20,14 @@ import WpIcon from "../icons/WpIcon";
 import InstIcon from "../icons/InstIcon";
 import AuthorDetails from "../interactives/AuthorDetails";
 import styles from "../styles/InfosModal.module.scss";
+import useDialogTelemetry from "../telemetry/useDialogTelemetry";
+import { trackElementActivation } from "../telemetry/actions";
 const InfosmodalFallback = () => <ErrorMessageComponent message="Erro carregando modal de informações!" />;
 
 export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
   const accordionId = "accordionSobre";
   const dlgRef = useRef<nullishDlg>(null);
+  useDialogTelemetry(dlgRef, "infos");
   useEffect(() => {
     const dialog = dlgRef.current;
     if (!dialog) return;
@@ -796,6 +799,9 @@ export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
                         rel="noopener noreferrer nofollow contact"
                         title="Clique aqui para chamar no whatsapp!"
                         aria-hidden="false"
+                        onClick={event =>
+                          trackElementActivation("whatsapp", event.detail)
+                        }
                         style={{
                           zIndex: 10,
                           width: "fit-content",

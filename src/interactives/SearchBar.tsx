@@ -19,6 +19,7 @@ import {
 } from "../handlersCmn";
 import { SearchBarProps } from "../declarations/interfaces";
 import styles from "../styles/SearchBar.module.scss";
+import { trackTelemetry } from "../telemetry/client";
 
 function SearchBar(props: SearchBarProps): JSX.Element {
   const searchRef = useRef<nullishDiv>(null);
@@ -29,6 +30,7 @@ function SearchBar(props: SearchBarProps): JSX.Element {
   const [showPending, setShowPending] = useState(false);
   const lastSpinAt = useRef(0);
   const pendingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchTelemetryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const startSpinner = useCallback(() => {
     const now = Date.now();
@@ -48,6 +50,8 @@ function SearchBar(props: SearchBarProps): JSX.Element {
   useEffect(
     () => () => {
       if (pendingTimer.current) clearTimeout(pendingTimer.current);
+      if (searchTelemetryTimer.current)
+        clearTimeout(searchTelemetryTimer.current);
     },
     []
   );
@@ -182,6 +186,18 @@ function SearchBar(props: SearchBarProps): JSX.Element {
             "",
             `${location.pathname.slice(0, location.href.indexOf("?"))}`
           );
+      }
+      if (searchTelemetryTimer.current)
+        clearTimeout(searchTelemetryTimer.current);
+      if (ev.currentTarget.value.trim()) {
+        searchTelemetryTimer.current = setTimeout(() => {
+          trackTelemetry({
+            type: "element_activated",
+            target: "search",
+            inputMethod: "keyboard",
+          });
+          searchTelemetryTimer.current = null;
+        }, 1000);
       }
     } catch (e) {
       ev.currentTarget instanceof Element

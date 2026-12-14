@@ -3,6 +3,8 @@ import { nullishDlg } from "../declarations/types";
 import { isClickOutside } from "../handlersCmn";
 import { useAppSelector } from "../config/reduxHooks";
 import styles from "../styles/MaintenanceModal.module.scss";
+import useDialogTelemetry from "../telemetry/useDialogTelemetry";
+import { trackElementActivation } from "../telemetry/actions";
 
 interface MaintenanceModalProps {
   onDismiss: () => void;
@@ -12,6 +14,7 @@ export default function MaintenanceModal({
   onDismiss,
 }: MaintenanceModalProps): JSX.Element {
   const dialogRef = useRef<nullishDlg>(null);
+  useDialogTelemetry(dialogRef, "maintenance");
   const maintenanceMode = useAppSelector(
     state => state.systemConfig.maintenanceMode
   );
@@ -102,6 +105,9 @@ export default function MaintenanceModal({
             rel="noopener noreferrer"
             className={`${styles["maintenance-modal__link"]} ${styles["maintenance-modal__link--whatsapp"]}`}
             aria-label="Contato via WhatsApp"
+            onClick={event =>
+              trackElementActivation("whatsapp", event.detail)
+            }
           >
             WhatsApp
           </a>
@@ -111,6 +117,9 @@ export default function MaintenanceModal({
             rel="noopener noreferrer"
             className={`${styles["maintenance-modal__link"]} ${styles["maintenance-modal__link--instagram"]}`}
             aria-label="Contato via Instagram"
+            onClick={event =>
+              trackElementActivation("instagram", event.detail)
+            }
           >
             Instagram
           </a>

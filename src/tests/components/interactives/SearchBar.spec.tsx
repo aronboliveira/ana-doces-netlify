@@ -1,4 +1,5 @@
-import { render, fireEvent } from "@testing-library/react";
+import { render, fireEvent, act } from "@testing-library/react";
+import { trackTelemetry } from "src/telemetry/client";
 import SearchBar from "src/interactives/SearchBar";
 import * as handlersCmn from "../../../handlersCmn";
 import { BrowserRouter as Router } from "react-router-dom";
@@ -9,6 +10,7 @@ const ReactModule = require("react");
 
 jest.mock("../../../handlersCmn");
 jest.mock("../../../handlersErrors");
+jest.mock("src/telemetry/client", () => ({ trackTelemetry: jest.fn() }));
 jest.mock("../../../icons/SearchIcon", () =>
   jest.fn(() => <span>SearchIcon</span>)
 );
@@ -71,6 +73,35 @@ describe("SearchBar Component", () => {
     expect(defaultProps.setSearchParams).toHaveBeenCalledWith(
       expect.any(URLSearchParams)
     );
+  });
+
+  test("counts a debounced search without retaining its text", () => {
+    jest.useFakeTimers();
+    try {
+      const { getByRole } = render(
+        <Router>
+          <SearchBar {...defaultProps} />
+        </Router>
+      );
+      const input = getByRole("searchbox");
+      fireEvent.change(input, { target: { value: "bro" } });
+      act(() => jest.advanceTimersByTime(999));
+      expect(trackTelemetry).not.toHaveBeenCalled();
+
+      fireEvent.change(input, { target: { value: "brownie" } });
+      act(() => jest.advanceTimersByTime(1000));
+      expect(trackTelemetry).toHaveBeenCalledTimes(1);
+      expect(trackTelemetry).toHaveBeenCalledWith({
+        type: "element_activated",
+        target: "search",
+        inputMethod: "keyboard",
+      });
+      expect(JSON.stringify(jest.mocked(trackTelemetry).mock.calls)).not.toContain(
+        "brownie"
+      );
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   test("handles error in useEffect gracefully", () => {

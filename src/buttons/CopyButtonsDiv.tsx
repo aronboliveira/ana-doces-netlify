@@ -4,9 +4,13 @@ import ErrorMessageComponent from "../errors/ErrorMessageComponent";
 import { ErrorBoundary } from "react-error-boundary";
 import DirectCaller from "../callers/DirectCaller";
 import { htmlElementNotFound } from "src/handlersErrors";
+import { trackElementActivation } from "../telemetry/actions";
 const CopybuttonsdivFallback = () => <ErrorMessageComponent message="Erro carregando botões para cópia" />;
 
 export default function CopyButtonsDiv(): JSX.Element {
+  const trackCopy = (detail: number) => {
+    trackElementActivation("copy-order", detail);
+  };
   useEffect(() => {
     syncAriaStates(document.getElementById("divBtns"));
   }, []);
@@ -21,6 +25,7 @@ export default function CopyButtonsDiv(): JSX.Element {
           id="copyBtnInst"
           title="Clique aqui para copiar o texto em formatação padrão"
           onClick={ev => {
+            trackCopy(ev.detail);
             try {
               const totalEl = document.getElementById("total");
               if (!(totalEl instanceof HTMLElement))
@@ -67,6 +72,7 @@ export default function CopyButtonsDiv(): JSX.Element {
         id="copyBtnWp"
         title="Clique aqui para copiar o texto formatado para o WhatsApp"
         onClick={ev => {
+          trackCopy(ev.detail);
           try {
             const totalEl = document.getElementById("total");
             if (!(totalEl instanceof HTMLElement))

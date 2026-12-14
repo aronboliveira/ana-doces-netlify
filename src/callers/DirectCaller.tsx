@@ -13,6 +13,7 @@ import { DirectCallerProps } from "../declarations/interfaces";
 import { nullishAnchor, nullishBtn } from "../declarations/types";
 import WpIcon from "../icons/WpIcon";
 import ErrorIcon from "../icons/ErrorIcon";
+import { trackElementActivation } from "../telemetry/actions";
 const DirectcallerFallback = () => <ErrorMessageComponent message="Erro carregando o link" />;
 
 export default function DirectCaller({
@@ -82,6 +83,7 @@ export default function DirectCaller({
           .replace("chame", "chamar")}`}
         onClick={ev => {
           ev.preventDefault();
+          trackElementActivation("whatsapp", ev.detail);
           const anchor = ev.currentTarget.querySelector("a");
           try {
             if (!(anchor instanceof HTMLAnchorElement))

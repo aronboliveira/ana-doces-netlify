@@ -11,6 +11,7 @@ import {
   TELEMETRY_SESSION_KEY,
 } from "./consent";
 import { telemetryEventCategory } from "./eventCategories";
+import { startScrollTracking } from "./scroll";
 import {
   isFreshTelemetryDay,
   isTelemetryUuid,
@@ -36,6 +37,7 @@ let queue: TelemetryEvent[] = [];
 let pending: PendingBatch | undefined;
 let active: ActiveRequest | undefined;
 let timer: ReturnType<typeof setInterval> | undefined;
+let stopScroll: (() => void) | undefined;
 let sessionId: string | undefined;
 let started = false;
 let sessionTracked = false;
@@ -262,6 +264,15 @@ function detachLifecycle(): void {
   window.removeEventListener("online", onOnline);
 }
 
+function reconcileScrollTracking(): void {
+  if (started && isTelemetryCategoryEnabled("scroll")) {
+    if (!stopScroll) stopScroll = startScrollTracking(trackTelemetryEvent);
+    return;
+  }
+  stopScroll?.();
+  stopScroll = undefined;
+}
+
 /** Idempotent across React roots and category changes. The session-start event
  * is emitted only when visit counting is enabled and at most once per session. */
 export function startTelemetry(): void {
@@ -271,6 +282,7 @@ export function startTelemetry(): void {
     attachLifecycle();
   }
   reconcilePreferences();
+  reconcileScrollTracking();
   if (isTelemetryCategoryEnabled("visits") && !sessionTracked) {
     sessionTracked = true;
     trackTelemetryEvent({ type: "session_started" });
@@ -287,5 +299,7 @@ export function stopTelemetry(): void {
   active?.controller.abort();
   active = undefined;
   finalTransitionHandled = false;
+  stopScroll?.();
+  stopScroll = undefined;
   detachLifecycle();
 }

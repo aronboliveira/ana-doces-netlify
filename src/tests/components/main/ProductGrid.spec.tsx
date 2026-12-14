@@ -2,6 +2,7 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import ProductGrid from "src/productsMain/ProductGrid";
 import { ProductGridProps } from "src/declarations/interfaces";
 import * as handlersErrors from "../../../handlersErrors";
+import { trackProductActivation } from "src/telemetry/actions";
 
 // jsdom doesn't implement layout, so it never computes a real .innerText
 // (it's always ""); the component reads priceRef.current.innerText to
@@ -20,6 +21,9 @@ jest.mock("../../../productOptions/ProductOptionsDlg", () =>
   jest.fn(() => <div>ProductOptionsDlg</div>)
 );
 jest.mock("../../../handlersErrors");
+jest.mock("src/telemetry/actions", () => ({
+  trackProductActivation: jest.fn(),
+}));
 
 describe("ProductGrid Component", () => {
   const defaultProps: ProductGridProps = {
@@ -86,6 +90,22 @@ describe("ProductGrid Component", () => {
     } finally {
       window.matchMedia = originalMatchMedia;
     }
+  });
+
+  test("tracks opening once without counting the closing click", () => {
+    jest.mocked(trackProductActivation).mockClear();
+    render(<ProductGrid {...defaultProps} />);
+    const listItem = screen.getByRole("button", { name: /Test Product/i });
+
+    fireEvent.click(listItem, { detail: 1 });
+    expect(trackProductActivation).toHaveBeenCalledTimes(1);
+    expect(trackProductActivation).toHaveBeenCalledWith(
+      "Test Product",
+      "pointer"
+    );
+
+    fireEvent.click(listItem, { detail: 1 });
+    expect(trackProductActivation).toHaveBeenCalledTimes(1);
   });
 
   test("hides component when price is invalid", () => {
