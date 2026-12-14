@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "node_modules/.bin/tsc --noEmit && node_modules/.bin/vite build",
+    "build": "node_modules/.bin/tsc --noEmit && node_modules/.bin/tsc --noEmit -p tsconfig.netlify.json && node_modules/.bin/vite build",
+    "typecheck:netlify": "node_modules/.bin/tsc --noEmit -p tsconfig.netlify.json",
     "preview": "vite preview",
     "test": "jest",
     "test:e2e": "playwright test",
@@ -33,6 +34,8 @@
     "@babel/preset-env": "^7.29.14",
     "@babel/preset-react": "^7.29.7",
     "@babel/preset-typescript": "^7.29.16",
+    "@netlify/blobs": "^11.1.13",
+    "@netlify/functions": "^7.0.0",
     "@reduxjs/toolkit": "^2.15.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
@@ -76,6 +79,7 @@
     }
   },
   "devDependencies": {
+    "@netlify/edge-functions": "^5.0.0",
     "@playwright/test": "^1.65.1"
   }
 }

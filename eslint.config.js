@@ -8,7 +8,7 @@ export default tseslint.config(
   },
   ...tseslint.configs.recommended,
   {
-    files: ["src/**/*.{ts,tsx}"],
+    files: ["src/**/*.{ts,tsx}", "netlify/**/*.ts"],
     plugins: {
       react,
       "react-hooks": reactHooks,
