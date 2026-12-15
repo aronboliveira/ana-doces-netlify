@@ -5,6 +5,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import DirectCaller from "../callers/DirectCaller";
 import { htmlElementNotFound } from "src/handlersErrors";
 import { trackElementActivation } from "../telemetry/actions";
+import { whatsappLink, WHATSAPP_PASTE_HINT } from "../config/contactLinks";
 const CopybuttonsdivFallback = () => <ErrorMessageComponent message="Erro carregando botões para cópia" />;
 
 export default function CopyButtonsDiv(): JSX.Element {
@@ -117,7 +118,7 @@ export default function CopyButtonsDiv(): JSX.Element {
         target="_blank"
         rel="noopener noreferrer nofollow contact"
         color="#ffff"
-        href='https://whatsa.me/5521983022926/?t=Ol%C3%A1,+Ana!+*(Substitua+copiando+sua+mensagem+aqui+com+"_Colar_"*)+%E2%9C%89%F0%9F%8D%B0'
+        href={whatsappLink(WHATSAPP_PASTE_HINT)}
         hreflang="pt-BR"
         ComponentCase="whatsapp"
       />

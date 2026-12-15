@@ -82,6 +82,17 @@ export function trackTelemetry(event: TelemetryEvent): void {
     .catch(reportLoadFailure);
 }
 
+/** Requests an early flush after an outbound action, so a contact click is not
+ * lost if the visitor leaves the menu before the next interval. */
+export function flushTelemetryNow(): void {
+  if (!telemetryBrowserEnabled || getTelemetryConsent() !== "granted") return;
+  void loadService()
+    .then(module => {
+      if (getTelemetryConsent() === "granted") void module.flushTelemetry();
+    })
+    .catch(reportLoadFailure);
+}
+
 /** Used by isolated tests/HMR. Normal page navigation relies on the browser. */
 export function disposeTelemetry(): void {
   unsubscribe?.();

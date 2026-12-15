@@ -21,7 +21,11 @@ import InstIcon from "../icons/InstIcon";
 import AuthorDetails from "../interactives/AuthorDetails";
 import styles from "../styles/InfosModal.module.scss";
 import useDialogTelemetry from "../telemetry/useDialogTelemetry";
-import { trackElementActivation } from "../telemetry/actions";
+import { trackOutboundActivation } from "../telemetry/actions";
+import {
+  whatsappLink,
+  WHATSAPP_ORDER_HELLO,
+} from "../config/contactLinks";
 const InfosmodalFallback = () => <ErrorMessageComponent message="Erro carregando modal de informações!" />;
 
 export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
@@ -794,13 +798,13 @@ export default function InfosModal({ dispatch, state }: DlgProps): JSX.Element {
                       <a
                         id="anchorWhatsappContact"
                         className="caller highlight"
-                        href="https://whatsa.me/5521983022926/?t=Ol%C3%A1,+Ana!+Gostaria+de+fazer+um+pedido+%E2%9C%89%F0%9F%8D%B0"
+                        href={whatsappLink(WHATSAPP_ORDER_HELLO)}
                         target="_blank"
                         rel="noopener noreferrer nofollow contact"
                         title="Clique aqui para chamar no whatsapp!"
                         aria-hidden="false"
                         onClick={event =>
-                          trackElementActivation("whatsapp", event.detail)
+                          trackOutboundActivation("whatsapp", event.detail)
                         }
                         style={{
                           zIndex: 10,

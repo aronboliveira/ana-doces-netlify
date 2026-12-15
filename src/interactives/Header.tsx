@@ -10,7 +10,10 @@ const InfosModal = lazy(() => import("../modals/InfosModal"));
 const MaintenanceModal = lazy(() => import("../modals/MaintenanceModal"));
 const MaintenanceBar = lazy(() => import("./MaintenanceBar"));
 import styles from "../styles/Header.module.scss";
-import { trackElementActivation } from "../telemetry/actions";
+import {
+  trackElementActivation,
+  trackOutboundActivation,
+} from "../telemetry/actions";
 const HeaderFallback = () => <ErrorIcon fill={true} />;
 
 export default function Header(): JSX.Element {
@@ -65,7 +68,7 @@ export default function Header(): JSX.Element {
               target="_blank"
               rel="noreferrer"
               onClick={event =>
-                trackElementActivation("instagram", event.detail)
+                trackOutboundActivation("instagram", event.detail)
               }
             >
               <strong style={{ fontWeight: "900", color: "#ffff" }}>

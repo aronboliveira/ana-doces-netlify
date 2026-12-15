@@ -4,7 +4,7 @@ import Spinner from "../callers/Spinner";
 import { useRef } from "react";
 import { nullishDiv, nullishNav } from "src/declarations/types";
 import TouchHint from "../interactives/TouchHint";
-import { trackElementActivation } from "../telemetry/actions";
+import { trackOutboundActivation } from "../telemetry/actions";
 
 export default function Home(): JSX.Element {
   const productsRef = useRef<nullishNav>(null),
@@ -22,7 +22,7 @@ export default function Home(): JSX.Element {
               target="_blank"
               title="Clique para acessar nosso Instagram!"
               onClick={event =>
-                trackElementActivation("instagram", event.detail)
+                trackOutboundActivation("instagram", event.detail)
               }
             >
               <img

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import { nullishAnchor } from "../declarations/types";
 import { syncAriaStates } from "../handlersCmn";
 import { htmlElementNotFound } from "../handlersErrors";
-import { trackElementActivation } from "../telemetry/actions";
+import { trackOutboundActivation } from "../telemetry/actions";
 
 export default function InstIcon(): JSX.Element {
   const svgRef = useRef<nullishAnchor>(null);
@@ -29,7 +29,7 @@ export default function InstIcon(): JSX.Element {
       rel="external noreferrer"
       target="_blank"
       onClick={event => {
-        trackElementActivation("instagram", event.detail);
+        trackOutboundActivation("instagram", event.detail);
       }}
     >
       <svg

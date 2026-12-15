@@ -4,7 +4,12 @@ import { isClickOutside } from "../handlersCmn";
 import { useAppSelector } from "../config/reduxHooks";
 import styles from "../styles/MaintenanceModal.module.scss";
 import useDialogTelemetry from "../telemetry/useDialogTelemetry";
-import { trackElementActivation } from "../telemetry/actions";
+import { trackOutboundActivation } from "../telemetry/actions";
+import {
+  INSTAGRAM_URL,
+  whatsappLink,
+  WHATSAPP_MAINTENANCE_HELLO,
+} from "../config/contactLinks";
 
 interface MaintenanceModalProps {
   onDismiss: () => void;
@@ -100,25 +105,25 @@ export default function MaintenanceModal({
         </p>
         <nav className={styles["maintenance-modal__links"]}>
           <a
-            href="https://whatsa.me/5521983022926/?t=Ol%C3%A1,+Ana!+Vi+que+o+card%C3%A1pio+est%C3%A1+em+manuten%C3%A7%C3%A3o+e+gostaria+de+mais+informa%C3%A7%C3%B5es+%E2%9C%89%F0%9F%8D%B0"
+            href={whatsappLink(WHATSAPP_MAINTENANCE_HELLO)}
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles["maintenance-modal__link"]} ${styles["maintenance-modal__link--whatsapp"]}`}
             aria-label="Contato via WhatsApp"
             onClick={event =>
-              trackElementActivation("whatsapp", event.detail)
+              trackOutboundActivation("whatsapp", event.detail)
             }
           >
             WhatsApp
           </a>
           <a
-            href="https://www.instagram.com/anadoces_rj/"
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
             className={`${styles["maintenance-modal__link"]} ${styles["maintenance-modal__link--instagram"]}`}
             aria-label="Contato via Instagram"
             onClick={event =>
-              trackElementActivation("instagram", event.detail)
+              trackOutboundActivation("instagram", event.detail)
             }
           >
             Instagram
