@@ -21,9 +21,14 @@ export default defineConfig(({ mode }) => {
         env.maintenance_mode === "1" ? "1" : "0"
       ),
       // Sender-app snapshot endpoint and fetch budget. Kept bare (like the
-      // maintenance flag) so Jest needs no import.meta transform.
+      // maintenance flag) so Jest needs no import.meta transform. The probe
+      // is opt-in: without `menu_config_enabled=1` the menu makes no request
+      // (and logs no warning) — there is no admin endpoint to read yet.
       "process.env.menu_config_url": JSON.stringify(
         env.menu_config_url?.trim() || "/api/menu-config"
+      ),
+      "process.env.menu_config_enabled": JSON.stringify(
+        env.menu_config_enabled === "1" ? "1" : "0"
       ),
       "process.env.menu_config_timeout_ms": JSON.stringify(
         env.menu_config_timeout_ms?.trim() || "3000"

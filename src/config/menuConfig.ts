@@ -51,6 +51,13 @@ const configuredUrl =
 export const MENU_CONFIG_URL =
   (configuredUrl && configuredUrl.trim()) || "/api/menu-config";
 
+/** Opt-in switch (`menu_config_enabled=1`). Until the sender app exists the
+ * default offline build must not probe anything: a request to a missing
+ * `/api/menu-config` only produces a console warning for the visitor.
+ * Read at call time so tests can toggle it without re-importing the module. */
+export const menuConfigEnabled = (): boolean =>
+  typeof process !== "undefined" && process.env.menu_config_enabled === "1";
+
 const configuredTimeout =
   typeof process !== "undefined"
     ? process.env.menu_config_timeout_ms
@@ -275,6 +282,10 @@ export async function fetchMenuConfig(
 
   const url = options.url ?? MENU_CONFIG_URL;
   if (!url) return null;
+
+  // The snapshot endpoint is opt-in: an explicit `options.url` (tests,
+  // embedders) always counts, otherwise `menu_config_enabled=1` must be set.
+  if (options.url === undefined && !menuConfigEnabled()) return null;
 
   const timeoutMs =
     Number.isFinite(options.timeoutMs) && (options.timeoutMs ?? 0) > 0

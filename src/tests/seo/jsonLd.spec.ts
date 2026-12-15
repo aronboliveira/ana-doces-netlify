@@ -155,3 +155,26 @@ describe("SEO structured data", () => {
     sections.forEach(section => expect(liveNames).toContain(section));
   });
 });
+
+// Netlify's `/* -> /index.html 200` rewrite answers any missing static path
+// with the SPA shell, so a missing robots.txt/sitemap.xml "succeeds" as HTML
+// and crawlers never see the real file. These guarded files must exist.
+describe("SEO crawl files", () => {
+  const robotsPath = resolve(__dirname, "../../../public/robots.txt");
+  const sitemapPath = resolve(__dirname, "../../../public/sitemap.xml");
+
+  test("robots.txt allows crawling and points at the sitemap", () => {
+    expect(existsSync(robotsPath)).toBe(true);
+    const robots = readFileSync(robotsPath, "utf8");
+    expect(robots).toMatch(/^User-agent: \*$/m);
+    expect(robots).toContain(`Sitemap: ${SITE}sitemap.xml`);
+  });
+
+  test("sitemap.xml lists only the canonical page on the current domain", () => {
+    expect(existsSync(sitemapPath)).toBe(true);
+    const sitemap = readFileSync(sitemapPath, "utf8");
+    expect(sitemap).toContain(`<loc>${SITE}</loc>`);
+    // A sitemap still pointing at the retired domain would be a 404 farm.
+    expect(sitemap).not.toContain("anadocesapp");
+  });
+});

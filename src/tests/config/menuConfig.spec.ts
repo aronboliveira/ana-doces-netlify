@@ -159,10 +159,18 @@ describe("fetchMenuConfig", () => {
   });
 
   let warn: jest.SpyInstance;
+  let previousEnabled: string | undefined;
   beforeEach(() => {
+    previousEnabled = process.env.menu_config_enabled;
+    // The probe is opt-in; most cases here exercise the enabled path.
+    process.env.menu_config_enabled = "1";
     warn = jest.spyOn(console, "warn").mockImplementation();
   });
-  afterEach(() => warn.mockRestore());
+  afterEach(() => {
+    if (previousEnabled === undefined) delete process.env.menu_config_enabled;
+    else process.env.menu_config_enabled = previousEnabled;
+    warn.mockRestore();
+  });
 
   test("returns a validated snapshot", async () => {
     const fetchImpl = jest.fn(async () => okResponse(validBody));
@@ -241,5 +249,24 @@ describe("fetchMenuConfig", () => {
 
   test("never hits the network implicitly in tests", async () => {
     await expect(fetchMenuConfig()).resolves.toBeNull();
+  });
+
+  test("does not probe (or warn) while the opt-in flag is off", async () => {
+    delete process.env.menu_config_enabled;
+    const fetchImpl = jest.fn();
+    await expect(fetchMenuConfig({ fetchImpl })).resolves.toBeNull();
+    expect(fetchImpl).not.toHaveBeenCalled();
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  test("an explicit url still wins with the flag off", async () => {
+    delete process.env.menu_config_enabled;
+    const fetchImpl = jest.fn(async () => okResponse(validBody));
+    await expect(
+      fetchMenuConfig({ url: "/snapshot.json", fetchImpl })
+    ).resolves.toEqual({
+      version: 1,
+      products: { brownie: { unavailable: true } },
+    });
   });
 });

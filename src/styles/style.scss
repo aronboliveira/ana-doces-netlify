@@ -527,32 +527,35 @@ table.table {
     transform: scale(1.5);
     color: transparent;
 
+    // The accordion body is dark chocolate, so every brand mark needs a
+    // light tint: the original brand colors (green #0b7b0b, black GitHub,
+    // navy LinkedIn) sat at ~1–3:1 and read as "no icon at all".
     &.bi-behance {
-      fill: rgba(80, 80, 215, 0.879);
-      stroke: rgba(65, 65, 202, 0.879);
+      fill: #7c9bff;
+      stroke: #5f7fe0;
     }
 
     &.bi-github {
-      fill: #000;
-      stroke: #000;
+      fill: #f0f0f0;
+      stroke: #f0f0f0;
       width: 2.3rem;
       height: 2.2rem;
       transform: scale(0.85);
     }
 
     &.bi-instagram {
-      fill: rgba(155, 38, 127, 0.809);
-      stroke: rgba(101, 23, 83, 0.809);
+      fill: #f779a8;
+      stroke: #e0568d;
     }
 
     &.bi-linkedin {
-      fill: rgba(30, 81, 192, 0.9450980392);
+      fill: #6cb2f0;
       stroke: transparent;
     }
 
     &.bi-whatsapp {
-      fill: rgb(11, 123, 11);
-      stroke: rgb(12, 85, 12);
+      fill: #25d366;
+      stroke: #0d6b36;
       width: 1.875rem;
       height: 2rem;
       transform: scale(0.85);

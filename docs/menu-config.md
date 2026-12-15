@@ -8,18 +8,27 @@ polling and no imperative signal.
 
 ## Endpoint
 
-| Setting        | Source                          | Default            |
-| -------------- | ------------------------------- | ------------------ |
-| URL            | `.env` → `menu_config_url`      | `/api/menu-config` |
-| Timeout (ms)   | `.env` → `menu_config_timeout_ms` | `3000`           |
+The snapshot probe is **opt-in**. With `menu_config_enabled=0` (the default
+shipped in `.env`) the app makes **no request** and logs nothing — that is the
+expected production state until the admin app exists. Set the flag to `1`
+(and a real URL) to turn the overlay on.
 
-Both values are injected by `vite.config.mts` (like `maintenance_mode`). Point
-the URL at a Netlify function, a Cloudflare R2 object or any other static URL —
-no code change is needed.
+| Setting        | Source                             | Default            |
+| -------------- | ---------------------------------- | ------------------ |
+| Enabled        | `.env` → `menu_config_enabled`      | `0` (off)          |
+| URL            | `.env` → `menu_config_url`          | `/api/menu-config` |
+| Timeout (ms)   | `.env` → `menu_config_timeout_ms`   | `3000`             |
 
-The request is a plain `GET` with `Accept: application/json` and `no-store`.
-A response is accepted only when it is `2xx`, JSON, and passes the schema
-validation in `src/config/menuConfig.ts`.
+All three values are injected by `vite.config.mts` (like `maintenance_mode`).
+Point the URL at a Netlify function, a Cloudflare R2 object or any other static
+URL — no code change is needed. Locally, put `menu_config_enabled=1` in
+`.env.local` (gitignored) or export it; the Playwright suite sets it for its own
+dev server, so the overlay tests keep running with the flag off elsewhere.
+
+When the flag is on (or when a caller passes an explicit URL programmatically,
+as the unit tests do), the request is a plain `GET` with
+`Accept: application/json` and `no-store`. A response is accepted only when it
+is `2xx`, JSON, and passes the schema validation in `src/config/menuConfig.ts`.
 
 ## Snapshot shape
 
@@ -136,7 +145,8 @@ just pointing back at the previous object.
 ## Tests
 
 - `src/tests/config/menuConfig.spec.ts` — validation, keys, image allowlist,
-  fetch success/failure/timeout.
+  fetch success/failure/timeout and the opt-in gate (no request and no console
+  warning while `menu_config_enabled` is off).
 - `src/tests/data/productCatalog.spec.ts` — availability, image and price
   overlays on the built products/card ranges.
 - `src/tests/data/priceTable.spec.ts` — overlay precedence in `priceFor`,

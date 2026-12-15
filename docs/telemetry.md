@@ -15,6 +15,13 @@ Desenvolvimento, Deploy Previews, Jest, CI e Playwright não exibem a strip nem
 criam IDs, listeners, storage ou requests de telemetria. O coletor só é baixado
 por `import()` depois do consentimento. A flag do browser não contém segredos.
 
+> **Nunca ligue a telemetria pelo `.env` versionado.** O cliente lê o arquivo
+> via `loadEnv`, mas `scripts/prepare-telemetry-functions.mjs` consulta apenas
+> `process.env`: um `telemetry_enabled=1` commitado mostraria a strip de
+> consentimento sem publicar as Functions, e todo POST cairia em 404. A única
+> forma correta é a variável com escopo **Production** no painel da Netlify,
+> que alimenta tanto o build quanto o runtime.
+
 Embora a UI explique em linguagem acessível que os dados são anônimos e não
 identificam a pessoa, o identificador aleatório por aba deve ser tratado
 tecnicamente como **pseudônimo** para a análise conservadora de LGPD. O app não

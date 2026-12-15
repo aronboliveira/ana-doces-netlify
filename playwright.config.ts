@@ -23,5 +23,9 @@ export default defineConfig({
     // Never reuse an existing server: it may belong to another app.
     reuseExistingServer: false,
     timeout: 60_000,
+    // The menu-config probe is opt-in in the app (off in production until the
+    // admin app ships). The overlay test needs it on; Vite's loadEnv picks
+    // this up from process.env.
+    env: { menu_config_enabled: "1" },
   },
 });
