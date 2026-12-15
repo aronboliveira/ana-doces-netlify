@@ -294,7 +294,9 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
   opt-in strip actually renders and `/api/telemetry` is published; local,
   preview and CI builds stay disabled. `TelemetryConsent` now publishes
   `--consent-strip-h` while open, so `TouchHint` floats above the bar instead
-  of behind it. `TouchHint` also lost its `::after` triangle.
+  of behind it. `TouchHint` also lost its `::after` triangle. The strip keeps
+  only the anonymity sentence outside a closed `<details>` ("Saiba mais sobre
+  privacidade"), so the three choices stay above the fold on a 360px phone.
 - **Blocker-proof icons (2026-12-15)**: the CTA and header glyphs were hidden
   in browsers with a cosmetic filter list because they carried
   `.socialMediaIcon` — a class those lists hide with `display: none !important`.

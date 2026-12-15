@@ -124,24 +124,26 @@ export default function TelemetryConsent(): JSX.Element | null {
               <strong>
                 Os dados coletados são anônimos: eles não identificam você
                 pessoalmente.
-              </strong>{" "}
-              Usamos somente um código aleatório desta visita para agrupar os
-              eventos, sem vinculá-los ao seu nome ou aparelho.
-            </p>
-            <p>
-              Podemos coletar como você usa este cardápio — botões acionados,
-              partes da página visualizadas e abertura de janelas — para
-              melhorar o site. A escolha é opcional.
-            </p>
-            <p>
-              Se você permitir, criaremos um código aleatório válido apenas
-              nesta aba. Não enviamos nome, contato, textos digitados, termos
-              de pesquisa, endereço completo da página nem endereço IP para os
-              dados de estatísticas.
+              </strong>
             </p>
             <details className={styles.details}>
               <summary>Saiba mais sobre privacidade</summary>
               <div>
+                <p>
+                  Usamos somente um código aleatório desta visita para agrupar
+                  os eventos, sem vinculá-los ao seu nome ou aparelho.
+                </p>
+                <p>
+                  Podemos coletar como você usa este cardápio — botões
+                  acionados, partes da página visualizadas e abertura de janelas
+                  — para melhorar o site. A escolha é opcional.
+                </p>
+                <p>
+                  Se você permitir, criaremos um código aleatório válido apenas
+                  nesta aba. Não enviamos nome, contato, textos digitados,
+                  termos de pesquisa, endereço completo da página nem endereço
+                  IP para os dados de estatísticas.
+                </p>
                 <p>
                   Os eventos incluem interações com produtos e canais de
                   contato, marcos de rolagem, pesquisas realizadas (sem o texto

@@ -61,6 +61,23 @@ describe("TelemetryConsent", () => {
     expect(localStorage.getItem(TELEMETRY_CONSENT_KEY)).toBeNull();
   });
 
+  test("keeps the long explanation collapsed so the choices stay above the fold", () => {
+    const { container } = render(<TelemetryConsent />);
+    const details = container.querySelector("details");
+    expect(details).not.toBeNull();
+    expect(details?.open).toBe(false);
+    // The anonymity sentence is the only body copy that stays visible.
+    expect(details).not.toContainElement(
+      screen.getByText(/Os dados coletados são anônimos/i)
+    );
+    expect(details).toContainElement(
+      screen.getByText(/Podemos coletar como você usa este cardápio/i)
+    );
+    expect(details).toContainElement(
+      screen.getByText(/criaremos um código aleatório válido apenas nesta aba/i)
+    );
+  });
+
   test("publishes its height for floating hints and clears it on unmount", () => {
     const { unmount } = render(<TelemetryConsent />);
     // jsdom has no layout, so the measured height is 0; the custom property
