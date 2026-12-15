@@ -5,8 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "vite",
+    "predev": "npm run prepare:telemetry-functions",
     "start": "vite",
-    "build": "node_modules/.bin/tsc --noEmit && node_modules/.bin/tsc --noEmit -p tsconfig.netlify.json && node_modules/.bin/vite build",
+    "prepare:telemetry-functions": "node scripts/prepare-telemetry-functions.mjs",
+    "build": "npm run prepare:telemetry-functions && node_modules/.bin/tsc --noEmit && node_modules/.bin/tsc --noEmit -p tsconfig.netlify.json && node_modules/.bin/vite build",
     "typecheck:netlify": "node_modules/.bin/tsc --noEmit -p tsconfig.netlify.json",
     "preview": "vite preview",
     "test": "jest",

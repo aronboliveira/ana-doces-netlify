@@ -5,7 +5,7 @@ import {
   type TelemetryReadStore,
 } from "../../../netlify/lib/telemetry-report";
 import { cleanupTelemetryRetention } from "../../../netlify/lib/telemetry-retention";
-import report from "../../../netlify/functions/telemetry-report";
+import report from "../../../netlify/functions-src/telemetry-report";
 import { telemetryBatchKey, type TelemetryBatch } from "src/telemetry/contract";
 
 const NOW = Date.UTC(2026, 11, 14, 12);

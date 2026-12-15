@@ -1,7 +1,7 @@
 [build]
 publish = "dist"
 command = "npm run build"
-edge_functions = "netlify/edge-functions"
+edge_functions = ".netlify/telemetry-edge-functions"
 
 [build.environment]
 NODE_VERSION = "26.15.0"
@@ -10,7 +10,7 @@ NODE_VERSION = "26.15.0"
 NODE_ENV = "production"
 
 [functions]
-directory = "netlify/functions"
+directory = ".netlify/telemetry-functions"
 
 # The Edge Function answers first. If it is removed during an emergency
 # telemetry shutdown, never let the SPA fallback return HTML with status 200.

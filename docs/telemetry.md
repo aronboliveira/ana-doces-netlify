@@ -99,11 +99,13 @@ Garanta que eles cheguem ao responsável operacional.
   reativa o serviço; siga o procedimento de recuperação da Netlify.
 
 Para desligar, altere `telemetry_enabled` para `0` no ambiente da Netlify e
-republique. Isso usa build minutes. Enquanto a Edge Function continuar no
-deploy, chamadas diretas ainda contam invocations embora retornem `204` sem
-escrever. Para eliminar também essas invocations, remova a rota/Functions do
-próximo deploy. Já existe um fallback 404 explícito para `/api/telemetry` em
-`public/404.html`, evitando que o SPA fallback devolva HTML 200.
+republique. Isso usa build minutes. O script
+`scripts/prepare-telemetry-functions.mjs`, executado por `npm run build` e
+`predev`, copia as Functions para os diretórios gerados somente quando a flag
+está habilitada. Num build desligado esses diretórios ficam vazios: **nenhuma
+Function de telemetria é publicada e nenhuma invocation residual é aceita**.
+Antigos clientes recebem o fallback 404 explícito de `/api/telemetry` em
+`public/404.html`, nunca HTML 200 do SPA.
 
 Não há migração automática de plano, compra de créditos ou push operacional.
 
@@ -122,7 +124,9 @@ netlify dev --port 8888 --offline
 Para testar escrita real na Edge, essas variáveis devem também estar em um
 `.env` local não rastreado: o runtime Edge não necessariamente herda variáveis
 de processo como a Serverless. Nenhum desses valores deve ser reutilizado em
-produção.
+produção. `predev` executa o gerador automaticamente; ao chamar o CLI sem o
+script do projeto, rode antes `npm run prepare:telemetry-functions` com a flag
+e o contexto apropriados.
 
 Em 2026-12-15, o spike com Netlify CLI 27.29.0 e Deno 2.9.7 confirmou o fluxo
 Edge → Blob sandbox → relatório: GET retornou 405; dois POSTs idênticos
