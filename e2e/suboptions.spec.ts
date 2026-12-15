@@ -15,6 +15,8 @@ test("radio toggles change option prices and keep one selection", async ({
     .click();
 
   const banana = page.locator('dialog [data-option-name="Banana"] .opSpanPrice');
+  await expect(page.locator("dialog .opLi").first()).toBeVisible();
+  await page.waitForLoadState("networkidle");
   await expect(banana).toContainText("35,00");
 
   for (const [size, price] of [

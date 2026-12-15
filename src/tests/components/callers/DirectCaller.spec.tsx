@@ -1,5 +1,7 @@
 import { render, fireEvent, waitFor } from "@testing-library/react";
 import DirectCaller from "src/callers/DirectCaller";
+import { whatsappLink } from "src/config/contactLinks";
+import { trackOutboundActivation } from "src/telemetry/actions";
 import * as handlersCmn from "../../../handlersCmn";
 // capitalizeFirstLetter/normalizeSpacing are called directly while
 // DirectCaller constructs its own JSX (button/anchor ids), not inside
@@ -13,6 +15,9 @@ jest.mock("../../../handlersCmn", () => ({
   syncAriaStates: jest.fn(),
 }));
 jest.mock("../../../handlersErrors");
+jest.mock("src/telemetry/actions", () => ({
+  trackOutboundActivation: jest.fn(),
+}));
 describe("DirectCaller Component", () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -89,6 +94,35 @@ describe("DirectCaller Component", () => {
     expect(writeTextMock).toHaveBeenCalledWith("Mocked WhatsApp Message");
     await waitFor(() => expect(switchAlertOpMock).toHaveBeenCalled());
     expect(window.open).toHaveBeenCalled();
+  });
+  test("counts one WhatsApp tap and opens the official chat link", () => {
+    (handlersCmn.concatProducts as any).mockReturnValue(
+      "Mocked WhatsApp Message"
+    );
+    Object.assign(navigator, {
+      clipboard: { writeText: jest.fn().mockResolvedValue(undefined) },
+    });
+    const { getByText } = render(
+      <DirectCaller
+        innerTextL="Chame no Whatsapp!"
+        href="https://example.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        color="#fff"
+        ComponentCase="whatsapp"
+      />
+    );
+    fireEvent.click(getByText("Chame no Whatsapp!"));
+
+    expect(trackOutboundActivation).toHaveBeenCalledTimes(1);
+    expect(trackOutboundActivation).toHaveBeenCalledWith(
+      "whatsapp",
+      expect.any(Number)
+    );
+    expect(window.open).toHaveBeenCalledTimes(1);
+    expect((window.open as jest.Mock).mock.calls[0][0]).toBe(
+      whatsappLink("Mocked WhatsApp Message")
+    );
   });
   test("handles missing total element gracefully", () => {
     const consoleErrorSpy = jest.spyOn(console, "error").mockImplementation();

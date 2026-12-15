@@ -6,6 +6,7 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../config/reduxHooks";
 import { deleteRoot, setRoot as setRootAction, store } from "../config/store";
 import AnaDocesApp from "./AnaDocesApp";
+import TelemetryConsent from "../telemetry/TelemetryConsent";
 
 export const AppContext = createContext<voidishAppContext>(undefined);
 
@@ -36,6 +37,7 @@ function AppProviderContent() {
         <Routes>
           <Route path="*" element={<AnaDocesApp />} />
         </Routes>
+        <TelemetryConsent />
       </Router>
     </AppContext.Provider>
   );

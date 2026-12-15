@@ -13,7 +13,21 @@ import { DirectCallerProps } from "../declarations/interfaces";
 import { nullishAnchor, nullishBtn } from "../declarations/types";
 import WpIcon from "../icons/WpIcon";
 import ErrorIcon from "../icons/ErrorIcon";
+import { trackOutboundActivation } from "../telemetry/actions";
+import {
+  whatsappLink,
+  WHATSAPP_EMPTY_ORDER,
+} from "../config/contactLinks";
 const DirectcallerFallback = () => <ErrorMessageComponent message="Erro carregando o link" />;
+
+/** `wa.me` replaces emoji in the preset `text` with U+FFFD before handing the
+ * message to the app, so the template stays plain text. */
+const orderMessage = (total: string) =>
+  concatProducts(
+    `_Olá, Ana_! Gostaria de fazer um pedido:\n*Preço total*:\n\t${
+      total || "Não calculado"
+    }.\n*Produtos do pedido*:`
+  );
 
 export default function DirectCaller({
   innerTextL,
@@ -82,6 +96,7 @@ export default function DirectCaller({
           .replace("chame", "chamar")}`}
         onClick={ev => {
           ev.preventDefault();
+          trackOutboundActivation("whatsapp", ev.detail);
           const anchor = ev.currentTarget.querySelector("a");
           try {
             if (!(anchor instanceof HTMLAnchorElement))
@@ -96,11 +111,7 @@ export default function DirectCaller({
                 ["HTMLElement"]
               );
             const copyAlert = document.getElementById("copyAlert");
-            const orderMsg = concatProducts(
-              `_Olá, Ana_! 🖐 Gostaria de fazer um pedido:\n*Preço total 💲*:\n\t${
-                totalEl.innerText || "Não calculado"
-              }.\n*Produtos do pedido 🍰*:`
-            );
+            const orderMsg = orderMessage(totalEl.innerText);
             navigator.clipboard
               .writeText(orderMsg)
               .then(() => {
@@ -115,12 +126,8 @@ export default function DirectCaller({
               );
             orderMsg !==
             "_Olá, Ana_! 🖐 Gostaria de fazer um pedido:*Preço total 💲*: R$ 0,00.*Produtos do pedido 🍰*: "
-              ? (anchor.href = `https://whatsa.me/5521983022926/?t=${orderMsg
-                  .replaceAll(" ", "+")
-                  .replace("pedido:", "pedido:+")
-                  .replace("*Produtos", "+*Produtos")
-                  .replace("🍰*:", "🍰*:+")}`)
-              : (anchor.href = `https://whatsa.me/5521983022926/?t=_Olá, Ana_! 🖐 Gostaria de fazer um pedido:\n*Produtos do pedido 🍰*:\n`);
+              ? (anchor.href = whatsappLink(orderMsg))
+              : (anchor.href = whatsappLink(WHATSAPP_EMPTY_ORDER));
             open(anchor.href, "_blank");
           } catch (e) {
             console.error(
@@ -149,6 +156,10 @@ export default function DirectCaller({
           style={{ zIndex: 10, width: "fit-content" }}
           onClick={ev => {
             ev.preventDefault();
+            // The anchor sits inside the button above; without this guard both
+            // handlers would open the same chat twice and count twice.
+            ev.stopPropagation();
+            trackOutboundActivation("whatsapp", ev.detail);
             try {
               const totalEl = document.getElementById("total");
               if (!(totalEl instanceof HTMLElement))
@@ -158,11 +169,7 @@ export default function DirectCaller({
                   ["HTMLElement"]
                 );
               const copyAlert = document.getElementById("copyAlert");
-              const orderMsg = concatProducts(
-                `_Olá, Ana_! 🖐 Gostaria de fazer um pedido:\n*Preço total 💲*:\n\t${
-                  totalEl.innerText || "Não calculado"
-                }.\n*Produtos do pedido 🍰*:`
-              );
+              const orderMsg = orderMessage(totalEl.innerText);
               navigator.clipboard
                 .writeText(orderMsg)
                 .then(() => {
@@ -176,13 +183,9 @@ export default function DirectCaller({
                   console.error(`Error copying message: ${err.message}`)
                 );
               orderMsg !==
-              "_Olá, Ana_! 🖐 Gostaria de fazer um pedido:\n*Preço total 💲*:\n\tR$ 0,00.*Produtos do pedido 🍰*:"
-                ? (ev.currentTarget.href = `https://whatsa.me/5521983022926/?t=${orderMsg
-                    .replaceAll(" ", "+")
-                    .replace("pedido:", "pedido:+")
-                    .replace("*Produtos", "+*Produtos")
-                    .replace("🍰*:", "🍰*:+")}`)
-                : (ev.currentTarget.href = `https://whatsa.me/5521983022926/?t=_Olá, Ana_! 🖐 Gostaria de fazer um pedido:\n*Produtos do pedido 🍰*:\n`);
+              "_Olá, Ana_! Gostaria de fazer um pedido:*Preço total*: R$ 0,00.*Produtos do pedido*: "
+                ? (ev.currentTarget.href = whatsappLink(orderMsg))
+                : (ev.currentTarget.href = whatsappLink(WHATSAPP_EMPTY_ORDER));
               open(ev.currentTarget.href, "_blank");
             } catch (e) {
               console.error(

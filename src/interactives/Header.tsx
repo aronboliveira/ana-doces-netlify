@@ -10,6 +10,10 @@ const InfosModal = lazy(() => import("../modals/InfosModal"));
 const MaintenanceModal = lazy(() => import("../modals/MaintenanceModal"));
 const MaintenanceBar = lazy(() => import("./MaintenanceBar"));
 import styles from "../styles/Header.module.scss";
+import {
+  trackElementActivation,
+  trackOutboundActivation,
+} from "../telemetry/actions";
 const HeaderFallback = () => <ErrorIcon fill={true} />;
 
 export default function Header(): JSX.Element {
@@ -63,6 +67,9 @@ export default function Header(): JSX.Element {
               href="https://www.instagram.com/anadoces_rj/"
               target="_blank"
               rel="noreferrer"
+              onClick={event =>
+                trackOutboundActivation("instagram", event.detail)
+              }
             >
               <strong style={{ fontWeight: "900", color: "#ffff" }}>
                 &nbsp;aqui&nbsp;
@@ -75,7 +82,8 @@ export default function Header(): JSX.Element {
       <span>
         <button
           className={`biBtn ${styles['header__author-btn']}`}
-          onClick={() => {
+          onClick={event => {
+            trackElementActivation("authors", event.detail);
             setShowAuthors(!shouldShowAuthors);
           }}
         >

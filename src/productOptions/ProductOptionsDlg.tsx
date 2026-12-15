@@ -50,6 +50,7 @@ import {
   menuUrl,
   readMenuParams,
 } from "../config/menuParams";
+import useDialogTelemetry from "../telemetry/useDialogTelemetry";
 
 const ProductOptionsDlgFallback = () => (
   <ErrorMessageComponent message="Erro carregando janela modal!" />
@@ -129,6 +130,7 @@ export default function ProductOptionsDlg({
   const dispatch = useAppDispatch();
   const menuConfig = useAppSelector(state => state.systemConfig.menuConfig);
   const optionsRef = useRef<nullishDlg>(null);
+  useDialogTelemetry(optionsRef, "product-options", productName);
   const sizeFromUrl = (): SizeKey | undefined =>
     normalizeSize(readMenuParams().variation ?? "");
   const activeSizeRef = useRef<SizeKey>(sizeFromUrl() ?? "pequeno");
