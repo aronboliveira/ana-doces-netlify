@@ -150,7 +150,7 @@ describe("telemetry report", () => {
     process.env.telemetry_enabled = "1";
     delete process.env.TELEMETRY_REPORT_TOKEN;
     const request = new Request(
-      "https://anadocesapp.netlify.app/.netlify/functions/telemetry-report?day=2026-12-14"
+      "https://anadoces-menu.netlify.app/.netlify/functions/telemetry-report?day=2026-12-14"
     );
     expect((await report(request)).status).toBe(401);
 

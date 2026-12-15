@@ -174,7 +174,7 @@
       <requirement name="meta-description" content="Confeitaria criativa na Ilha do Governador. Brownies, Cookies, Bolos e mais." />
       <requirement name="og-tags" values="og:title, og:description, og:image, og:url, og:type" />
       <requirement name="twitter-card" values="summary_large_image" />
-      <requirement name="canonical-url" value="https://anadocesapp.netlify.app/" />
+      <requirement name="canonical-url" value="https://anadoces-menu.netlify.app/" />
       <requirement name="json-ld" schema="Bakery" fields="name, description, address, priceRange, servesCuisine, telephone, sameAs" />
       <requirement name="semantic-html" values="header[role=banner], main[role=main], nav[role=navigation], footer" />
       <requirement name="image-alt" requirement="All img elements must have descriptive alt text" />

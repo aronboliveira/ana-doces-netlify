@@ -15,11 +15,11 @@ const request = (
   headers: Record<string, string> = {},
   method = "POST",
 ) =>
-  new Request("https://anadocesapp.netlify.app/api/telemetry", {
+  new Request("https://anadoces-menu.netlify.app/api/telemetry", {
     method,
     body: method === "GET" ? null : body,
     headers: {
-      origin: "https://anadocesapp.netlify.app",
+      origin: "https://anadoces-menu.netlify.app",
       "content-type": "text/plain;charset=UTF-8",
       ...headers,
     },

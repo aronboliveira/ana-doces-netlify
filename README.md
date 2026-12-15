@@ -5,7 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite)](https://vite.dev)
 
-**Live:** [anadocesapp.netlify.app](https://anadocesapp.netlify.app/)
+**Live:** [anadoces-menu.netlify.app](https://anadoces-menu.netlify.app/)
 
 ---
 

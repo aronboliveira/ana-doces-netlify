@@ -8,7 +8,7 @@ são verdadeiras:
 1. build de produção com `CONTEXT=production`;
 2. `telemetry_enabled=1` no ambiente de build e no runtime das Functions,
    com escopo exclusivo de produção;
-3. origem do browser exatamente `https://anadocesapp.netlify.app`;
+3. origem do browser exatamente `https://anadoces-menu.netlify.app`;
 4. consentimento afirmativo do visitante para pelo menos uma categoria.
 
 Desenvolvimento, Deploy Previews, Jest, CI e Playwright não exibem a strip nem
@@ -71,7 +71,7 @@ Exemplo local de consulta (o shell deve receber o token sem gravá-lo no repo):
 
 ```bash
 curl -H "Authorization: Bearer $TELEMETRY_REPORT_TOKEN" \
-  "https://anadocesapp.netlify.app/.netlify/functions/telemetry-report?day=2026-12-14"
+  "https://anadoces-menu.netlify.app/.netlify/functions/telemetry-report?day=2026-12-14"
 ```
 
 Campos principais: `visits`, `observedSessions`, `counts`, `targets`,

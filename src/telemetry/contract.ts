@@ -1,7 +1,7 @@
 /** Pure telemetry contract shared by the browser, Edge ingestion and reports.
  * Keep this module free of React, DOM, Node and Netlify imports. */
 
-export const TELEMETRY_ORIGIN = "https://anadocesapp.netlify.app";
+export const TELEMETRY_ORIGIN = "https://anadoces-menu.netlify.app";
 export const TELEMETRY_ENDPOINT = "/api/telemetry";
 export const TELEMETRY_STORE = "ana-doces-telemetry-v1";
 
