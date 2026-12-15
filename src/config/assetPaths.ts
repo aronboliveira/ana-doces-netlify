@@ -4,7 +4,7 @@ export const ASSET_ROOTS = Object.freeze({
   web: "/",
   img: "/img/",
   legacyImg: "../public/img/",
-  site: "https://anadocesapp.netlify.app/",
+  site: "https://anadoces-menu.netlify.app/",
 } as const);
 
 /** Builds a path under /img/ — handy for dynamic names that still need the

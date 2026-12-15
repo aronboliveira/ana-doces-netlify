@@ -11,6 +11,9 @@
       name="keywords"
       content="Confeitaria, Brownies, Cookies, Rio de Janeiro"
     />
+    <meta name="author" content="Ana Doces" />
+    <meta name="application-name" content="Ana Doces" />
+    <meta name="format-detection" content="telephone=yes" />
     <meta name="x-ua-compatible" content="IE-Edge" />
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <meta
@@ -18,9 +21,14 @@
       content="./img/AnaDoces_colorido.webp"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
     <meta property="og:website:published_time" content="2024-06-17" />
     <meta property="og:site_name" content="Ana Doces" />
-    <meta property="og:url" content="https://anadocesapp.netlify.app/" />
+    <meta
+      property="og:see_also"
+      content="https://www.instagram.com/anadoces_rj/"
+    />
+    <meta property="og:url" content="https://anadoces-menu.netlify.app/" />
     <meta property="og:title" content="Cardápio Digital — Ana Doces" />
     <meta
       property="og:description"
@@ -30,14 +38,18 @@
       property="og:image"
       itemprop="image"
       id="ogImage"
-      content="https://anadocesapp.netlify.app/img/brownie_generic.webp"
+      content="https://anadoces-menu.netlify.app/img/brownie_generic.webp"
     />
-    <meta property="og:image:width" content="600" />
-    <meta property="og:image:height" content="600" />
-    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="859" />
+    <meta property="og:image:height" content="1195" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta
+      property="og:image:secure_url"
+      content="https://anadoces-menu.netlify.app/img/brownie_generic.webp"
+    />
     <meta
       property="og:image:alt"
-      content="//imagem para Cardápio do Ana Doces"
+      content="Brownie recheado artesanal da Ana Doces"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Cardápio Digital — Ana Doces" />
@@ -48,14 +60,26 @@
     <meta
       name="twitter:image"
       itemprop="image"
-      content="https://anadocesapp.netlify.app/img/brownie_generic.webp"
+      content="https://anadoces-menu.netlify.app/img/brownie_generic.webp"
     />
-    <meta name="robots" content="index, follow" />
+    <meta
+      name="twitter:image:alt"
+      content="Brownie recheado artesanal da Ana Doces"
+    />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="googlebot" content="index, follow" />
     <meta name="theme-color" content="#1a0e0a" />
+    <meta name="msapplication-TileColor" content="#1a0e0a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="canonical" href="https://anadocesapp.netlify.app/" />
+    <meta name="apple-mobile-web-app-title" content="Ana Doces" />
+    <link rel="canonical" href="https://anadoces-menu.netlify.app/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://anadoces-menu.netlify.app/" />
+    <link rel="alternate" hreflang="x-default" href="https://anadoces-menu.netlify.app/" />
     <link rel="icon" href="./favicon.ico" />
     <link
       rel="apple-touch-icon"
@@ -96,22 +120,104 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Bakery",
-      "name": "Ana Doces",
-      "description": "Confeitaria criativa na Ilha do Governador, Rio de Janeiro. Brownies, Cookies, Bolos e muito mais!",
-      "url": "https://anadocesapp.netlify.app/",
-      "image": "https://anadocesapp.netlify.app/img/brownie_generic.webp",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Rio de Janeiro",
-        "addressRegion": "RJ",
-        "addressCountry": "BR"
-      },
-      "priceRange": "$$",
-      "servesCuisine": "Confeitaria",
-      "telephone": "+5521983022926",
-      "sameAs": [
-        "https://www.instagram.com/anadoces_rj/"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://anadoces-menu.netlify.app/#organization",
+          "name": "Ana Doces",
+          "url": "https://anadoces-menu.netlify.app/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://anadoces-menu.netlify.app/#logo",
+            "url": "https://anadoces-menu.netlify.app/img/AnaDoces_colorido.webp",
+            "caption": "Logotipo da Ana Doces"
+          },
+          "sameAs": ["https://www.instagram.com/anadoces_rj/"]
+        },
+        {
+          "@type": "Bakery",
+          "@id": "https://anadoces-menu.netlify.app/#bakery",
+          "name": "Ana Doces",
+          "alternateName": "Ana Doces Confeitaria Criativa",
+          "description": "Confeitaria artesanal na Ilha do Governador, Rio de Janeiro. Brownies, cookies, bolos e geleias feitos por encomenda.",
+          "url": "https://anadoces-menu.netlify.app/",
+          "image": { "@id": "https://anadoces-menu.netlify.app/#primaryimage" },
+          "telephone": "+5521983022926",
+          "priceRange": "$$",
+          "servesCuisine": ["Confeitaria", "Doces e sobremesas"],
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ilha do Governador, Rio de Janeiro",
+            "addressRegion": "RJ",
+            "addressCountry": "BR"
+          },
+          "areaServed": {
+            "@type": "AdministrativeArea",
+            "name": "Ilha do Governador, Rio de Janeiro, RJ"
+          },
+          "sameAs": ["https://www.instagram.com/anadoces_rj/"],
+          "hasMenu": { "@id": "https://anadoces-menu.netlify.app/#menu" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://anadoces-menu.netlify.app/#website",
+          "url": "https://anadoces-menu.netlify.app/",
+          "name": "Ana Doces — Cardápio Digital",
+          "inLanguage": "pt-BR",
+          "publisher": { "@id": "https://anadoces-menu.netlify.app/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://anadoces-menu.netlify.app/#webpage",
+          "url": "https://anadoces-menu.netlify.app/",
+          "name": "Cardápio Digital — Ana Doces",
+          "description": "Cardápio digital interativo da Ana Doces: brownies, cookies, bolos e geleias artesanais com opções e pedidos.",
+          "inLanguage": "pt-BR",
+          "isPartOf": { "@id": "https://anadoces-menu.netlify.app/#website" },
+          "about": { "@id": "https://anadoces-menu.netlify.app/#bakery" },
+          "primaryImageOfPage": {
+            "@id": "https://anadoces-menu.netlify.app/#primaryimage"
+          },
+          "datePublished": "2024-06-17"
+        },
+        {
+          "@type": "ImageObject",
+          "@id": "https://anadoces-menu.netlify.app/#primaryimage",
+          "url": "https://anadoces-menu.netlify.app/img/brownie_generic.webp",
+          "contentUrl": "https://anadoces-menu.netlify.app/img/brownie_generic.webp",
+          "width": 859,
+          "height": 1195,
+          "caption": "Brownie recheado artesanal da Ana Doces"
+        },
+        {
+          "@type": "Menu",
+          "@id": "https://anadoces-menu.netlify.app/#menu",
+          "name": "Cardápio Ana Doces",
+          "url": "https://anadoces-menu.netlify.app/#sectCardapio",
+          "inLanguage": "pt-BR",
+          "hasMenuSection": [
+            {
+              "@type": "MenuSection",
+              "name": "Bolos caseiros e afetivos"
+            },
+            {
+              "@type": "MenuSection",
+              "name": "Bolos festivos"
+            },
+            {
+              "@type": "MenuSection",
+              "name": "Brownie Recheado"
+            },
+            {
+              "@type": "MenuSection",
+              "name": "Cookie Recheado"
+            },
+            {
+              "@type": "MenuSection",
+              "name": "Geleias artesanais (Frutas da época)"
+            }
+          ]
+        }
       ]
     }
     </script>
@@ -131,9 +237,9 @@
     <script async type="text/javascript">
       document.addEventListener("DOMContentLoaded", () => {
         const primaryImage = new Image();
-        primaryImage.src = "https://anadocesapp.netlify.app/img/brownie_generic.webp";
+        primaryImage.src = "https://anadoces-menu.netlify.app/img/brownie_generic.webp";
         const fallbackImage =
-          "https://anadocesapp.netlify.app/img/brownie_generic.webp";
+          "https://anadoces-menu.netlify.app/img/brownie_generic.webp";
         primaryImage.onerror = () => {
           const ogImageMeta = document.getElementById("ogImage");
           ogImageMeta && ogImageMeta.setAttribute("content", fallbackImage);
