@@ -2,7 +2,9 @@
 
 .touch-hint {
   position: fixed;
-  bottom: 1rem;
+  // `--consent-strip-h` is published by TelemetryConsent while its opt-in bar
+  // is open, so the balloon floats above the bar instead of behind it.
+  bottom: calc(1rem + var(--consent-strip-h, 0px));
   left: 1rem;
   z-index: #{$z-header + 1};
   max-width: min(18rem, 78vw);
@@ -20,16 +22,6 @@
   cursor: pointer;
   transform-origin: bottom left;
   animation: balloon-grow 0.45s ease-out both;
-
-  &::after {
-    content: "";
-    position: absolute;
-    bottom: -0.45rem;
-    left: 1.2rem;
-    border-width: 0.5rem 0.5rem 0;
-    border-style: solid;
-    border-color: $chocolate-mid transparent transparent transparent;
-  }
 
   &--shrink {
     animation: balloon-shrink 0.3s ease-in both;

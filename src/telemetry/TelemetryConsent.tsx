@@ -58,6 +58,16 @@ export default function TelemetryConsent(): JSX.Element | null {
     observer.observe(panel);
     return () => observer.disconnect();
   }, [visible, showDetails]);
+  // Expose the strip height so other fixed elements (the touch hint) can sit
+  // above it instead of being covered by the consent bar.
+  useEffect(() => {
+    const root = document.documentElement;
+    if (visible) root.style.setProperty("--consent-strip-h", `${height}px`);
+    else root.style.removeProperty("--consent-strip-h");
+    return () => {
+      root.style.removeProperty("--consent-strip-h");
+    };
+  }, [visible, height]);
 
   if (!telemetryBrowserEnabled) return null;
 

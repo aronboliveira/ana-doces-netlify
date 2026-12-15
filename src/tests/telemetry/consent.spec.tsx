@@ -61,6 +61,20 @@ describe("TelemetryConsent", () => {
     expect(localStorage.getItem(TELEMETRY_CONSENT_KEY)).toBeNull();
   });
 
+  test("publishes its height for floating hints and clears it on unmount", () => {
+    const { unmount } = render(<TelemetryConsent />);
+    // jsdom has no layout, so the measured height is 0; the custom property
+    // still has to exist while the strip is mounted, because fixed elements
+    // (the touch hint) offset themselves by it.
+    expect(
+      document.documentElement.style.getPropertyValue("--consent-strip-h")
+    ).toBe("0px");
+    unmount();
+    expect(
+      document.documentElement.style.getPropertyValue("--consent-strip-h")
+    ).toBe("");
+  });
+
   test("the main actions enable or disable every category", async () => {
     const user = userEvent.setup();
     render(<TelemetryConsent />);
