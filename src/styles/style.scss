@@ -797,7 +797,7 @@ table.table {
     }
   }
 }
-#instDivInfoContact .instIcon.socialMediaIcon {
+#instDivInfoContact .instIcon.brandIcon {
   transform: scale(0.65);
 }
 
@@ -1251,7 +1251,7 @@ button.opBtn {
 }
 #divBtns button:has(.bi-whatsapp),
 #divCallers button:has(.bi-whatsapp) {
-  height: fit-content;
+  height: $control-height;
 }
 #divBtns button:has(.bi-whatsapp):has(svg),
 #divCallers button:has(.bi-whatsapp):has(svg) {
@@ -1263,22 +1263,23 @@ button.opBtn {
 }
 #divBtns button:has(.bi-whatsapp) svg,
 #divCallers button:has(.bi-whatsapp) svg {
-  width: 60%;
-  height: 60%;
-  padding-top: 5px;
-  transform: scale(1.5);
+  // Explicit box instead of percentages: the button's height is content-based,
+  // so `height: 60%` is engine-dependent. `transform: scale()` also made the
+  // painted glyph depend on overflow clipping.
+  width: $control-icon;
+  height: $control-icon;
+  padding-top: 0;
+  transform: none;
   fill: #ffffffe6;
+  flex: 0 0 auto;
 }
-#divBtns button {
-  height: 3rem;
+#divBtns button,
+#divCallers button {
+  // One token for every order action so the icon-bearing CTA matches the
+  // copy buttons instead of growing taller.
+  height: $control-height;
 }
 
-#divCallers a {
-  text-decoration: none;
-}
-#divCallers button {
-  height: fit-content;
-}
 #divCallers button:has(svg) {
   display: flex;
   align-items: center;

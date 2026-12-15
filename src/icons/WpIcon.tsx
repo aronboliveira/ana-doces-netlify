@@ -3,6 +3,9 @@ import { nullishSpan } from "../declarations/types";
 import { syncAriaStates } from "../handlersCmn";
 import { htmlElementNotFound } from "../handlersErrors";
 
+// The visible class must stay `brandIcon`: cosmetic filter lists hide
+// `.socialMediaIcon` with `display: none !important`, which removed this icon
+// (and the Instagram one) in browsers with such a list active.
 export default function WpIcon({
   large = false,
 }: {
@@ -38,7 +41,7 @@ export default function WpIcon({
     }
   }, [svgRef]);
   return large ? (
-    <span ref={svgRef} className="wpIcon socialMediaIcon">
+    <span ref={svgRef} className="wpIcon brandIcon">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -51,7 +54,7 @@ export default function WpIcon({
       </svg>
     </span>
   ) : (
-    <span ref={svgRef} className="wpIcon socialMediaIcon">
+    <span ref={svgRef} className="wpIcon brandIcon">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"

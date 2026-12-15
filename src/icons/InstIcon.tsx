@@ -4,6 +4,8 @@ import { syncAriaStates } from "../handlersCmn";
 import { htmlElementNotFound } from "../handlersErrors";
 import { trackOutboundActivation } from "../telemetry/actions";
 
+// Same rule as WpIcon: never name the class `socialMediaIcon`, cosmetic
+// filter lists hide it and the icon disappears for those visitors.
 export default function InstIcon(): JSX.Element {
   const svgRef = useRef<nullishAnchor>(null);
   const gradientId = `instagram-gradient-${useId()}`;
@@ -23,7 +25,7 @@ export default function InstIcon(): JSX.Element {
   }, [svgRef]);
   return (
     <a
-      className="instIcon socialMediaIcon"
+      className="instIcon brandIcon"
       ref={svgRef}
       href="https://www.instagram.com/anadoces_rj/"
       rel="external noreferrer"

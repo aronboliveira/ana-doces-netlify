@@ -15,6 +15,23 @@ test("renders the live catalog", async ({ page }) => {
   await expect(brownie).toContainText("14,00");
 });
 
+test("icons survive cosmetic filter lists that hide .socialMediaIcon", async ({
+  page,
+}) => {
+  // Common blocker lists ship `.socialMediaIcon{display:none !important}`;
+  // the visible class must not match it, or the CTA/header icons vanish.
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const style = document.createElement("style");
+      style.textContent = ".socialMediaIcon{display:none !important}";
+      document.head.appendChild(style);
+    });
+  });
+  await page.goto("/");
+  await expect(page.locator("#divBtns .wpIcon svg")).toBeVisible();
+  await expect(page.locator("header .instIcon svg")).toBeVisible();
+});
+
 test("search filters the product list", async ({ page }) => {
   await page.goto("/");
   const input = page.locator('input[type="search"]');

@@ -24,6 +24,13 @@ describe("InstIcon Component", () => {
     );
   });
 
+  test("never carries the class cosmetic filter lists hide", () => {
+    const { getByRole } = render(<InstIcon />);
+    const linkElement = getByRole("link");
+    expect(linkElement.className).toContain("brandIcon");
+    expect(linkElement.className).not.toContain("socialMediaIcon");
+  });
+
   test("calls syncAriaStates in useEffect", () => {
     const syncAriaStatesMock = handlersCmn.syncAriaStates as jest.Mock;
 

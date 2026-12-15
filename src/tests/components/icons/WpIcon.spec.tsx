@@ -28,6 +28,15 @@ describe("WpIcon Component", () => {
     expect(svgElement?.getAttribute("viewBox")).toBe("0 0 32 24");
   });
 
+  test("never carries the class cosmetic filter lists hide", () => {
+    const { container } = render(<WpIcon large={false} />);
+    const span = container.firstElementChild as HTMLElement;
+    expect(span.className).toContain("brandIcon");
+    // `.socialMediaIcon { display: none !important }` is in common blocker
+    // lists and made this icon (and the Instagram one) disappear.
+    expect(span.className).not.toContain("socialMediaIcon");
+  });
+
   test("calls syncAriaStates in useEffect", async () => {
     const syncAriaStatesMock = handlersCmn.syncAriaStates as jest.Mock;
 
