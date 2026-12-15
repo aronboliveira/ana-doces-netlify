@@ -1,10 +1,10 @@
 import { timingSafeEqual } from "node:crypto";
 import { getStore } from "@netlify/blobs";
-import { TELEMETRY_STORE } from "../../src/telemetry/contract";
+import { TELEMETRY_STORE } from "../../src/telemetry/contract.ts";
 import {
   buildTelemetryReport,
   isTelemetryReportDayAllowed,
-} from "../lib/telemetry-report";
+} from "../lib/telemetry-report.ts";
 
 const headers = {
   "Cache-Control": "no-store",
@@ -23,10 +23,9 @@ function authorized(req: Request): boolean {
 }
 
 export default async function report(req: Request): Promise<Response> {
-  if (
-    process.env.CONTEXT !== "production" ||
-    process.env.telemetry_enabled !== "1"
-  )
+  // telemetry_enabled must be scoped to production in Netlify. CONTEXT is a
+  // build-time guarantee, not a portable Functions runtime guarantee.
+  if (process.env.telemetry_enabled !== "1")
     return json({ error: "indisponivel" }, 404);
   if (!authorized(req)) return json({ error: "nao_autorizado" }, 401);
   if (req.method !== "GET") return json({ error: "metodo_nao_permitido" }, 405);

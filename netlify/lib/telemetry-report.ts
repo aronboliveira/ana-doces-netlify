@@ -8,8 +8,8 @@ import {
   type TelemetryDepth,
   type TelemetryModal,
   type TelemetryTarget,
-} from "../../src/telemetry/contract";
-import { parseTelemetryBatch } from "../../src/telemetry/validation";
+} from "../../src/telemetry/contract.ts";
+import { parseTelemetryBatch } from "../../src/telemetry/validation.ts";
 
 const DAY_MS = 86_400_000;
 const REPORT_BATCH_LIMIT = 2_000;

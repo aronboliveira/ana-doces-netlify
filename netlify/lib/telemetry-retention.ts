@@ -1,9 +1,9 @@
 import {
   TELEMETRY_LIMITS,
   parseTelemetryUtcDay,
-} from "../../src/telemetry/contract";
-import { isTelemetryUuid } from "../../src/telemetry/validation";
-import type { TelemetryReadStore } from "./telemetry-report";
+} from "../../src/telemetry/contract.ts";
+import { isTelemetryUuid } from "../../src/telemetry/validation.ts";
+import type { TelemetryReadStore } from "./telemetry-report.ts";
 
 const DAY_MS = 86_400_000;
 const KEY =

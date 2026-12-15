@@ -3,11 +3,11 @@ import {
   TELEMETRY_ORIGIN,
   telemetryBatchKey,
   type TelemetryBatch,
-} from "../../src/telemetry/contract";
+} from "../../src/telemetry/contract.ts";
 import {
   isFreshTelemetryDay,
   parseTelemetryBatch,
-} from "../../src/telemetry/validation";
+} from "../../src/telemetry/validation.ts";
 
 export interface TelemetryWriteStore {
   setJSON(
@@ -21,6 +21,8 @@ type IngestOptions = Readonly<{
   enabled: boolean;
   store: () => TelemetryWriteStore;
   now?: () => number;
+  /** Server-only override for isolated Netlify Dev tests. */
+  origin?: string;
 }>;
 
 const reply = (status: number, allow?: string) =>
@@ -61,13 +63,14 @@ export async function ingestTelemetryRequest(
 ): Promise<Response> {
   if (!options.enabled) return reply(204);
   if (req.method !== "POST") return reply(405, "POST");
-  if (new URL(req.url).origin !== TELEMETRY_ORIGIN) return reply(403);
+  const expectedOrigin = options.origin ?? TELEMETRY_ORIGIN;
+  if (new URL(req.url).origin !== expectedOrigin) return reply(403);
 
   const origin = req.headers.get("origin");
   const fetchSite = req.headers.get("sec-fetch-site");
   // Origin is checked when present. The narrow Fetch Metadata fallback covers
   // browsers that omit Origin on same-origin Beacon requests.
-  if (origin ? origin !== TELEMETRY_ORIGIN : fetchSite !== "same-origin")
+  if (origin ? origin !== expectedOrigin : fetchSite !== "same-origin")
     return reply(403);
 
   const type = req.headers
