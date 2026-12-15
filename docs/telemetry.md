@@ -78,6 +78,15 @@ Campos principais: `visits`, `observedSessions`, `counts`, `targets`,
 `products`, `scrollDepth` e `modals` com aberturas, fechamentos e duração média.
 Não some `visits` de vários dias para obter pessoas únicas mensais.
 
+`targets.whatsapp` é o **contador de cliques/toques** nos pontos de contato com o
+WhatsApp (botão de pedido, modal de informações e de manutenção). O link do
+aviso sem JavaScript não pode ser contado: ali não há script. Cada ativação é um
+`element_activated` com `target: "whatsapp"` e `inputMethod: "pointer"` ou
+`"keyboard"`. Como o link abre outra aba ou entrega o visitante ao app do
+WhatsApp, esse evento pede envio imediato em vez de esperar a janela de 30 s —
+uma aba fechada não deve apagar o único sinal de que o botão foi usado. Nunca
+se registra o texto da mensagem, o número discado ou o conteúdo do pedido.
+
 ## Runbook para Legacy Free
 
 Limites relevantes confirmados para a conta: 100 GB de bandwidth de saída,
