@@ -12,7 +12,8 @@
   z-index: #{$z-modal-portrait + 1};
   inset-inline: 0;
   inset-block-end: 0;
-  max-block-size: 80dvh;
+  max-block-size: 32dvh;
+  inline-size: 100vw;
   overflow: auto;
   padding: $space-md max($space-md, env(safe-area-inset-right))
     max($space-md, env(safe-area-inset-bottom))

@@ -297,6 +297,7 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
   of behind it. `TouchHint` also lost its `::after` triangle. The strip keeps
   only the anonymity sentence outside a closed `<details>` ("Saiba mais sobre
   privacidade"), so the three choices stay above the fold on a 360px phone.
+  `.strip` caps at `max-block-size: 32dvh` and `inline-size: 100vw` (scrolls).
   Polish: `.preferencesDialog` is `height: 21rem` (scrolls); `.masterSwitch`
   gets `padding-left: 8%` on non-mobile views (reset to `$space-sm` at ≤460px);
   the floating `Privacidade` chip is a small 1.25rem × 7rem, 0.75rem chip at
