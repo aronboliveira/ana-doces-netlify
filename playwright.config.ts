@@ -8,6 +8,9 @@ const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: "./e2e",
   timeout: 30_000,
+  // CI runners are slower and heavily shared: parallel workers made dialog
+  // tests race React re-renders. Serial there, parallel locally.
+  workers: process.env.CI ? 1 : undefined,
   use: {
     baseURL,
     ...devices["Desktop Chrome"],

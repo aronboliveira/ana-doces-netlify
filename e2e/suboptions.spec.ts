@@ -205,16 +205,20 @@ test("PATCH-5.1 adds the plain cookie and the three new fillings", async ({
   await expect(plain).toContainText("12,00");
   await plain.click();
   const plainNames = page.locator("dialog .opLi .opSpanName");
+  await expect(page.locator("dialog")).toBeVisible();
   await expect(plainNames).toHaveCount(1);
   await expect(plainNames.first()).toHaveText("Brown Butter");
   await page.locator("dialog button.btn-close").click();
   await expect(page.locator("dialog")).toHaveCount(0);
+  // Let the post-close re-render settle before opening the next product.
+  await page.waitForLoadState("networkidle");
 
   await page
     .locator("menu li")
     .filter({ hasText: /cookie recheado/i })
     .first()
     .click();
+  await expect(page.locator("dialog .opLi").first()).toBeVisible();
   for (const name of ["Dubai", "Limão Siciliano", "Churros"]) {
     const row = page.locator(
       `dialog .opLi[data-option-name="${name}"] .opSpanPrice`,
