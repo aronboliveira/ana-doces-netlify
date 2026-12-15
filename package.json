@@ -37,6 +37,7 @@
     "@babel/preset-react": "^7.29.7",
     "@babel/preset-typescript": "^7.29.16",
     "@netlify/blobs": "^11.1.13",
+    "@netlify/edge-functions": "^5.0.0",
     "@netlify/functions": "^7.0.0",
     "@reduxjs/toolkit": "^2.15.0",
     "@testing-library/jest-dom": "^7.0.1",
@@ -81,7 +82,6 @@
     }
   },
   "devDependencies": {
-    "@netlify/edge-functions": "^5.0.0",
     "@playwright/test": "^1.65.1"
   }
 }
