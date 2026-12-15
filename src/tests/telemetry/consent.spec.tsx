@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import TelemetryConsent from "src/telemetry/TelemetryConsent";
 import {
@@ -202,5 +202,28 @@ describe("TelemetryConsent", () => {
     expect(
       screen.getByRole("button", { name: "Privacidade" })
     ).toBeInTheDocument();
+  });
+
+  test("dims the privacy chip only after its initial 3s hold", async () => {
+    jest.useFakeTimers();
+    try {
+      const user = userEvent.setup({
+        advanceTimers: jest.advanceTimersByTime,
+      });
+      render(<TelemetryConsent />);
+      await user.click(
+        screen.getByRole("button", { name: "Fechar sem escolher" })
+      );
+      const chip = screen.getByRole("button", { name: "Privacidade" });
+      // `@starting-style` holds it at opacity 1 for the first 3s; the settled
+      // class drops the transition delay so hover-out fades in 0.5s.
+      expect(chip).not.toHaveAttribute("data-settled");
+      act(() => {
+        jest.advanceTimersByTime(3500);
+      });
+      expect(chip).toHaveAttribute("data-settled", "true");
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

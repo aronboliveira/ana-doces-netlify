@@ -297,6 +297,15 @@ The contract lives in [`docs/menu-config.md`](./docs/menu-config.md); the code i
   of behind it. `TouchHint` also lost its `::after` triangle. The strip keeps
   only the anonymity sentence outside a closed `<details>` ("Saiba mais sobre
   privacidade"), so the three choices stay above the fold on a 360px phone.
+  Polish: `.preferencesDialog` is `height: 21rem` (scrolls); `.masterSwitch`
+  gets `padding-left: 8%` on non-mobile views (reset to `$space-sm` at ≤460px);
+  the floating `Privacidade` chip is a small 1.25rem × 7rem, 0.75rem chip at
+  `opacity: .25` that mounts at opacity 1 via `@starting-style` (3s hold,
+  0.5s fade), lights up on hover/focus with `animation: none` to suppress the
+  global `button:hover` highlight, and gets `.privacyButtonSettled` after
+  3.5s (from React state) so hover-out fades in 0.5s instead of 3s.
+  `#btnChame_no_Whatsapp span:has(svg)` uses `padding-top: 6px;
+  transform: translateX(6px)`.
 - **Blocker-proof icons (2026-12-15)**: the CTA and header glyphs were hidden
   in browsers with a cosmetic filter list because they carried
   `.socialMediaIcon` — a class those lists hide with `display: none !important`.

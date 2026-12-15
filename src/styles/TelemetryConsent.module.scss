@@ -103,21 +103,52 @@
   z-index: #{$z-modal-portrait + 1};
   inset-inline-end: max($space-md, env(safe-area-inset-right));
   inset-block-end: max($space-md, env(safe-area-inset-bottom));
-  min-block-size: 2.75rem;
-  min-inline-size: 2.75rem;
-  padding: $space-sm $space-md;
+  display: flex;
+  place-items: center;
+  justify-content: center;
+  height: 1.25rem;
+  width: 7rem;
+  min-width: fit-content;
+  padding: 0 $space-sm;
   border: 1px solid $gold-light;
   border-radius: $radius-full;
   background: $chocolate-dark;
   color: $cream;
   box-shadow: $shadow-elevated;
   font: inherit;
+  font-size: 0.75rem;
+  line-height: 1;
   cursor: pointer;
+  opacity: 0.25;
+  // Mount visible for 3s (starting style holds opacity 1 during the delay),
+  // then fade down to 0.25 over 0.5s. Hover/focus bring it back to 1 in 0.5s.
+  transition: opacity 0.5s ease 3s;
+
+  @starting-style {
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus,
+  &:focus-within {
+    // The global `button:hover` highlight animation pulses opacity, which
+    // would fight this chip's own opacity transition.
+    animation: none;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+// Set once the initial 3s hold has finished so hover/focus-out fades back in
+// 0.5s instead of waiting for the mount delay again.
+.privacyButtonSettled {
+  transition-delay: 0s;
 }
 
 .preferencesDialog {
   inline-size: min(42rem, calc(100vw - 2rem));
   max-block-size: 88dvh;
+  height: 21rem;
   margin: auto;
   padding: $space-lg;
   overflow: auto;
@@ -238,6 +269,7 @@
 .masterSwitch {
   border-color: $gold;
   background: $chocolate-mid;
+  padding-left: 8%;
 }
 
 .strip,
@@ -271,6 +303,10 @@
 
   .switchRow {
     gap: $space-sm;
+  }
+
+  .masterSwitch {
+    padding-left: $space-sm;
   }
 }
 

@@ -37,6 +37,7 @@ export default function TelemetryConsent(): JSX.Element | null {
   const [showPreferences, setShowPreferences] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [height, setHeight] = useState(0);
+  const [privacySettled, setPrivacySettled] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const privacyButtonRef = useRef<HTMLButtonElement>(null);
   const visible = !dismissed && (consent === "unknown" || showDetails);
@@ -68,6 +69,17 @@ export default function TelemetryConsent(): JSX.Element | null {
       root.style.removeProperty("--consent-strip-h");
     };
   }, [visible, height]);
+  // The privacy button mounts at opacity 1 via @starting-style and holds it
+  // for 3s before fading to 0.25. Clear the transition delay after that hold
+  // plus fade so hover/focus-out goes back to 0.25 in 0.5s.
+  useEffect(() => {
+    if (visible) {
+      setPrivacySettled(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setPrivacySettled(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, [visible]);
 
   if (!telemetryBrowserEnabled) return null;
 
@@ -94,7 +106,10 @@ export default function TelemetryConsent(): JSX.Element | null {
         <button
           ref={privacyButtonRef}
           type="button"
-          className={styles.privacyButton}
+          className={`${styles.privacyButton}${
+            privacySettled ? ` ${styles.privacyButtonSettled}` : ""
+          }`}
+          data-settled={privacySettled ? "true" : undefined}
           onClick={() => {
             setDismissed(false);
             setShowDetails(true);
