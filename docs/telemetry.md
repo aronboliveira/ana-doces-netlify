@@ -107,6 +107,12 @@ Function de telemetria é publicada e nenhuma invocation residual é aceita**.
 Antigos clientes recebem o fallback 404 explícito de `/api/telemetry` em
 `public/404.html`, nunca HTML 200 do SPA.
 
+O cardápio em si é uma SPA: sem JavaScript não há produtos nem preços. O
+`<noscript>` de `index.html` explica isso em pt-BR e oferece WhatsApp e
+Instagram como saída, e a página 404 repete esse caminho. Como o bundle de
+estilos não carrega sem JS, o aviso usa um `<style>` próprio dentro do
+`<noscript>` — é a única forma de estilizá-lo.
+
 Não há migração automática de plano, compra de créditos ou push operacional.
 
 ## Verificação local isolada
@@ -132,7 +138,12 @@ Em 2026-12-15, o spike com Netlify CLI 27.29.0 e Deno 2.9.7 confirmou o fluxo
 Edge → Blob sandbox → relatório: GET retornou 405; dois POSTs idênticos
 retornaram 204; o relatório autenticado apresentou exatamente 1 batch, 1 visita
 e 1 evento. Imports do grafo Edge usam extensão `.ts`, exigência observada no
-runtime local.
+runtime local. O mesmo spike validou o caminho de desligamento: após regenerar
+com `telemetry_enabled=0`, o cardápio continuou em 200 e `/api/telemetry`
+respondeu 404 com a página estática, sem Function carregada.
+
+Use `--target-port` quando outro projeto já ocupa a 5173 do ambiente: sem isso
+o proxy do CLI pode encaminhar para o app errado e produzir 502/HTML alheio.
 
 Testes automatizados não gravam em produção. A ingestão, o relatório e a
 retenção usam stores injetados em memória no Jest. O teste Playwright padrão
