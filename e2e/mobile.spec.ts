@@ -8,16 +8,16 @@ test.use({
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() =>
-    sessionStorage.setItem("ana-doces-maintenance-dismissed", "true")
+    sessionStorage.setItem("ana-doces-maintenance-dismissed", "true"),
   );
 });
 
-const HINT = "Toque ou clique nos botões para acessar as opções!";
+const HINT = "Toque ou clique nos cartões para acessar as opções!";
 
 async function flick(
   page: Page,
   direction: "left" | "right" | "vertical",
-  pauseMs = 0
+  pauseMs = 0,
 ) {
   await page.goto("/");
   const product = page.locator("menu li.divProduct").first();
@@ -37,32 +37,39 @@ async function flick(
           changedTouches: [touch(fromX, fromY)],
           bubbles: true,
           cancelable: true,
-        })
+        }),
       );
-      if (pause) await new Promise(resolve => setTimeout(resolve, pause));
+      if (pause) await new Promise((resolve) => setTimeout(resolve, pause));
       li.dispatchEvent(
         new TouchEvent("touchend", {
           touches: [],
           changedTouches: [
-            touch(dir === "vertical" ? fromX : toX, dir === "vertical" ? toY : fromY),
+            touch(
+              dir === "vertical" ? fromX : toX,
+              dir === "vertical" ? toY : fromY,
+            ),
           ],
           bubbles: true,
           cancelable: true,
-        })
+        }),
       );
     },
-    [startX, endX, y, y + 140, pauseMs, direction] as const
+    [startX, endX, y, y + 140, pauseMs, direction] as const,
   );
 }
 
-test("a quick right-to-left swipe opens the options dialog", async ({ page }) => {
+test("a quick right-to-left swipe opens the options dialog", async ({
+  page,
+}) => {
   await flick(page, "left");
   const dialog = page.locator("dialog");
   await expect(dialog).toBeVisible();
   await expect(dialog.locator("h2")).toBeVisible();
 });
 
-test("a slow swipe or the wrong direction does not open it", async ({ page }) => {
+test("a slow swipe or the wrong direction does not open it", async ({
+  page,
+}) => {
   await flick(page, "right");
   await expect(page.locator("dialog")).toHaveCount(0);
 
@@ -79,7 +86,7 @@ test("the header's span sibling is nudged only on small screens", async ({
   await page.goto("/");
   const span = page.locator("a.skip-to-content ~ span").first();
   await expect(span).toHaveCount(1);
-  const transform = await span.evaluate(el => {
+  const transform = await span.evaluate((el) => {
     const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform);
     return { ty: matrix.m42, height: el.getBoundingClientRect().height };
   });
@@ -87,7 +94,9 @@ test("the header's span sibling is nudged only on small screens", async ({
   expect(transform.ty).toBeCloseTo(transform.height * 0.275, 1);
 });
 
-test("the touch hint shrinks by itself after five seconds", async ({ page }) => {
+test("the touch hint shrinks by itself after five seconds", async ({
+  page,
+}) => {
   await page.goto("/");
   const hint = page.getByText(HINT);
   await expect(hint).toBeVisible();

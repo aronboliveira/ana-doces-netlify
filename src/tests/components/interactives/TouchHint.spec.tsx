@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import TouchHint from "src/interactives/TouchHint";
 
-const MESSAGE = "Toque ou clique nos botões para acessar as opções!";
+const MESSAGE = "Toque ou clique nos cartões para acessar as opções!";
 
 describe("TouchHint", () => {
   beforeEach(() => jest.useFakeTimers());

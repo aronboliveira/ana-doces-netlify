@@ -23,15 +23,17 @@ export default function TouchHint(): JSX.Element | null {
   const dismiss = () => setPhase("shrink");
   return (
     <div
-      className={`touch-hint ${styles['touch-hint']} ${
-        phase === "shrink" ? `touch-hint--shrink ${styles['touch-hint--shrink']}` : ""
+      className={`touch-hint ${styles["touch-hint"]} ${
+        phase === "shrink"
+          ? `touch-hint--shrink ${styles["touch-hint--shrink"]}`
+          : ""
       }`}
       role="status"
       aria-label="Dica para abrir as opções"
       onClick={dismiss}
       onTouchStart={dismiss}
     >
-      Toque ou clique nos botões para acessar as opções!
+      Toque ou clique nos cartões para acessar as opções!
     </div>
   );
 }
